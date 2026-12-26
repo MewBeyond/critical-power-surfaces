@@ -1,0 +1,157 @@
+\section{A section from the Chern numbers}\label{sec:jets}
+
+Let $X$ be any of the three smooth critical complete intersections.
+In this section even the positions of the distinct marks can be
+arbitrary. We use $D=H^2$, $K_X=kH$ and $E=c_2(X)$. In particular
+\begin{equation}\label{eq:rootnums}
+        2E=D(2k^2+4k),\qquad K_X^2-2E=-Dk(k+4).
+\end{equation}
+The degrees in the jet estimate depend only on this row of numbers.
+Our first aim is a nonzero section on a good reduction for a whole
+range of primes. We need no lift of the section back to characteristic
+zero.
+
+\subsection{A curve controlling the top cohomology}
+In characteristic zero the cotangent bundle is semistable for $K_X$
+by polystability for canonically polarized manifolds [G]. It is thus
+semistable for $H$. By restriction [MR], on a general smooth curve
+$L\in|\ell H|$ for a sufficiently large fixed $\ell$, the restriction
+$\Omega_X^1|_L$ is semistable of positive slope, hence ample. One
+can see the last implication by twisting by a sufficiently small
+negative rational multiple of an ample line bundle. The resulting
+bundle is nef by preservation of semistability under finite pullback
+in characteristic zero. Equivalently use the ample bundle criterion
+on curves [H].
+
+Spread out this choice and the surface. After shrinking the base,
+ampleness of the tautological bundle on the projectivized restriction
+persists, by openness of ampleness for a proper family. Thus in each
+of our geometric reductions the restriction is nef. We do not require
+a semistability assertion about Frobenius pullbacks.
+
+\begin{lem}\label{l:top}
+For any smooth Witt lift of a good reduction and any $\lambda\ge1$,
+uniformly in $t$ and $p$,
+\[
+    h^2\big(X,J_t(-\lambda H)\big)
+       \le \rk(J_t)\big(D\lambda^2/2+O(\lambda+1)\big).
+\]
+\end{lem}
+\begin{proof}
+The restriction $J_t|_L$ is nef by \eqref{eq:symbol}. To recall the
+curve argument in positive characteristic, test line quotients on all
+finite pullbacks. Nefness survives pullback, quotients and extensions.
+If $A,B$ are nef, a nonzero map $A\otimes B\to P$ to a line bundle
+of negative degree would give a nonzero image $I$ of
+$A\to B^\vee\otimes P$. This image is locally free of nonnegative
+degree. Dualizing gives a generically surjective map
+$B\to I^\vee\otimes P$, with target of negative degree. Its image
+would have negative degree as well, impossible for a nef quotient.
+Here the degree of a nef bundle is nonnegative, by intersecting the
+tautological line bundle on its projective bundle. This proves the
+tensor assertion, also for symmetric powers by quotient. In particular
+the argument applies to each Frobenius pullback in the filtration.
+
+By duality it suffices to count sections of
+$J_t^\vee((k+\lambda)H)$. Subtract $L$ successively. On $L$ itself,
+a homomorphism from $J_t|_L$ to a line of degree $b<0$ is zero.
+For $b\ge0$ its space has dimension at most $\rk(J_t)(b+1)$, by
+evaluation at $b+1$ distinct points. The remaining term eventually
+vanishes by sufficiently negative twisting, for each individual
+bundle. Thus the bound divided by the rank is
+\[
+  \sum_{i\ge0}\max\big(0,\ell D(k+\lambda-i\ell)+1\big)
+                       =D\lambda^2/2+O(\lambda+1).
+\]
+Only the fixed surface and $\ell$ enter this error.
+\end{proof}
+
+\subsection{A normalized simplex}
+Use the following choices, writing $s=2m+1$,
+$U=\sum_{j=1}^m1/j$ and $V=\sum_{j=1}^m1/j^2$. Put
+\[
+ Q=k^2 U^2-k(k+4)V,\qquad
+ \gamma=\frac{Q}{s(s+1)}-\frac{2kU}{sM}.
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrrll@{}}
+\toprule
+$k$ & $D$ & $E$ & $m$ & $M$ & $Q$ & $\gamma$\\
+\midrule
+$2$ & $32$ & $256$ & $5$ & $34$ & $1481/450$ & $47/91800$\\
+$3$ & $27$ & $405$ & $3$ & $53$ & $5/3$ & $1/8904$\\
+$5$ & $25$ & $875$ & $3$ & $7$ & $205/9$ & $115/3528$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}\label{p:section}
+For any sufficiently large fixed integer $T_0$, put
+$\lambda=T_0p^m$ and $t=M\lambda$. On every sufficiently large
+good geometric reduction with a smooth lift of length $m+1$,
+\[
+              H^0\big(X,J_t(-\lambda H)\big)\ne0 .
+\]
+\end{prop}
+\begin{proof}
+Let $x_1,x_2$ be the formal Chern roots of $\Omega_X^1$.
+In intersection computations their sum is $K_X$ and their product
+has degree $E$. Use the splitting principle for Chern characters in
+\eqref{eq:symbol}. Each monomial with exponents $e_{ij}\ge0$,
+$i=1,2$ and $1\le j\le m$, satisfying $\sum jp^j e_{ij}\le t$,
+contributes a formal exponential with first class
+\[
+           A_e=\sum_{i,j}p^j e_{ij}x_i-\lambda H .
+\]
+This follows because Frobenius scales the root classes by $p^j$
+and the monomials form the terms of a symmetric power.
+The number of exponent vectors is precisely $\rk(J_t)$.
+Riemann--Roch expresses the Euler characteristic divided by this
+rank as the uniform mean of
+$\chi(\OO_X)+(A_e^2-A_e K_X)/2$. Only the symmetric sum of the
+formal expressions is evaluated. In particular no global flag of
+the cotangent bundle on $X$ is needed.
+
+Set $z_{ij}=jp^j e_{ij}/t$. Their grid lies in the simplex
+$\sum z_{ij}\le1$, $z_{ij}\ge0$, with slack coordinate $z_0$.
+The uniform grid means of polynomials of degree at most two tend
+to their uniform simplex means as $T_0$ tends to infinity, uniformly
+in $p$. To see this, attach to each grid point a half-open box in
+the positive directions, of side lengths $jp^j/t$. The boxes have
+equal volume and cover the simplex up to boundary. Their union lies
+in the simplex with right-hand side $1+\xi$ where
+$\xi=2\sum_j jp^j/t\le m(m+1)/(MT_0)$. The relative excess volume is
+at most $(1+\xi)^{2m}-1$ and variation within a box is bounded by
+a fixed derivative bound times $\xi$. This proves the assertion
+including the normalization of the mean.
+
+For the uniform simplex measure the moments are
+$\mathbb E z_a=1/s$ and
+$\mathbb E z_a z_b=(1+\mathbf1_{a=b})/(s(s+1))$.
+These follow by integrating monomials, or by integrating the tail
+probabilities of one or two coordinates after translating the
+simplex. Put $w_i=\sum_j z_{ij}/j$. The two square moments of the
+$w_i$ have numerator $U^2+V$ and their mixed moment has numerator
+$U^2$, with denominator $s(s+1)$. By \eqref{eq:rootnums},
+\begin{align*}
+ \mathbb E (w_1x_1+w_2x_2)^2
+   &=\frac{(K_X^2-2E)(U^2+V)+2EU^2}{s(s+1)}
+     =\frac{DQ}{s(s+1)},\\
+ \mathbb E (w_1x_1+w_2x_2)H&=\frac{kDU}{s}.
+\end{align*}
+Since $A_e/t=w_1x_1+w_2x_2-H/M$, the result is
+\[
+ \frac{2\chi(J_t(-\lambda H))}{D t^2\rk(J_t)}
+       =\gamma+\frac1{M^2}+O(T_0^{-1})+O(t^{-1}).
+\]
+The linear Riemann--Roch term is covered by the last error. By
+Lemma~\ref{l:top} the normalized top cohomology is at most
+$1/M^2+O(t^{-1})$. All three $\gamma$ are strictly positive.
+Take $T_0$ large enough first, then $p$ large. The difference
+$\chi-h^2=h^0-h^1$ is positive, proving the proposition.
+\end{proof}
+
+In the next step $T_0$ can be required to be divisible by finitely
+many fixed denominators. Since the proposition holds for all
+sufficiently large $T_0$, those choices introduce no dependence on the
+characteristic or on a curve counted by the bound.

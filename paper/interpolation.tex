@@ -1,0 +1,410 @@
+\section{Logarithmically many evaluations}\label{sec:interp}
+
+Here we vary the number field itself, bounding its absolute degree
+by $d$. A direct use of Northcott at the critical lengths cannot
+ignore the term $d_{F_P}$ in \eqref{eq:mainheight}. Instead we will
+use more evaluations and show that interpolation on a \emph{smaller}
+evaluation surface controls this discriminant. The method is adapted
+from [R, Lemma 3.1 and Theorem 4.3]. We work with quadratic polynomials
+also for the exponents three and five. The following multi-factor
+argument supplies the graded estimate in those cases. It includes
+fibres with repeated roots and needs no extra assertion about
+Artinian complete intersections.
+
+\subsection{A split-relation bound}
+For a nonnegatively graded quotient $A$ of a standard polynomial
+ring put $H_A(j)=\dim A_j$ and use $A_j=0$ for $j<0$. All vector
+spaces in this subsection are over an algebraically closed field.
+
+\begin{lem}\label{l:multifactor}
+Let $A$ be a homogeneous quotient in $z,x_1,\ldots,x_a$. Suppose the
+ideal of relations contains for each $i$ a product
+\[
+                  \prod_{\nu=1}^k (x_i-c_{i,\nu}z)
+\]
+with $k\ge2$, repetitions allowed. Suppose it also contains a form
+$G$ of degree $r\ge1$ nonzero at every
+$(1,c_{1,\nu_1},\ldots,c_{a,\nu_a})$. If $j\ge r-1$ and $A_j\ne0$,
+then
+\begin{equation}\label{eq:graded}
+                  \sum_{i=0}^j H_A(i)
+                   \ \ge\ k^{(j-r+1)/(k-1)}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Induct on $a$. With just $z$, the relation from $G$ kills $z^r$,
+so only $j=r-1$ need be considered. The assertion is immediate
+whenever $j=r-1$.
+
+For the last variable choose a smallest nonempty submultiset of its
+$k$ linear factors whose product kills $A_{j-l}$, where $l$ is the
+number chosen. Existence follows by taking all $k$ factors. Order the
+chosen factors $L_1,\ldots,L_l$ and put $P_i=L_1\cdots L_i$,
+$P_0=1$. Since $A_j\ne0$, the empty product does not suffice, and
+$l\le j+1$. Use the filtration by the ideals $P_iA$. Its first $l$
+quotients are
+\[
+       P_i A/P_{i+1} A
+           \simeq \big(A/((0:P_i)+(L_{i+1}))\big)(-i)
+                  \quad(0\le i<l).
+\]
+Call the unshifted quotient $B_i$. We claim $(B_i)_{j-l+1}\ne0$.
+Indeed multiplying $A_{j-l+1}$ by the product of all chosen factors
+except $L_{i+1}$ gives a nonzero image by minimality. This product
+kills the annihilator of $P_i$ and kills the degree-$j-l+1$ part
+of $(L_{i+1})$ by the choice of the full product. Thus the nonzero
+image factors through $B_i$.
+
+Each $B_i$ eliminates $x_a$ by one of its linear relations and still
+has the required nonvanishing of the specialized $G$ on the smaller
+grid. Its cumulative dimension through $j-l+1$ is at least
+$k^{(j-l+1-r+1)/(k-1)}$ by induction when the exponent is nonnegative,
+and at least one otherwise. After the shifts every indicated term is
+still in degree at most $j$. Adding the $l$ lower bounds proves
+\eqref{eq:graded}, since
+$l^{k-1}\ge k^{l-1}$ for $1\le l\le k$ by concavity of $\log$ on
+$[1,k]$. No step required distinct factors.
+\end{proof}
+
+\subsection{The mean degree of a split quotient}
+
+There is a second use of the same filtration. A bound on the last
+nonzero degree estimates every degree by the same number. For the
+arithmetic genus it is the first moment that matters.
+
+\begin{lem}\label{l:moment}
+Under the hypotheses of Lemma~\ref{l:multifactor}, let
+$e=\dim A>0$ and $M_A=\sum_{j\ge0} jH_A(j)$. Then
+\begin{equation}\label{eq:moment}
+            2M_A\le e\big(r-1+(k-1)\log_k e\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+The grid condition precludes a projective zero, so $A$ has finite
+length. For no $x_i$ variables its length is at most $r$, and
+$2M_A=e(e-1)$. Induct on the number of variables.
+
+This time use all $k$ factors of the last relation. At step $i$,
+$0\le i<k$, choose the next factor $L$ maximizing the length of
+$A/((0:P_i)+(L))$ among the unused factors, counted with
+multiplicity. Write $B_i$ for this quotient and $e_i$ for its
+length. Since $(0:P_i)$ increases at the next step, each remaining
+candidate has weakly smaller length. Hence
+\[
+ e_0\ge\cdots\ge e_{k-1},\qquad
+        e=\sum_i e_i,\qquad M_A=\sum_i(M_{B_i}+i e_i).
+\]
+The last two identities follow from the full filtration and its
+shifts, since $P_kA=0$. The earlier specialization argument
+applies to each nonzero $B_i$.
+
+For $1\le u\le e_0$ put $l_u=\#\{i:e_i\ge u\}$. At a fixed level
+$l=l_u$ the active indices are precisely $0,\ldots,l-1$. Their
+doubled shift is $l(l-1)$. The arithmetic-geometric mean inequality
+and $k^{l-1}\le l^{k-1}$ give
+\[
+ k^{l(l-1)}\left(\prod_{i<l}e_i\right)^{k-1}
+                      \le e^{l(k-1)}.
+\]
+Multiplying over the levels uses index $i$ exactly $e_i$ times, and
+$\sum_u l_u=e$. Thus, omitting the factors with $e_i=0$,
+\[
+ k^{2\sum i e_i}\prod_i e_i^{(k-1)e_i}\le e^{(k-1)e}.
+\]
+Apply the induction hypothesis in exponential form to the $B_i$.
+It follows that $k^{2M_A}\le k^{(r-1)e}e^{(k-1)e}$, as claimed.
+\end{proof}
+
+Both the ordering and the accounting here allow repeated factors.
+Only the arithmetic-geometric mean inequality for integers is
+needed. For a direct proof, at an integer upper bound $M$ on the
+mean, replace a pair $a>M>b$ by $M,a+b-M$. This preserves the sum
+and weakly increases the product. Remove the entry $M$ and continue.
+Apply this to the $l$ integers $le_i$ with bound $e$.
+
+\subsection{Producing an interpolation degree}
+Fix $k\in\{2,3,5\}$, put $h=1+\lfloor\log_k d\rfloor$, and let
+$\delta_q=(k-1)q-4k$. We treat $k=2,h=1$ directly by linear
+interpolation. In the other cases define
+\begin{equation}\label{eq:interpconst}
+\begin{aligned}
+ r&=\begin{cases}
+       \lfloor h/4\rfloor+1 & k=2,\\
+       \lceil h/2\rceil & k=3,\\
+       h & k=5,
+     \end{cases}
+ &q_0&=\begin{cases}
+       2h+2r+2 & k=2,\\
+       2h+4+\lceil h/2\rceil & k=3,5,
+       \end{cases}\\
+ t&=(k-1)h+r-1,&
+ D_*&=(k-1)q_0-3k+r+t+1 .
+\end{aligned}
+\end{equation}
+The letter $h$ without an argument here is the integer in this
+display. The two margins for our calculation are
+\begin{equation}\label{eq:twoineq}
+  \delta_{q_0}\ge \max(0,2(t-2)),\qquad
+                         \delta_{16h+9}>4D_* .
+\end{equation}
+For $k=2$ the first difference $\delta_{q_0}-2(t-2)$ is zero,
+and the last margin is $1+4(h\bmod4)$. For $k=3,5$ the first
+difference is respectively $2$ and $2+2(h\bmod2)$. The last
+margin is $k+7$ when $h$ is even and $k-1$ when $h$ is odd.
+
+\begin{prop}\label{p:interp}
+On the signed surface $X$ of any $q_0$ distinct marks, forms of
+degree $D_*$ interpolate arbitrary values in chosen frames on any
+reduced set $Z$ of at most $d$ points off the sign lines. There are
+no excluded lines for $k=3,5$.
+\end{prop}
+\begin{proof}
+Assume $Z$ is nonempty. The homogeneous ring of $X$ is a
+free graded module over the polynomial ring in any three coordinates,
+with basis the monomials of exponent less than $k$ in each of the
+others. Indeed all the other $k$th powers are prescribed linear
+combinations of the chosen three powers by interpolation of a
+quadratic. The three coordinates define a finite projection to a
+projective plane.
+
+There are at least $k^h>d$ independent degree-$r$ forms.
+Here are the short counts, separating full blocks from a remainder.
+A block uses $m$ of the free coordinates, with total degree at most
+$b$, individual exponents below $k$ and one base coordinate for
+padding. It accounts for $s$ units of $h$.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $s$ & $m$ & $b$ & Choices & $k^s$\\
+\midrule
+2&16&40&4&102091&65536\\
+3&6&15&3&801&729\\
+5&4&10&4&1001&625\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the count is the coefficient of $z^b$ in
+$(1+\cdots+z^{k-1})^m/(1-z)$. Removing $s$ from $h$ in
+\eqref{eq:interpconst} subtracts exactly $m$ from $q_0$ and
+$b$ from $r$, even when the remaining argument is zero. For
+$0\le j<s$, define $r(j),q(j)$ by the same numerical formulas
+at $h=j$. The number available on the remaining coordinates is
+\[
+ [z^{r(j)}]\frac{(1+\cdots+z^{k-1})^{q(j)-3}}{(1-z)^3}.
+\]
+For reproducibility its values beginning at $j=0$ are
+\[
+\begin{array}{c|l}
+ 2 &4,6,8,10,94,123,156,193,2096,2678,3360,4150,\\
+   &48065,60801,75930,93736\\
+ 3 &1,7,9,78,105,955\\
+ 5 &1,7,45,364 .
+\end{array}
+\]
+Each is at least $k^j$. The full blocks have disjoint free variables.
+Their choices are recovered from the exponents there, after which
+the padding is known. Distinct products are therefore independent.
+Some degree-$r$ form $G$ through $Z$ is nonzero on $X$.
+
+Suppose an integral curve $C$ off the sign lines lies in the base
+scheme of the degree-$t$ forms through $Z$. Its homogeneous Hilbert
+function satisfies $H_C(t)\le d$, since every form killing $Z$ in
+degree $t$ vanishes on $C$. Multiples of $G$ show $C\subset V(G)$.
+Choose two linear forms $L_1,L_2$ in the three base coordinates whose
+common zero in the plane misses the image of $X\cap V(G)$, with
+$L_1$ not vanishing identically on $C$. The hyperplane section
+$\Omega=C\cap V(L_1)$ has length $e=H\cdot C$ and $L_2$ avoids
+its support. Reduce the saturated homogeneous coordinate ring of
+$\Omega$ by $L_2$ to obtain $A$. This is a nonzerodivisor before
+reduction, so
+\[
+           H_A(j)=H_\Omega(j)-H_\Omega(j-1).
+\]
+The three base coordinates are now multiples of a single $z$.
+The remaining equations have the split form of
+Lemma~\ref{l:multifactor}, and $G$ misses the full fibre by construction.
+If $A_t\ne0$, then
+\[
+     d\ge H_C(t)\ge H_\Omega(t)=\sum_{i=0}^t H_A(i)
+           \ge k^{(t-r+1)/(k-1)}=k^h>d.
+\]
+Thus $A_t=0$. The standard grading gives $A_j=0$ for every
+$j\ge t$, so $H_\Omega(t)=e$ and $e\le d$. Here we use that
+the Hilbert polynomial of the finite section is its length.
+
+The coordinate ring of $C$ modulo $L_1$ surjects onto the saturated
+ring of its section. Consequently
+$H_C(j)-H_C(j-1)\ge H_\Omega(j)$. Sum up to large degree and use
+the Hilbert polynomial $ej+1-p_a(C)$. Since $H_A(0)=1$,
+\[
+  g(C)\le p_a(C)\le\sum_{j\ge1}(e-H_\Omega(j))
+            =\sum_{j\ge1}(j-1)H_A(j)=M_A-e+1 .
+\]
+The mean estimate of Lemma~\ref{l:moment} now gives the strict
+inequality
+\[
+ 2g(C)-2\le (r-3+(k-1)\log_k e)e<(t-2)e .
+\]
+But Proposition~\ref{p:slope} and the odd repeated-root calculation
+give $2g(C)-2\ge\delta_{q_0}e/2\ge(t-2)e$, a contradiction.
+
+It remains to interpolate in the presence of possible fixed sign
+lines. Every component of $X\cap V(G)$ meeting $Z$ is off the
+sign lines. For each such component some degree-$t$ form through
+$Z$ does not vanish identically on it, by what we just proved.
+A general degree-$t$ form $G'$ through $Z$ therefore avoids all
+these components simultaneously. The common zero scheme $W$ of
+$G,G'$ has dimension at most one and its points at $Z$ are isolated.
+
+Put $M=K_X+(r+t+1)H=D_*H$. Let $\mathcal I$ be the ideal sheaf
+of $W$. The Koszul map of $G,G'$ twisted by $M$ presents
+$\mathcal I(M)$ as a quotient of
+$\OO_X(K_X+(t+1)H)\oplus\OO_X(K_X+(r+1)H)$.
+Both summands have vanishing $H^1$ by Kodaira vanishing.
+The image of the second Koszul term has vanishing $H^2$, being a
+quotient of $\OO_X(K_X+H)$ on a surface. The quotient of the first
+kernel by this image is supported on $W$ and also has zero
+$H^2$. Therefore $H^1(\mathcal I(M))=0$. Sections restrict onto
+$W$, and arbitrary values on $Z$ lift since the local Artinian
+schemes at those points are open and closed summands. Projective
+normality of the complete intersection gives the assertion for
+ambient forms.
+\end{proof}
+
+\subsection{Discriminants from fewer coordinates}
+\begin{lem}\label{l:disc}
+Suppose forms of degree $D$ interpolate on the conjugates of a
+projective point $P$. Then, for $F=\Q(P)$ and $e=[F:\Q]$,
+\[
+                         d_F\le2D h(P)+\log e .
+\]
+\end{lem}
+\begin{proof}
+We recall [R, Lemma 3.1]. Normalize a nonzero coordinate to one,
+and let $\mathfrak a$ be the fractional ideal generated by the
+coordinates in $F$. Choose $e$ monomials of degree $D$ with
+invertible evaluation matrix on the conjugates. Their values at
+$P$ span a full $\Z$-lattice contained in $\mathfrak a^D$.
+The squared absolute determinant of the embedding matrix is therefore
+at least $|\operatorname{Disc}(F)| N(\mathfrak a)^{2D}$.
+Hadamard's inequality bounds that square by
+$e^e\prod_{\sigma:F\hookrightarrow\C}\|\sigma P\|_\infty^{2D}$.
+The finite-place contribution to $e h(P)$ is
+$-\log N(\mathfrak a)$. Taking logarithms and dividing by $e$
+proves the lemma.
+\end{proof}
+
+\begin{prop}\label{p:finite}
+Assume [V, Theorem A]. For $d\ge1$ and $k=2,3,5$ set
+\[
+        q(d,k)=\min\left(16h+9,\ 5+\left\lfloor
+                                      \frac{4d}{k-1}\right\rfloor\right).
+\]
+At any $q(d,k)$ distinct rational inputs the projective nontrivial
+signed tuples with $[\Q(P):\Q]\le d$ form an effectively computable
+finite set.
+\end{prop}
+\begin{proof}
+It suffices to prove each bound separately. First use $q=16h+9$.
+For $k=2,h=1$ we have $d=1$ and may use $D_*=0$ directly, since
+the field is rational. Otherwise, given such a point $P$, choose
+a nonzero coordinate and retain enough
+further coordinate ratios to generate $\Q(P)$. At each strict
+adjunction the degree at least doubles. This requires at most
+$1+\lfloor\log_2 d\rfloor\le 5h/2+1\le q_0$ coordinates, including
+the denominator, since $k^2\le32$. Pad to $q_0$ and let $P'$ be the projected tuple.
+Its conjugates are distinct, $h(P')\le h(P)$, and any three
+evaluations still determine the same projective quadratic. In
+particular a nonsquare cannot project to a sign line. Apply
+Proposition~\ref{p:interp} and Lemma~\ref{l:disc} to $P'$ to get
+\[
+                       d_{F_P}\le2D_*h(P)+\log d.
+\]
+The subset of retained coordinates may depend on the point.
+The resulting inequality does not.
+
+For $q=5+\lfloor4d/(k-1)\rfloor$ take $D_*=d-1$ just in this
+argument. Interpolation on at most $d$ distinct points is then
+automatic by products of linear forms and padding. The same bound
+follows without projection. In either case $\delta_q>4D_*$, and
+the surface has
+\[
+              K_X=((k-1)q-3k)H=(\delta_q+k)H .
+\]
+Use Proposition~\ref{p:descent} with $E_0$ the union of the sign
+lines for $k=2$, empty otherwise, and $s=\delta_q/2$ by
+Section~\ref{sec:equality}. Choose any rational $c$ strictly between
+$2D_*$ and $\delta_q/2$. We obtain
+\[
+                  (c-2D_*)h(P)\le \log d+C_{c,d}.
+\]
+The coefficient is positive. Enumerate algebraic coordinate ratios
+as in Theorem 4, now taking all roots of degree at most $d$ and
+testing the degree of the compositum generated by each tuple.
+Delete constant powers for odd $k$. This computes the finite list.
+\end{proof}
+
+This recovers the linear-size alternative for these exponents by a
+surface argument. The type bound of [R, Theorem 3.1] already gives
+that alternative by a different route. The logarithmic estimate here
+uses the surface dimension and the split-relation lemma. It treats
+variable-leading quadratics and does not assert a version for general
+degree-$k$ polynomials.
+
+\subsection{Eliminating all surviving tuples}
+A finite list uniform over fields is not immediately eliminated by a
+single further evaluation. A tuple whose own point field has small
+degree might simply adjoin the new root. The next induction removes
+that possibility.
+
+\begin{prop}\label{p:tests}
+Assume [V, Theorem A]. A set of $q(d,k)+1$ nonnegative integer
+arguments can be computed, containing $0,1,2$, such that every
+polynomial of degree at most two taking $k$th-power values on that set
+over a number field of degree at most $d$ is trivial.
+\end{prop}
+\begin{proof}
+The zero polynomial is immediate. Put $d'=\lfloor d/k\rfloor$.
+If $d'\ge1$, each of the two bounds defining $q(d,k)$ increases by
+at least one from $d'$ to $d$, since $h$ increases by one and
+$4(d-d')/(k-1)\ge1$. Thus $q(d,k)\ge q(d',k)+1$.
+Include the entire set from the induction at $d'$ among the first
+$q(d,k)$ arguments. If $d'=0$ start with $0,1,2$. Add arbitrary
+unused nonnegative integers to reach $q(d,k)$.
+
+Apply Proposition~\ref{p:finite} to these arguments. For each
+nontrivial signed tuple normalize a nonzero entry to one and let
+$G$ be its quadratic of values in the point field $F$.
+All the tested values have roots in $F$. Therefore $[F:\Q]>d/k$
+by induction. Triviality in the square case is already detected
+over $F$ by the nonzero square evaluation. Each surviving $G$ is
+nonconstant and has a finite root of multiplicity $e$ prime to $k$.
+For $k=2$ the only excluded possibility would be a repeated root,
+and for odd $k$ both multiplicities one and two are allowed.
+
+For each member of the finite list choose a different rational prime
+splitting completely in a normal number field containing the
+coefficients and roots. Avoid bad denominators, zeros of leading
+coefficients and collisions of distinct roots. Such primes exist
+by the splitting theorem and can be found by enumeration. At a
+chosen place above its prime prescribe an integer congruent to the
+chosen root modulo $p$ and different from it modulo $p^2$. This is
+possible since the local field is $\Q_p$. Use the Chinese remainder
+theorem to impose all the prescriptions on a single new positive
+integer $a$, different from the earlier arguments. At the chosen
+prime of each $F$ we have $\operatorname{ord} G(a)=e$. Adjoining
+any $k$th root forces ramification index divisible by $k$, so the
+extension has degree exactly $k$. Thus no field of absolute degree
+at most $d$ containing that signed point can give the new root.
+Normalization by the first nonzero entry preserves this test even
+when the original coefficient scaling was defined only over the
+larger field. If the list is empty use any new argument.
+\end{proof}
+
+There is an elementary lower bound of logarithmic order for the
+number of chosen tests. For $m$ specified arguments, varying a
+nonzero rational $c$ in $T^2+c$ and adjoining the $m$ roots costs
+at most $k^m$ in field degree. These are nontrivial for all three
+exponents. Thus $m\le\lfloor\log_k d\rfloor$ can never suffice.
+One may pad the upper construction to $16h+10$ tests. The last
+argument need not be consecutive or small.

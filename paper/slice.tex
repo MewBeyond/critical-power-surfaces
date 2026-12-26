@@ -1,0 +1,393 @@
+\section{One pencil and the total degree}\label{sec:slice}
+
+We now count any finite collection of distinct curves $C$ satisfying
+\begin{equation}\label{eq:bad}
+                    10M(2g(C)-2)<H\cdot C .
+\end{equation}
+The parameters $m,M$ remain those of Section~\ref{sec:jets}.
+All constants in the final count are independent of the chosen
+collection. It is essential that one common section will impose
+conditions on all the curves.
+
+\subsection{Projection, reduction and translation}
+Choose a finite linear projection
+$\varphi:X\to\PP^2$, with homogeneous target coordinates $x_0,x_1,x_2$.
+It has degree $D$, pulls back $\OO(1)$ to $H$, and its determinant
+divisor is
+\[
+             R=\mathrm{div}(\det\dd\varphi)\sim(k+3)H.
+\]
+The map is flat by regularity of the target and the Cohen--Macaulay
+property of the source. Write $B_{\rm br}=\varphi(R)$ for the branch
+support. We can and do choose the projection so that every curve in
+the collection has image meeting the complement of $B_{\rm br}$.
+Indeed for one prescribed point of each curve the fibre of a general
+projection through that point is a transverse linear section. A
+general codimension-two linear subspace through the point is
+transverse there by the tangent space criterion and elsewhere by
+Bertini applied twice to hyperplanes through the point. It occurs as
+a fibre by taking a centre which is a hyperplane in this subspace
+avoiding the finite intersection. This gives a nonempty open condition
+per point, hence a common choice. This precaution also controls the
+other sheets in the norm used below.
+
+Take $[0:0:1]$ outside the branch support and all the projected curves.
+The pencil $u=x_1/x_0$ has no base point on the curves. On each
+normalization the map to $\PP^1_u$ has degree $H\cdot C$. The general
+fibre $Y$ on $X$ is smooth and connected. Away from the finite base
+locus this is Bertini, at the base locus it follows from étaleness, and
+connectedness follows from ampleness. It is a member of $|H|$ and the
+second coordinate $v=x_2/x_0$ gives a finite map $Y\to\PP^1$ of
+degree $D$, with $\deg R|_Y=(k+3)D$. On the affine part off
+$B_{\rm br}$ the full projection is étale.
+
+Spread out the finite collection, its smooth normalizations and
+their maps, the projection, and the auxiliary restriction curve in
+Lemma~\ref{l:top} over an integral finitely generated base. In
+characteristic zero the base can be shrunk to be smooth over a
+localization of $\Z$. Shrink also to preserve the degrees and genera,
+smoothness of the source curves, distinctness and geometric integrality
+of their images, birationality of each normalization map onto its image,
+and the indicated open conditions. For birationality one can spread
+the inverse isomorphisms on dense opens. These are finitely many data.
+There are geometric fibres at arbitrarily large primes. Smoothness
+of the base gives simultaneous lifts of a chosen geometric point
+through the nilpotent thickenings to $W_{m+1}(\kappa)$, hence lifts
+of the whole diagram. Take $p$ larger than the degrees of the maps
+to the pencil so that they are separable. All further lower
+requirements on $p$ are finite for the fixed choices.
+
+On this reduction choose $0\ne\sigma\in H^0(X,J_t(-\lambda H))$
+by Proposition~\ref{p:section}. Translate the two affine coordinates
+by Witt increments using the projective matrix
+\[
+ (x_0,x_1,x_2)\longmapsto
+     (x_0,x_1+\Delta_u x_0,x_2+\Delta_v x_0).
+\]
+On the étale chart lift the formal translation and identify the
+twisting lines by the matrix at level zero, preserving $x_0$.
+Let $\mathcal D^\alpha\sigma$ denote the coefficient of a monomial of
+increments, with $|\alpha_j|$ the sum of its two exponents at level $j$.
+Write
+\[
+             b(\alpha)=\sum_{j=0}^m(m+1-j)p^j|\alpha_j|.
+\]
+
+\begin{lem}\label{l:poles}
+The coefficient is a global section of
+$J_t\otimes\OO_X(-\lambda H+b(\alpha)R)$. In the positive slots of
+the projected affine coordinates, the coefficients of the scalar
+polynomial $x_0^\lambda\mathcal D^\alpha\sigma$ have poles bounded by
+\begin{equation}\label{eq:refinedpole}
+                  \big((2-1/m)t+b(\alpha)\big)R.
+\end{equation}
+Its energy is at most $t$.
+\end{lem}
+\begin{proof}
+We give the empty-boundary calculation of [V, Lemma 14.3], retaining
+the factor $2j-1$ before summation. On the étale affine chart
+translation preserves the energy bound, as the line identification
+and motion of the base involve only slot zero, and the remaining
+substitution is Witt addition.
+
+For extension across a prime divisor use its valuation ring with
+independent jet variables adjoined and localized at the original
+uniformizer. This is the Gauss valuation, measuring the minimum
+valuation of coefficients. In integral étale source coordinates at
+the jet and a regular projective chart on the target let $d$ be the
+determinant of the lifted Jacobian and $a$ its base. Thus $a$ cuts out
+$R$ in this chart. Over the fraction field $d$ is a Witt unit.
+The inverse Taylor series in target displacements has its ordinary
+degree-$\nu$ part cleared by $d^{2\nu-1}$ for $\nu\ge1$. The linear
+inverse uses the adjugate. A nonlinear term of degree $r\ge2$ uses
+$r$ earlier parts of total degree $\nu$, costing $2\nu-r$ powers
+of $d$ before one further application of the linear inverse.
+This proves the assertion recursively without factorial division.
+The projective translation in the chosen target chart is an integral
+power series in its Witt inputs, with zero displacement at the
+origin, so the same denominator works in input degree $\nu$.
+
+Scale each increment slot $j$ by $a^{(m+1-j)p^j}$. In a product of
+$\nu$ pure slots whose indices sum to $i$ the factor supplied is
+$[a]^{(m+1)\nu-i}$. The unscaled product $P$ belongs to $I_i$, hence
+is zero if $i>m$. Otherwise $([a]-d)^{m-i+1}P=0$. Expanding
+$[a]=d+([a]-d)$ shows that $[a]^{r+m-i}P$ is divisible by $d^r$
+within the integral Witt ring. Since
+\[
+                 (m+1)\nu-i\ge (2\nu-1)+m-i,
+\]
+the denominator clears. The argument is valid in every truncation
+by ordinary powers of the increment ideal. Witt inputs vanishing at
+the origin are nilpotent there, so only finitely many terms contribute.
+Passing through all truncations gives an integral formal displacement
+after scaling. Evaluating the section and transporting the line now
+shows that $a^{b(\alpha)}$ clears the extracted coefficient in an
+integral jet frame. This proves the first claim at every prime divisor
+and hence on the surface by local freeness and normality.
+
+For the second claim first remove that pole locally. Hold the base
+fixed and start with an arbitrary integral lifted jet over the
+valuation ring. If its projected base has coordinates $a_0,a_1,a_2$
+with one a unit, use the new homogeneous Witt coordinates
+\[
+      [a_0],\qquad [a_0](a_i/a_0,\xi_{1,i},\ldots,\xi_{m,i})
+                    \quad(i=1,2)
+\]
+with the $\xi$ independent. The new coordinates are integral even at
+the divisor of $a_0$, since each positive entry is multiplied by
+$a_0^{p^j}$. In the regular target chart the displacement belongs
+to $I_1$. Truncating at level $j$, terms of input degree $\nu>j$
+disappear. For the others the same expansion of $[a]-d$ shows that
+$[a]^{2\nu-1+j-\nu}$ clears a term, hence $[a]^{2j-1}$ suffices
+through that level. Thus the source coordinate in slot $j$ has poles
+of order at most $(2j-1)p^j R$. A monomial of energy at most $t$
+costs at most $(2-1/m)tR$, since $(2j-1)/j\le2-1/m$. Multiplication
+by $x_0^\lambda$ introduces no poles. Restore the previously removed
+pole to obtain \eqref{eq:refinedpole}.
+\end{proof}
+
+\subsection{Vanishing on the common slice}
+Use the following positive integers $N_c$ for $1\le c\le m+1$.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$k$ & $N_1$ & $N_2$ & $N_3$ & $N_4$ & $N_5$ & $N_6$\\
+\midrule
+$2$ & $10^8$ & $10^6$ & $40000$ & $3300$ & $720$ & $300$\\
+$3$ & $10^6$ & $50000$ & $2200$ & $430$ & &\\
+$5$ & $10^6$ & $3300$ & $280$ & $83$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take $T_0$ in Proposition~\ref{p:section} divisible by $20$ and
+each $N_c$, and put
+\[
+        T_c=t/N_c\quad (c\ge1),\qquad
+        B_c=\sum_{i=1}^c T_i,\qquad B_0=0,\qquad W=B_{m+1}/t .
+\]
+The three values of $W$ are respectively
+\[
+ \frac{50007499}{9900000000},\quad
+ \frac{1324933}{473000000},\quad
+ \frac{305304173}{19173000000}.
+\]
+Each satisfies
+\begin{equation}\label{eq:weights}
+ W<1/50,\quad M(k+3)W\le9/10,\quad
+       (2-1/m)+W<37/20.
+\end{equation}
+In particular for $b(\alpha)\le Wt$ the available negative twist
+is at least
+\[
+               \lambda-(k+3)b(\alpha)\ge t/(10M).
+\]
+For every curve satisfying \eqref{eq:bad} the sections
+$\mathcal D^\alpha\sigma$ in this range pull back identically to
+zero on the jets of its normalization. Indeed a nonzero pullback
+would give a nonzero associated symbol, by taking the first filtration
+step containing the section. The rank-one cotangent of the smooth
+curve and \eqref{eq:symbol} would then give
+\[
+     (\lambda-(k+3)b(\alpha))\,H\cdot C
+             \le q(2g(C)-2),\qquad
+     q=\sum_{j=1}^m p^j b_j\le\sum_{j=1}^m jp^j b_j\le t .
+\]
+This is impossible by the strict inequality \eqref{eq:bad}, also for
+$g\le1$ since $q\ge0$.
+
+Prescribe a general \emph{whole} Witt vector $U$ for $u$, including
+its positive slots. On $Y=(u=U_0)$ take $Y^\circ$ over the affine
+part off $B_{\rm br}$. In the free positive slots $z_1,\ldots,z_m$
+of the second vector, $x_0^\lambda\sigma$ becomes a regular function
+\[
+     F\ne0\quad\text{on}\quad Z=Y^\circ\times\AAf^m,
+      \qquad (y,z)\longmapsto (v(y),z_1,\ldots,z_m)\in W_{m+1}.
+\]
+The arrow is étale. Nonvanishing holds for general $U$ because the
+nonvanishing open in the full jet chart has dominant constructible
+image in the first Witt vector. Indeed the projection of this
+irreducible chart is dominant, and the nonzero section is nonzero
+on a dense open there.
+
+The intersections of the finite list with this fibre are smooth,
+pairwise distinct, off the branch support and away from ramification
+of the maps to the pencil, by generality of $U_0$. There are exactly
+$\sum H\cdot C$ of them. Each has a unique jet on the corresponding
+normalization with first vector $U$, by formal étaleness. At that jet
+all invariant coefficients of $F$ of pole cost at most $Wt$ vanish.
+Indeed these are precisely the restricted derivatives with no
+increments in the first vector. We have reduced the problem to
+counting distinct base points $y$ carrying jets with this property.
+
+\subsection{Verticality and a common component}
+Let $\mathcal I_c$ be the ideal generated on $Z$ by the invariant
+derivatives of $F$ of cost at most $B_c$, in particular
+$\mathcal I_0=(F)$. A point of $V(\mathcal I_1)$ has ordinary index
+greater than $T_1/(m+1)$ because cost is at most $(m+1)$ times weight.
+
+Take the norm of $F$ along $Y\to\PP^1_v$ with the $z_j$ treated as
+indeterminates. The resulting polynomial is nonzero, with weighted
+degree at most $Dt$ in the positive slots. Its coefficient poles
+are bounded by the pushforward of $2tR|_Y$, of degree
+$2t(k+3)D$, by Lemma~\ref{l:poles} at $\alpha=0$. Indeed the order
+of the norm at a Gauss valuation is the sum of the orders at its
+extensions counted with residue degrees. Equivalently multiply the
+conjugate polynomials on a splitting field and apply the same bound
+on each sheet. Clear finite poles by a polynomial in $v$ with just
+the required zeros. The resulting ordinary degree in $v$ is at most
+$2t(k+3)D$, including the original pole allowed at infinity.
+The scalar polynomial on $W_{m+1}$ thus has weighted degree at most
+$(2k+7)Dt$. On the open under consideration the covering splits
+formally, so one factor of the norm has the indicated index, all
+others are regular, and the clearing factor is a unit.
+
+Now $t=MT_0 p^m$, with $M,T_0,N_1,m$ fixed before $p$.
+Lemma~\ref{l:vertical} gives only finitely many possible values of
+$v$. Since $Y\to\PP^1$ is finite, each irreducible component of
+$V(\mathcal I_1)$ lies over a single point of $Y^\circ$.
+
+For a counted jet $z\in V(\mathcal I_{m+1})$, let $c\ge1$ be the
+first index at which the local codimension of $V(\mathcal I_c)$
+is at most $c$. There is such an index since $\dim Z=m+1$.
+The preceding codimension is at least $c$, also for $c=1$ since
+$F\ne0$. Nested supports force both codimensions to equal $c$.
+A maximal-dimensional component through $z$ at step $c$ is also
+a component at step $c-1$. Denote it by $D'$. It lies over a single
+$y$ by the preceding paragraph. At its generic point every generator
+of $\mathcal I_{c-1}$ has cost index strictly greater than $T_c$,
+by Lemma~\ref{l:costloss} and $B_c-B_{c-1}=T_c$. Count the distinct
+components selected in this fashion. Their number bounds the number
+of distinct $y$, even if several components lie over the same $y$.
+
+\subsection{Normal lengths with individual costs}
+At the generic point of $D'$, take a basis of independent differentials
+on $D'$ greedily from $v,z_1,\ldots,z_m$, in this order. Denote its
+indices by $K$ and the complementary indices by $J$. We have
+$0\in J$ and $|J|=c$. Projection onto the $K$ coordinates is
+generically finite separable, by the differential criterion over
+the perfect ground field. Set
+\[
+      P_J=\prod_{j\in J}p^j,\qquad
+      V_J=\prod_{j\in J}(m+1-j),\qquad
+      A_J=\prod_{j\in J\setminus\{0\}}j .
+\]
+
+The completion of the regular local ring of $Z$ at this generic
+point is identified with
+$\kappa(D')[[\Delta_j:j\in J]]$ by translating the generic point
+in just the indicated slots. Indeed the linearization of translation
+is lower triangular with diagonal one. Every nonzero combination of
+the $J$ columns has its first nonzero entry in $J$. In contrast a
+nonzero tangent vector to $D'$ has first nonzero coordinate in $K$,
+by the greedy construction and generic smoothness. Thus the increments
+map isomorphically to the normal space. The induced homomorphism of
+completed local rings is the identity on residue fields and an
+isomorphism on cotangent spaces. Regularity gives an isomorphism on
+associated graded polynomial rings, hence on completions.
+
+Let $\ell_{D'}$ be the length of the quotient by
+$\mathcal I_{c-1}$ in this local ring. It is finite by the component
+choice. All monomials of cost at most $T_c$ in the normal increments
+survive linearly independently. Positive costs prevent any term of
+the ideal from reaching them. Thus
+\begin{equation}\label{eq:normal}
+ \ell_{D'}\ \ge\
+  \#\{(a_j)\in\Z_{\ge0}^J:\sum_{j\in J}(m+1-j)p^j a_j\le T_c\}
+               \ \ge\ \frac{T_c^c}{c!\,P_J V_J}.
+\end{equation}
+For the last inequality start with vectors of ordinary sum at most
+$T_c$ and round each coordinate down after division by its cost.
+Each image has at most $P_JV_J$ preimages and there are
+$\binom{T_c+c}c$ initial vectors.
+
+\subsection{Counting isolated lengths}
+Group the selected components by $c,J$. Pass to the generic fibre
+over the $K$ coordinates and then to an algebraic closure of the
+resulting function field. Each selected $D'$ yields at least one
+isolated point of $\mathcal I_{c-1}$ of local length $\ell_{D'}$.
+Indeed localization at the generic base preserves the local ring at
+the component, and its residue field extension is finite separable.
+After scalar extension each residue factor contributes the original
+length. Distinct components give disjoint isolated points.
+
+Substitute $z_j=L_j^{jp^j}$ for $j\in J\setminus\{0\}$.
+This substitution is finite free of rank $P_J A_J$, hence multiplies
+total isolated length by $P_J A_J$. This includes any inseparability
+multiplicity. The generators now have ordinary degree at most $t$ in
+the $L_j$, by their energy bound. Lemma~\ref{l:poles} and
+\eqref{eq:weights} show that after homogenization they are sections
+of a common line bundle on $Y\times\PP^{c-1}$,
+\[
+        \OO_Y\big((37t/20)R|_Y\big)\boxtimes\OO_{\PP^{c-1}}(t).
+\]
+Its top intersection therefore gives
+\begin{equation}\label{eq:bez}
+    P_J A_J \sum_{D'}\ell_{D'}
+             \le \frac{37}{20} D(k+3)c\,t^c .
+\end{equation}
+
+Here isolated lengths suffice even if the system has excess components.
+Choose $c$ general combinations of generators. At each step discard
+positive-dimensional components contained in the base locus and
+intersect the remaining cycle properly. A discarded component cannot
+meet an isolated base point. Nefness makes its omitted contribution to
+the top degree nonnegative. Near an isolated base point the $c$
+equations thus give a system of parameters in a regular local ring.
+Its local intersection multiplicity is the colength of the parameter
+ideal, which dominates the colength of the original ideal. This proves
+\eqref{eq:bez}, also for $c=1$.
+
+\begin{proof}[Conclusion of Theorem 3]
+Combining \eqref{eq:normal} and \eqref{eq:bez} cancels every power of
+$p$. The number for a fixed $J$ is at most
+\[
+            \frac{37}{20}D(k+3)c\,c!\,
+                       \frac{V_J}{A_J}\,N_c^c.
+\]
+For a check on the sum, $\sum_J V_J/A_J$ over the sets of size $c$
+containing zero is the coefficient of $z^{c-1}$ in
+\[
+           (m+1)\prod_{j=1}^m\left(1+\frac{m+1-j}{j}z\right).
+\]
+Multiplying these coefficients by $c\,c!$ gives
+\[
+ \begin{array}{c|l}
+ m=5 & 6,\ 1044/5,\ 12258/5,\ 65376/5,\ 31320,\ 25920\\
+ m=3 & 4,\ 208/3,\ 312,\ 384.
+ \end{array}
+\]
+The total is independent of the collection. In the table we add the
+harmless reserve $(k+3)D=H\cdot R$ to the sum, so even a separate
+accounting of all ramification components would fit. The finite
+arithmetic is checked both by enumerating the normal sets and by
+multiplying the polynomial.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $10M$ & Sum including reserve & Strict upper bound $B$\\
+\midrule
+$2$ & $340$ & $7\,892\,416\,320\,383\,424\,000\,160$ & $10^{22}$\\
+$3$ & $530$ & $4\,982\,125\,639\,248\,162$ & $10^{16}$\\
+$5$ & $70$ & $9\,557\,861\,927\,880$ & $10^{13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each curve contributes positive integral degree and every finite
+collection satisfies the bound. There can only be finitely many such
+curves. Their total degree is therefore strictly below $B$.
+\end{proof}
+
+\begin{cor}\label{c:slope}
+Off the curves in Theorem 1, every irreducible curve on each of the
+three surfaces satisfies
+\[
+                     2g(C)-2\ge (2/B) H\cdot C .
+\]
+\end{cor}
+\begin{proof}
+If \eqref{eq:bad} fails, use $B>20M$. Otherwise $H\cdot C<B$ by
+Theorem 3, while $2g(C)-2\ge2$ by Theorem 1.
+\end{proof}
+The total degree estimate before this corollary works for all
+distinct configurations of the critical sizes. It is the identification
+of the removed curves in the corollary that uses consecutive marks.

@@ -1,0 +1,163 @@
+\section{The signed surfaces}\label{sec:models}
+
+Let $T=(t_1,\ldots,t_n)$ consist of distinct finite marks on a line over
+an algebraically closed field of characteristic zero. Denote the evaluation
+matrix by $U$, with rows $(1,t_i,t_i^2)$, and write $V$ for any matrix
+whose rows form a basis of the left kernel of $U$. The surface of interest is
+\begin{equation}\label{eq:signed}
+ X(T,k)=\{[Y_1:\cdots:Y_n]\in\PP^{n-1}\mid
+                 V(Y_1^k,\ldots,Y_n^k)^{\mathsf t}=0\}.
+\end{equation}
+For consecutive marks take the successive translates of $(-1,3,-3,1)$
+as the rows of $V$. They are independent by echelon form and kill
+every quadratic. This proves the equivalence with constant second
+differences, including sequences with a zero term. We denote this
+surface by $\X$. The sign terminology includes choices of arbitrary
+$k$th roots of unity when $k$ is odd.
+
+Write $P=\PP(H^0(\PP^1,\OO(2)))$, and let $L_i\subset P$ be the line
+of forms vanishing at $t_i$. Sending $[Y]$ to the unique projective
+binary quadratic $F$ with values proportional to the $Y_i^k$ gives
+\[
+ \pi:X(T,k)\longrightarrow P,\qquad
+ \pi^*\OO_P(1)=\OO_X(k).
+\]
+The factor of proportionality can always be put in $F$. We can make an
+affine change of the marks without extending the field. A projective
+change is allowed geometrically by rescaling each coordinate by a root
+of a nonzero constant. In particular, the treatment of roots at infinity
+will be intrinsic.
+
+\subsection{Smoothness, degree and minimality}
+The map $\pi$ is the base change of the finite coordinate power map along
+the plane $P\hookrightarrow\PP^{n-1}$. Off the lines $L_i$ it has degree
+$k^{n-1}$, with deck group
+\[
+                 G=\mu_k^n/\mu_k^{\mathrm{diag}} .
+\]
+A small loop about a general point of $L_i$ multiplies just the $i$th
+root by a generator. These elements generate $G$. Thus the open
+cover is connected. Every component of the complete intersection has
+dimension at least two, and finiteness implies that every component
+dominates the plane.
+
+At a point of $X$ write $Z=\{i:Y_i=0\}$. Its cardinality is at most two,
+since three rows of $U$ have nonzero Vandermonde determinant. The
+Jacobian of \eqref{eq:signed} is
+\[
+               kV\,\mathrm{diag}(Y_i^{k-1}).
+\]
+Any dependence between its rows gives a row vector supported in $Z$
+annihilating $U$. Even the first two columns of $U$ force that vector
+to vanish. The Jacobian therefore has rank $n-3$ everywhere. This
+proves smoothness and geometric integrality. Locally along $s=|Z|$
+branch lines, $\pi$ is, in regular parameters, a $k$th power map in
+$s$ coordinates and the identity in the other $2-s$. In particular
+a crossing of branch lines is a smooth point upstairs of multiplicity
+one. There are no exceptional divisors of resolution.
+
+Let $H$ be the hyperplane class, $c=n-3$, $D=k^c$ and $a=ck-n$.
+Adjunction and the tangent sequence give
+\begin{equation}\label{eq:chern}
+ H^2=D,\qquad K_X=aH,\qquad
+ c(T_X)=(1+H)^n(1+kH)^{-c},\qquad
+ c_2(X)=\frac{D}{2}(a^2+ck^2-n).
+\end{equation}
+In the three critical cases $a=k>0$. These are already minimal surfaces
+of general type with ample canonical class. The complete intersection
+has $q=0$ by Lefschetz. The Hilbert polynomial, using polynomial binomial
+coefficients, is
+\begin{equation}\label{eq:hilbert}
+ P_X(s)=\sum_{j=0}^c(-1)^j\binom cj
+             \binom{s-jk+n-1}{n-1}
+       =\tfrac12D s(s-a)+\chi(\OO_X).
+\end{equation}
+The independent count of $p_g$ takes the same sum at $s=a$, dropping
+terms with $a-jk<0$, by the homogeneous complete-intersection ring.
+Here and below $b_2$ denotes the second Betti number.
+\begin{center}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+$(n,k)$ & $D$ & $K^2$ & $c_2$ & $\chi$ & $p_g$ & $q$ & $b_2$ & $h^{1,1}$\\
+\midrule
+$(8,2)$ & $32$ & $128$ & $256$ & $32$ & $31$ & $0$ & $254$ & $192$\\
+$(6,3)$ & $27$ & $243$ & $405$ & $54$ & $53$ & $0$ & $403$ & $297$\\
+$(5,5)$ & $25$ & $625$ & $875$ & $125$ & $124$ & $0$ & $873$ & $625$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate Euler count uses the three strata of the arrangement. With
+$u=\binom n2$ and $v=n(3-n)$ it gives
+\[
+ e(X)=(3-u-v)k^{n-1}+v k^{n-2}+u k^{n-3}.
+\]
+Indeed $u$ counts the crossings and $v$ is the sum of the Euler numbers
+of the punctured lines. The script \code{geometry.py} enumerates every
+zero set, forms the symbolic Jacobian, checks the ranks and compares
+all three computations. It also checks Noether's identity
+$12\chi=K^2+c_2$.
+
+\subsection{Two explicitly recognizable divisors}
+Identify $P=\Sym^2\PP^1$ by factoring $F$. Let $\Delta$ be the conic
+of double roots. We use the reduced inverse images of $\Delta$ and of
+the line $\Lambda$ of even forms $F(t)=At^2+C$ in the centred coordinate.
+The latter line is defined for the symmetric configurations of the table.
+
+\begin{prop}\label{p:explicit}
+For $k=2$ the inverse image of $\Delta$ consists of $2^{n-1}$ sign
+lines. For odd $k$ its normalization is connected, with
+$2g-2=k^{n-2}(n(k-1)-2k)$. If $n=2m$ and the marks are $m$ opposite
+pairs, the reduced inverse image of $\Lambda$ has $k^m$ components,
+each of degree $k^{m-2}$ and canonical degree
+$k^{m-2}(m(k-1)-2k)$. In the odd critical case $(5,5)$ every component
+over $\Lambda$ has genus greater than one.
+\end{prop}
+
+\begin{proof}
+Write a double form as $(ut+v)^2$. In the square case we get precisely
+\[
+                 Y_i=\epsilon_i(ut_i+v),\qquad
+                 \epsilon_i=\pm1
+\]
+up to simultaneous negation. Different choices modulo negation are
+distinguished over a point away from the marks. For odd $k$ the
+monodromies on the conic are twice the standard inertia generators,
+since the evaluations vanish to order two. They still generate $G$.
+Riemann--Hurwitz for the normalized cover of the conic gives the formula.
+
+Over $\Lambda$ choose one representative $s_j$ from each pair. The
+equations become
+\[
+ Y_{-s_j}=\eta_j Y_{s_j},\qquad
+ \eta_j\in\mu_k,\qquad
+ Y_{s_j}^k=As_j^2+C .
+\]
+The last system gives the signed cover of a line with $m$ distinct
+branch points, of degree $k^{m-1}$ over the line. Its inertia generators
+prove connectedness. At most one coordinate in the shorter tuple
+vanishes. The same Jacobian argument gives smoothness as a complete
+intersection of $m-2$ hypersurfaces in $\PP^{m-1}$. Its degree and
+canonical degree follow by adjunction. For $(5,5)$ one simply retains the
+middle coordinate once. There are now three distinct inputs $0,1,4$ to
+the linear form and each component is a smooth plane quintic of genus
+six.
+\end{proof}
+
+In the two even rows put $E_2,E_3$ for the component with all $\eta_j=1$,
+in increasing order of positive marks. Their equations and chosen origins
+are
+\begin{equation}\label{eq:elliptics}
+\begin{aligned}
+ E_2\subset\PP^3:\quad &w^2=3v^2-2u^2,\qquad z^2=6v^2-5u^2,
+      &&O_2=[1:1:1:1],\\
+ E_3\subset\PP^2:\quad &w^3=3v^3-2u^3,
+      &&O_3=[1:1:1].
+\end{aligned}
+\end{equation}
+They are elliptic curves by the proposition. A tuple lies over $\Lambda$
+exactly when its paired powers are equal. Equality in one pair already
+suffices, by subtraction of the two evaluations. A tuple over $\Delta$
+defined over a number field in the square case comes from a square
+over that field. Indeed a rank-one binary form is a scalar times a
+square over the field, and any nonzero evaluation makes that scalar a
+square.

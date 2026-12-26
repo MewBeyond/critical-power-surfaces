@@ -1,0 +1,196 @@
+\section{Consecutive lengths and elliptic examples}\label{sec:runs}
+
+We complete Theorem 5 by separating three questions. How far can
+one go by an arbitrary choice of test positions? How far can a
+consecutive run go over all fields of bounded degree? Over a single
+given field, can the exact last possible length be determined?
+The interpolation bound addresses the first question. The second and
+third require a window argument and, for exact determination,
+examples reaching the first finite window or one place short of it.
+
+\subsection{Projective windows}
+Let $\mathcal L$ be a finite list of all projective nontrivial signed
+tuples of some length $q$ in the collection of fields under
+consideration. Let $\mathcal P$ be the finite set of associated
+projective quadratics, forgetting the individual roots. If a
+nontrivial run of length $L\ge q$ exists, every consecutive
+$q$-term window supplies a member of $\mathcal P$. These members
+are distinct. Indeed the leading coefficient of a nonconstant
+polynomial is unchanged by translation, and its next coefficient
+changes by its degree times the leading coefficient times the shift.
+Triviality is translation-invariant. Thus
+\begin{equation}\label{eq:window}
+                   L\le q-1+\#\mathcal P .
+\end{equation}
+The same bound is automatic for shorter lengths.
+Proposition~\ref{p:finite} with $q=q(d,k)$ gives a computable uniform
+upper bound over all fields of absolute degree at most $d$.
+It does not decide the possible lengths below $q$ if the list is
+empty.
+
+For a \emph{fixed} number field $K$ we can take much shorter starting
+windows. By Theorem 4 at lengths eight and six respectively, there are
+only finitely many nontrivial tuples outside the symmetric families,
+and the list is effective. On an interval of length $n$ a quadratic
+$F(T)=aT^2+bT+c$ is symmetric precisely when
+\[
+                        b+(n-1)a=0 .
+\]
+This follows by comparing the first and last evaluations, or
+translating to the centre. Symmetry also on the next interval forces
+$b+(n+1)a=0$, hence $a=b=0$. Consequently any nontrivial interval of
+length $n+1$ has at least one of its two $n$-windows on the finite
+list. Enumerate each missing endpoint in either direction, solving
+the one remaining $k$th-power equation in $K$, and remove projective
+duplicates. Three evaluations in the retained window determine $F$ in
+the chosen scaling, so this procedure omits no extension. For fifth
+powers the whole five-term surface already has an effective finite
+list. We may therefore take
+\begin{equation}\label{eq:start}
+               q_K(2)=9,\qquad q_K(3)=7,\qquad q_K(5)=5
+\end{equation}
+as finite starting windows. For these particular lengths, finiteness
+in the first two cases also follows from the supercritical slope.
+
+Given such a list one can test all lengths from $q_K(k)$ up to
+\eqref{eq:window} by evaluating each initial quadratic at the further
+integers and testing powers in $K$. To obtain an \emph{exact} maximum
+when no starting window survives, we give examples of length
+$q_K(k)-1$ over $\Q$.
+
+\subsection{The symmetric families over the rationals}
+The following small-prime counts verify that the two symmetric models
+\eqref{eq:elliptics} have infinitely many rational points. For each
+$[u:v]\in\PP^1(\F_p)$ take a representative and count its choices of
+$w$ and, in the square case, $z$. There is no point with $u=v=0$.
+The branch parameters remain distinct at the primes used, and the
+Jacobian test of Section~\ref{sec:models} gives good reduction.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Curve & First $(p,\#E(\F_p))$ & Second $(p,\#E(\F_p))$
+ & Bound on torsion order\\
+\midrule
+$E_2$ & $(7,12)$ & $(11,16)$ & divides $4$\\
+$E_3$ & $(5,6)$ & $(7,9)$ & divides $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Prime-to-$p$ torsion injects at good reduction. Each of the two
+primes in a row is prime to the group order at the other prime,
+giving the stated gcd bounds. On $E_2$ the eight points
+$[1:\pm1:\pm1:\pm1]$ already exceed the torsion bound.
+On $E_3$ take $P=[4:1:-5]$ and $O=[1:1:1]$. Modulo five, $P$
+is a flex and $O$ is not. Indeed the Hessian determinant is
+$-1296uvw$. Equivalently the tangent has triple contact at the
+first point but not the second. Thus $3P$ as a divisor is linearly
+equivalent to a plane section, while $3O$ is not, since all sections
+of the hyperplane bundle come from lines. This rules out
+$3(P-O)=0$ on the reduction, hence over $\Q$. It follows that $P-O$
+has infinite order.
+
+The finite maps to the line of even forms have finite fibres.
+Removing constants and repeated forms leaves infinitely many
+nontrivial rational runs of lengths eight and six respectively,
+consistent with the earlier constructions discussed in [GF].
+In fact on $u\ne0$ the cubic $E_3$ is exactly the curve
+$3U^3-V^3=2$ of [AEK, Theorem 2.4], with $U=v/u$, $V=w/u$.
+Their construction gives six ordinates in arithmetic progression.
+We use the family here as a lower example. The classification
+in Theorem 1 also excludes any other low-genus image on the
+six-input surface.
+For fifth powers use
+\[
+                       F(T)=(T-1)(T-2)/2
+\]
+with values $1,0,0,1$ at $0,1,2,3$. More generally two arbitrary
+distinct fifth powers assigned at the two opposite pairs of a
+four-term interval determine the even quadratic after centring.
+These examples complete the algorithm for the exact maximum of
+nontrivial consecutive runs over any fixed $K$.
+For rational sequences with arbitrary second difference, clearing a
+common denominator of the signed roots gives the same maximum for
+integer sequences.
+
+\subsection{Scaling the ordinate progression}
+For $k=3$ consider the Mordell curves $y^2=x^3+b_0$ with
+$b_0\ne0$. For comparison the same argument works for
+$y^2=x^5+b_0$. Require the ordinates to make a progression with
+nonzero step, allowing repeated abscissae. Identify simultaneous
+changes
+\[
+                     (x,y,b_0)\mapsto
+               (\mu^2 x,\mu^k y,\mu^{2k} b_0),\qquad \mu\in K^\times .
+\]
+For a signed tuple $U_i^k=F(i)=ai^2+bi+c$ with $a\ne0$ and
+$\Delta=b^2-4ac\ne0$, put
+\begin{equation}\label{eq:mordell}
+ x_i=aU_i,\qquad y_i=a^{(k+1)/2}(i+b/(2a)),\qquad
+ b_0=a^{k-1}\Delta/4 .
+\end{equation}
+Completing the square gives $y_i^2=x_i^k+b_0$.
+Multiplying the original tuple by $\lambda$ multiplies the
+coefficients by $\lambda^k$, so \eqref{eq:mordell} changes by the
+displayed scaling with $\mu=\lambda^{(k+1)/2}$.
+
+Conversely if $y_i=s+di$ with $d\ne0$, take $U_i=x_i$ and
+\[
+                  F(T)=d^2T^2+2dsT+s^2-b_0 .
+\]
+Its discriminant is $4d^2 b_0\ne0$. Applying \eqref{eq:mordell}
+back gives $(d^2x_i,d^ky_i,d^{2k}b_0)$, exactly the same scaling
+class. Starting from a signed tuple gives back its projective
+class as well. All operations are over the field of the tuple.
+In particular the finite lists and the uniform length bounds restrict
+to this problem just by testing two nonvanishings. The cubic family
+above has both nonvanishings outside finitely many parameter values,
+and the displayed four-term quadratic has them for fifth powers.
+This supplies the lower windows in these two applications and
+completes Theorem 5. Over $\Q$ one can again clear denominators by
+a single integral dilation of the indicated weights.
+
+\subsection{What these bounds decide}
+Over a fixed number field the least consecutive length forcing
+triviality is one greater than the computed maximum. Over $\Q$,
+testing the finite open list on $X_{8,2}$ for emptiness decides the
+asymmetric question of [GF, p.~2] under [V, Theorem A]. This
+particular test does not require enumerating the rational points on
+the symmetric elliptic curves. Likewise testing the finite list of
+seven-term cubes with $a\Delta\ne0$, and then extending survivors,
+addresses the maximal length in [GF, Conjecture 3]. Section 2 of
+[AEK] explains the gap in an earlier proposed exclusion of seven
+ordinates. The rank bounds of [GP1] give another approach to long
+progressions. We give terminating
+algorithms, without evaluating the effective Vojta constants in these
+examples.
+
+\lead{The monic specialization}
+For second difference two one can instead apply the seven-input
+geometric theorem of [R, Theorem A]. In the projective model with
+the extra mark at infinity, remove the sign lines and set the
+root at infinity to one. All residual curves have genus at least two.
+For a fixed field, applying \eqref{eq:EV} first on the surface and
+then to the canonical bundle of each such normalization, with
+$A=K_Y$ and $\eta=1/2$ on the curves, computes the finite residual
+list. Indeed the canonical maps of the curves are finite and their
+bounded-height images over a fixed field can be enumerated. The
+translation argument now applies with the nontrivial six-term example
+of [R, Proposition 4.1],
+\[
+                 (241,209,191,191,209,241)/60 .
+\]
+Thus one also has a fixed-field algorithm for the monic rational
+version using that earlier classification. The condition of being
+integral with second difference exactly two is not preserved by
+clearing denominators.
+
+\lead{A lower bound for consecutive tests in varying degree}
+For $L\ge2$ take $T(T-1)$ at $1-L,\ldots,L$. All values are
+nonnegative products of integers of absolute value at most $L$.
+Adjoining the $k$th roots of the primes up to $L$ costs degree
+at most $k^{\pi(L)}$ and suffices for every value, including zero.
+This quadratic has distinct roots and is nonconstant. Thus even
+$2L$ consecutive tests can fail in degree $k^{\pi(L)}$, as in the
+prime-adjunction construction of [R, \S4]. This illustrates why
+the number of freely chosen tests and the length of the required
+consecutive block are separate questions.

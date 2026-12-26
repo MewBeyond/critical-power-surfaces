@@ -1,0 +1,178 @@
+\section{Bounded entire maps}\label{sec:brody}
+
+We finish Theorem 1 analytically. Fix any smooth Hermitian metric on
+the compact surface $X$. A Brody curve here means a nonconstant
+holomorphic map $f:\C\to X$ of bounded derivative for the Euclidean
+metric on the source. Boundedness is independent of the chosen target
+metric. We will use a tensor which detects both projections of a
+lift of $f$.
+
+\subsection{A global quadratic differential}
+In a chart where the generic form is monic with roots $\alpha,\beta$,
+scale the signed coordinates to $Y_i^k=(t_i-\alpha)(t_i-\beta)$.
+Consider the symmetric differential
+\begin{equation}\label{eq:tensor}
+     q_X=\frac{(\alpha-\beta)^2\,\dd\alpha\,\dd\beta}
+                            {\prod_iY_i^{k-1}}.
+\end{equation}
+It is independent of the order of the roots and the common choice of
+$k$th root in the normalization, since $n(k-1)=4k$. Equivalently the
+denominator in homogeneous coordinates is divided by the fourth power
+of the leading coefficient. Under $z\mapsto(az+b)/(cz+d)$ the
+numerator changes by the factor
+\[
+             \frac{(ad-bc)^4}{((c\alpha+d)(c\beta+d))^4}.
+\]
+The evaluations acquire the factor $(ad-bc)^2$ divided by
+$(ct_i+d)^2(c\alpha+d)(c\beta+d)$. Rescale the fixed coordinates at
+each mark by the corresponding constant roots. The variable factors
+in the quotient cancel, so the new formula agrees up to a nonzero
+constant. In checking regularity we can always move infinity away from
+the roots and marks.
+
+At separated roots use a local coordinate at each value. A root at
+$t_i$ has coordinate $\alpha-t_i$ equal to a unit times $Y_i^k$,
+the other factor being nonzero. Taking a local root of the unit
+identifies the signed parameter with the orbifold parameter.
+Consequently the corresponding factor $Y_i^{k-1}$ cancels in the
+differential. At two distinct marked roots the two cancellations are
+independent. In these charts $q_X$ is a unit times the product of the
+two differentials in the local orbifold coordinates.
+
+At a double root set $S=\alpha+\beta$, $P=\alpha\beta$. We have
+\begin{equation}\label{eq:diag}
+   (\alpha-\beta)^2\dd\alpha\,\dd\beta
+   =S\,\dd S\,\dd P-(\dd P)^2-P(\dd S)^2
+   =\tfrac14 D(\dd S)^2-\tfrac1{16}(\dd D)^2,
+      \qquad D=S^2-4P .
+\end{equation}
+This is regular on an unmarked diagonal. For a marked collision
+move the mark to zero. Then $P=x^k$ with $x$ the normalized signed
+coordinate at the mark. After dividing by $x^{k-1}$ the middle
+expression becomes
+\[
+    kS\,\dd S\,\dd x-k^2x^{k-1}(\dd x)^2-x(\dd S)^2 .
+\]
+It vanishes as a tensor at $S=x=0$. Other factors are units there.
+This proves
+\[
+ q_X\in H^0(X,\Sym^2\Omega_X^1),\qquad
+ q_X=0\ \text{at every point over a marked double root}.
+\]
+
+\subsection{Two complete metrics on the same cover}
+For a Brody curve $f^*q_X=c\,\dd z^2$ with $c$ constant, by compactness
+and Liouville's theorem. If $c=0$, then either the image is on the
+double-root divisor or, on a disc of separated roots, one root is
+constant by the local formula. The latter condition puts the image on
+the preimage of a line in the coefficient plane, by analytic
+continuation. A nonconstant map from $\C$ into an algebraic curve
+lifts to its normalization, which must have genus at most one by
+uniformization. The algebraic classification applies.
+
+Assume $c\ne0$. The closure of the image of $f$ avoids the zero set of
+$q_X$ as a tensor. Indeed
+\[
+            |c|\le\|q_X(f(z))\|\cdot \sup_{\C}\|f'\|^2 .
+\]
+In particular the ordered pairs of roots cannot even accumulate at a
+marked diagonal point. At an unmarked collision \eqref{eq:diag}
+implies that $D\circ f$ has a simple zero. Form the Riemann surface
+$R$ of ordered roots by taking the finite double cover of the source,
+branched at these simple zeros. It may be disconnected. Take either
+connected component, still denoted by $R$, with finite proper map
+$\nu:R\to\C$. There are holomorphic maps
+$\alpha,\beta:R\to\mathcal O_k$ in the orbifold sense. They are local
+isomorphisms in uniformizing charts. Away from the diagonal this
+follows from the unit product description. At a collision the local
+parameter is $\sqrt{D}$ and the roots $(S\pm\sqrt D)/2$ have nonzero
+opposite derivatives in that parameter.
+
+\begin{lem}\label{l:complete}
+The pullbacks of the hyperbolic orbifold metric by $\alpha$ and by
+$\beta$ are complete smooth metrics on $R$.
+\end{lem}
+\begin{proof}
+They are smooth and positive by the local assertion. Off small
+neighbourhoods of unmarked collisions, the pairs consisting of a value
+of $f$ and its first derivative stay in a compact part of the tangent
+bundle with $q_X(f')=c$. Local separated charts and their two possible
+orderings give a positive lower bound on each orbifold derivative.
+For uniformity near the remaining collisions take compact limits of
+these jets. The marked collisions have already been excluded. At an
+unmarked diagonal jet, \eqref{eq:diag} implies $|\dd D(f')|>0$.
+In finitely many relatively compact charts near these jets this
+quantity is bounded below, while $|\dd S(f')|$ is bounded above.
+The derivatives in the $z$ coordinate off the branch points are
+\[
+        \frac12\,\dd S(f')\ \pm\
+                   \frac{\dd D(f')}{4\sqrt D}.
+\]
+Each is bounded away from zero sufficiently close to the diagonal.
+The target metric is smooth positive there. Thus each length element
+on $R$ dominates a fixed positive multiple of $|\dd\nu|$, with the
+inequality also valid at the branch points. A Cauchy sequence has
+bounded image in $\C$ and lies in a compact set by properness of
+$\nu$. Smooth positivity gives convergence.
+\end{proof}
+
+\subsection{A single orbit in a product}
+Lifting the two local uniformizations to the universal cover of $R$
+gives complete local isometries to $\HH$, each for its own metric.
+The continuation across a cone uses the local parameter with
+ramification exactly $k$. A complete local isometry to the simply
+connected hyperbolic plane is an isometry onto it. The two identifications
+of the universal cover are conformal, so their transition is an element
+$g\in G=\PSL_2(\R)$. The image of the ordered pair of maps is therefore
+\begin{equation}\label{eq:graph}
+             \{(\Gamma_k z,\Gamma_k g z):z\in\HH\}.
+\end{equation}
+
+\begin{lem}\label{l:orbit}
+For a cocompact lattice $\Gamma<G$, the set in
+\eqref{eq:graph} with $\Gamma_k$ replaced by $\Gamma$ is dense in
+$(\Gamma\backslash\HH)^2$ unless $g\in\Comm^+(\Gamma)$.
+\end{lem}
+\begin{proof}
+Use the right diagonal $G$-orbit of $(\Gamma,\Gamma g)$ on
+$(\Gamma\backslash G)^2$. The diagonal group is generated by
+one-parameter unipotent subgroups. Ratner's orbit closure theorem
+[Ra] gives a homogeneous closure of finite invariant volume.
+The only connected intermediate groups are the diagonal and $G^2$.
+Indeed the quotient of the product Lie algebra by the diagonal is the
+adjoint representation of a simple Lie algebra, hence irreducible.
+Also the normalizer of the diagonal in $G^2$ is the diagonal since
+$G$ has trivial centre. In the diagonal case the stabilizer
+$\Gamma\cap g^{-1}\Gamma g$ is a lattice and has finite index in both
+lattices by comparing covolumes. Otherwise the orbit is dense, as is
+its projection to the product of the two orbifolds.
+\end{proof}
+
+The marked diagonal exclusion rules out density, so $g$ is in
+$\Delta_k$ by Proposition~\ref{p:comm}. The identity coset gives an
+identically repeated root, impossible for $c\ne0$. The other coset
+puts the image over the even line $\Lambda$. When $k=5$, surjectivity
+onto the first factor forces the marked double root at zero. For
+$k=2,3$ we have exactly the elliptic families already found. This
+finishes the assertion on Brody curves. In the fifth-power case the
+compact Brody criterion [B] now proves Kobayashi hyperbolicity. For
+the other two surfaces this argument only classifies maps with
+bounded derivative.
+
+\begin{cor}\label{c:alg}
+There is a positive real constant $\epsilon_X$ such that every
+irreducible curve of $X_{5,5}$ satisfies
+$2g-2\ge\epsilon_X\,H\cdot C$, unconditionally.
+\end{cor}
+\begin{proof}
+The compact hyperbolic target has its infinitesimal Kobayashi metric
+bounded below by a positive multiple of the fixed Hermitian metric,
+by the normal-family form of Brody's lemma. Pull back to the universal
+disc of the normalization of $C$, whose genus is at least two.
+Contraction bounds the induced Fubini--Study area by a fixed multiple
+of its hyperbolic area $2\pi(2g-2)$. The former area, with integral
+normalization, equals $H\cdot C$.
+\end{proof}
+This argument gives no numerical value for $\epsilon_X$. The
+algebraic jet estimate below has a different purpose, giving a
+specified bound with a finite exceptional degree on each surface.

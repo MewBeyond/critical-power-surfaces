@@ -1,0 +1,212 @@
+\section{Two elliptic models at once}\label{sec:mixed}
+
+Consider the fixed product $A_2\times A_3=E_2^u\times E_3^v$ with
+$u,v\ge1$. Write $r_i$ for rank on $A_i$ over the corresponding
+endomorphism algebra modulo torsion. The two factors use different
+algebras. In particular $E_2,E_3$ are not isogenous.
+We allow equations coupling the two sets of coordinates.
+
+\begin{prop}\label{p:mixed}
+Assume [Z] for the fixed ambient varieties below. For a constructible
+subset of $A_2\times A_3$ over $\qq$ and two integers $t_2,t_3\ge0$
+one can compute the Zariski closure of its algebraic points with
+$(r_2,r_3)=(t_2,t_3)$. For a closed irreducible input the degree of
+the answer is bounded recursively in its degree, with fixed ambient
+data. Emptiness, dimension, infinitude and the list in the finite
+case are effective.
+\end{prop}
+
+\subsection{Three dimension tests}
+For irreducible closed $W$ let $W_i$ denote its projection to $A_i$.
+These projections are closed by properness. Put
+\[
+ e=\dim W,\qquad e_i=\dim W_i,\qquad
+ \ell_i=\dim\langle W_i\rangle_{\rm tor},\qquad h_i=\ell_i-t_i.
+\]
+The smallest torsion coset of $W$ is the product of those of $W_i$.
+Indeed a connected abelian subvariety splits into its two projected
+subvarieties, by complete reducibility and the absence of nonzero
+homomorphisms between the two types of simple factors. Apply this
+also after torsion translation.
+
+Use the two single-model ambient varieties from
+Section~\ref{sec:unlikely}, and for the product use the Kuga variety
+over the modular curve with fibre $E_2^u$ at the chosen point, times
+the fixed CM Kuga variety $E_3^v$ over a special point. The latter
+is the full fibre of the universal power over that CM point.
+Equivalently take the product of the universal powers and restrict
+the second pure coordinate to its special point. These are fixed
+connected mixed Shimura varieties at congruence level. All level
+structures, embeddings and data of [Z, \S6.3] are fixed as before.
+
+The special dimension in the product is $1+\ell_2+\ell_3$.
+For the upper bound take the product of the two special closures.
+For the lower bound the pure projection must cover the modular
+curve, since the first point is non-CM. A special subvariety has
+fibres that are finite unions of torsion cosets of the fixed relative
+dimension, by the same abelian-family argument used in
+Lemma~\ref{l:specdim}. In this case the representation is the direct
+sum of the two abelian representations, with the second coming from
+the CM datum. A rational subrepresentation cuts out an abelian
+subvariety of each fibre, and the rational translation gives torsion.
+In our fibre any such coset containing $W$ has dimension at least
+$\ell_2+\ell_3$. This proves the lower bound. In all three tests
+we may subtract the constant base contribution to obtain the
+reduced defects $c(W_i)=\ell_i-e_i$ and
+$c(W)=\ell_2+\ell_3-e$.
+
+\begin{lem}\label{l:twoslice}
+If $h_2,h_3\ge0$ and
+\begin{equation}\label{eq:twoslice}
+             h_2\le e_2,\qquad h_3\le e_3,\qquad h_2+h_3\le e,
+\end{equation}
+then the requested points are dense in $W$, assuming finiteness
+of the optima of $W$.
+\end{lem}
+\begin{proof}
+We first need a single dominant coordinate projection onto
+$E_2^{h_2}\times E_3^{h_3}$. For the rational functions used in
+the proof of Proposition~\ref{p:interval}, take the spans $U_i$ of
+their differentials in the space of differentials of $\qq(W)$
+over $\qq$. By separability they have dimensions $e_i$, and
+$\dim(U_2+U_3)=e$. Choose first $\min(h_2,e-e_3)$ differentials
+from the first group independent modulo $U_3$. Extend them in that
+group to $h_2$ independent elements with span $L$. Then
+\[
+    \dim\big((U_3+L)/L\big)=e_3+\min(h_2,e-e_3)-h_2\ \ge\ h_3 .
+\]
+Thus $h_3$ differentials from the second group can be added.
+Independence gives the claimed dominance. This linear argument
+explains why all three inequalities enter.
+
+As before, start in any nonempty open of $W$ and remove all its
+proper optima. Take a fibre component $V$ meeting what remains, over
+a torsion value of the chosen projection, of dimension $e-h_2-h_3$.
+If $\ell'_i$ are its two projected torsion dimensions, then
+$\ell'_i\le\ell_i-h_i$ separately, by taking the corresponding
+fibres of the two torsion cosets. A strict inequality on either
+side would give $c(V)<c(W)$ and hence put $V$ in a proper optimum.
+Thus $\ell'_i=t_i$ for both $i$. Apply the simultaneous assertion
+of Lemma~\ref{l:full} to $V$.
+\end{proof}
+
+\subsection{A terminating recursion}
+\begin{proof}[Proof of Proposition~\ref{p:mixed} and conclusion of Theorem 6]
+Work on one irreducible closed $W$. Compute the three lists and
+their dimensions by [Z, Theorem 1.2]. If some $h_i<0$, there is no
+point of that rank. If \eqref{eq:twoslice} holds, return $W$.
+Otherwise use any one of the failed inequalities.
+\begin{itemize}
+\item If $h_i>e_i$, the requested projection has rank strictly
+below $c(W_i)$. Take all proper optima of $W_i$ with reduced defect
+at most $t_i$. Intersect their inverse images with $W$.
+\item If $h_2+h_3>e$, then $t_2+t_3<c(W)$. Take all proper optima
+of $W$ with reduced defect at most $t_2+t_3$.
+\end{itemize}
+In either case enlargement shows that the resulting finite list
+covers all requested points. Its members are proper in $W$, since
+in the first case $W$ dominates $W_i$. Recurse on their irreducible
+components and return the union of the answers. Dimension decreases
+strictly. The accepting step is dense by Lemma~\ref{l:twoslice},
+and the rejecting step cannot lose a requested point. Thus the
+union is precisely the closure. As in Proposition~\ref{p:interval},
+work piecewise on open subsets of irreducible closed varieties for
+constructible inputs. A zero-dimensional answer gives the points
+themselves.
+
+For a uniform degree bound use the indicated degree-three embeddings
+on fibres and their Segre product. If $D=\deg W$ then $\deg W_i\le D$.
+Indeed the multidegree with $e_i$ general first hyperplanes from
+the chosen factor and $e-e_i$ from the other counts $\deg W_i$
+times a positive general fibre degree. It occurs with positive
+coefficient in the expansion of $D$. Let $F(D)\ge1$ be the maximum
+of the three recursive bounds in [Z, Theorem 1.1] over input degrees
+at most $D$. Put
+\[
+ C=2^{u+v}\max(3^u u!,3^v v!),\qquad L(D)=C D F(D).
+\]
+For an optimum $T$ in a projection, its cylinder in the product
+has degree at most $C\deg T$ by the Segre formula.
+The projective Bézout inequality, also for improper intersections,
+bounds the sum of the degrees of the components of the intersection
+with $W$ by $CD\deg T$. Thus the total degree in any one recursive
+step is at most $L(D)$, including the case of a failed total
+inequality. There are at most $L(D)$ children. For remaining
+dimension at most $j$, valid nondecreasing bounds are
+\[
+        B_0(D)=D,\qquad B_{j+1}(D)=D+L(D)B_j(L(D)).
+\]
+This also bounds the degree of every union at termination. Combining
+this result with \eqref{eq:interval} and Section~\ref{sec:unlikely}
+proves Theorem 6.
+\end{proof}
+
+\begin{example}
+Take a two-coordinate shift curve $D\subset E_2^2$ through a torsion
+pair with distinct finite ratios. Such pairs exist already on
+$E_2[4]$, since there are sixteen points and each ratio fibre has at
+most four. Choose the shifts as those ratios. In $D\times E_3$ one
+has $(\ell_2,\ell_3)=(2,1)$ and $(e_2,e_3,e)=(1,1,2)$. The target
+$(0,1)$ passes the total test, with equality, but fails the first
+projection test. Its closure is the nonempty finite union of the
+copies of $E_3$ over torsion pairs on $D$. This shows that a single
+test on the sum of the ranks would give the wrong decision about
+density.
+\end{example}
+
+\subsection{A coupled family with a common parameter}
+As a geometric application take $m_2,m_3\ge1$ and prescribe shifts
+within each of the two types, distinct within that type. Impose
+the equations of Section~\ref{sec:unlikely} with the \emph{same} $x$
+for both. On one component of each type write $N_i$ for its covering
+degree and $b_i$ for the number of its finite branch values. For a
+single coordinate the formulas still hold by the original equations.
+Let $b_{23}$ be the number of values common to the two branch sets.
+
+\begin{cor}\label{c:coupled}
+Each pair of components gives one irreducible curve over the common
+parameter, of degree $N=N_2N_3$ over that line. Its genus and its
+degree in the product embedding satisfy
+\[
+  2g-2=N\left(-2+\frac{b_2}{2}+\frac{2b_3}{3}
+                         -\frac{b_{23}}{3}\right),\qquad
+  D=3N\left(\frac{m_2}4+\frac{m_3}3\right).
+\]
+Under [Z] the three rank pairs
+\[
+           (m_2,m_3),\quad(m_2-1,m_3),\quad(m_2,m_3-1)
+\]
+each occur densely. All remaining pairs together give a finite
+computable set, bounded in cardinality independently of the shifts
+for fixed $m_2,m_3$.
+\end{cor}
+\begin{proof}
+The two Galois extensions have coprime degrees, so are linearly
+disjoint over $\qq(x)$. As in Proposition~\ref{p:shift} the
+generic computation accounts for all components. At a common branch
+value the inertia order is six, since the two local indices are
+coprime. The contribution there is $5/6$ rather than $1/2+2/3$,
+giving the correction in Riemann--Hurwitz. Each coordinate has
+degree $N/4$ or $N/3$, proving the degree formula.
+
+Here $e=e_2=e_3=1$ and $\ell_i=m_i$ by
+Lemma~\ref{l:norelations} and dominance on each component.
+The three dense cases are exactly \eqref{eq:twoslice}.
+At any remaining attainable pair the total drop is at least two.
+The desired points are then proper optima of the curve.
+Their number is bounded by the fixed-ambient function evaluated at
+$D$. Sum over the $4^{m_2}/N_2$ components and maximize over the
+possible $N_2$ as before. Restriction to the finite-ratio open only
+deletes finitely many points.
+\end{proof}
+
+For one coordinate of each kind use $t_2=x$ and
+$t_3=x+\sqrt[3]{2/3}-\sqrt{2/3}$ with positive real radicals.
+Exactly one branch value is common, since the other cubic branch
+values are nonreal. This gives a curve of genus eleven and degree
+twenty-one. With disjoint branch sets its genus would be thirteen.
+
+The argument uses [Z] only on fixed ambient varieties. It computes
+closures and finite lists. It does not bound the heights of all
+points in a positive-dimensional stratum, and it makes no claim
+that the set of any given rank is itself constructible.

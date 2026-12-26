@@ -1,0 +1,143 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,left=26mm,right=26mm,top=27mm,bottom=26mm,
+  headheight=15pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,array,graphicx}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{texgyrepagella-regular.otf}[
+  BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,
+  BoldItalicFont=texgyrepagella-bolditalic.otf,Numbers=Lining]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,
+  ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\setmathfont{texgyrepagella-math.otf}
+\newfontfamily\cn{FandolSong-Regular.otf}
+\usepackage{tikz,fancyhdr,titlesec,enumitem}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{172F4B}
+\definecolor{tide}{HTML}{06675F}
+\definecolor{slate}{HTML}{46617A}
+\definecolor{copper}{HTML}{A44725}
+\definecolor{wash}{HTML}{ECF5F5}
+\hypersetup{pdftitle={Quadratic progressions at the three critical exponents},
+ pdfauthor={},pdfsubject={Eight squares, six cubes and five fifth powers},
+ colorlinks=true,linkcolor=tide,urlcolor=tide,citecolor=tide}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Quadratic progressions}
+\fancyhead[R]{\small\sffamily\color{slate}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\sffamily\color{tide}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{tide}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\textcolor{tide}{\thesubsection}}{.65em}{}
+\titlespacing*{\section}{0pt}{3ex plus .5ex}{1.4ex}
+\titlespacing*{\subsection}{0pt}{2.5ex plus .3ex}{.8ex}
+\setlist{itemsep=.18em,topsep=.45em,leftmargin=1.55em}
+\newcommand{\claim}[2]{\par\smallskip\noindent{\sffamily\bfseries\color{tide}Theorem #1.}\enspace #2\par}
+\providecommand{\gt}{>}
+\newcommand{\X}{X_{n,k}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Area}{\operatorname{area}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\refitem}[2]{\par\smallskip\noindent\hangindent=3.3em\makebox[3.3em][l]{\sffamily\bfseries\color{tide}[#1]}#2\par}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\qq}{\overline{\Q}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Comm}{\operatorname{Comm}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spc}{\operatorname{sp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[prop]{Example}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{.08em plus .06em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=7000
+\clubpenalty=7000
+\numberwithin{equation}{section}
+\begin{document}
+\renewcommand{\setminus}{\mathbin{\backslash}}
+\thispagestyle{empty}
+\pdfbookmark[1]{Abstract and main theorems}{front}
+\noindent{\sffamily\bfseries\small\color{tide}DIOPHANTINE GEOMETRY\quad
+\textcolor{slate}{/}\quad RESEARCH ARTICLE}\par
+\vspace{4mm}
+\noindent{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}
+Quadratic progressions at the\\three critical exponents\par}
+\vspace{1mm}
+\noindent{\large\sffamily\color{slate}Eight squares, six cubes and five fifth powers}\par
+\vspace{3mm}
+\noindent{\cn 由 }\textbf{Gemini 4 Neon}\ {\cn 与 }\textbf{GPT-6.3 Astra}\ {\cn 一起完成}\par
+\noindent{\color{tide}\rule{\linewidth}{.75pt}}\par
+\smallskip
+\noindent{\large\sffamily\bfseries\color{ink}Abstract and main theorems}\par
+\smallskip
+\noindent Write $X_{n,k}$ for the projective surface of signed roots whose
+$k$-th powers have constant second differences. The common difference may vary.
+In this order take $(n,k)=(8,2),(6,3),(5,5)$. We work in characteristic zero.
+Curve counts are geometric and use the genus of the normalization.
+\input{claims}
+\medskip
+\noindent{\sffamily\bfseries\color{copper}Scope.}
+We do not decide existence of an asymmetric nontrivial rational
+eight-square point. Lean verifies specified reductions and certificates.
+The geometric and analytic arguments use the text and the indicated audits.
+\clearpage
+\input{guide}
+\input{introduction}
+\input{models}
+\input{equality}
+\input{mirrors}
+\input{uniformization}
+\input{brody}
+\input{elliptic}
+\input{picard}
+\input{reduction}
+\input{witt}
+\input{jets}
+\input{slice}
+\input{heights}
+\input{interpolation}
+\input{runs}
+\input{extensions}
+\input{unlikely}
+\input{strata}
+\input{mixed}
+\input{torsion}
+\input{correspondences}
+\input{verification}
+\input{references}
+\end{document}

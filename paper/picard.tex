@@ -1,0 +1,203 @@
+\section{From the surface to cyclic curves}\label{sec:pic}
+
+We now compute the full geometric Picard ranks. There are two ingredients.
+This section constructs the summands of second cohomology and exhibits
+Hodge classes. Section~\ref{sec:red} gives upper bounds. Throughout,
+cohomology without subscripts is rational singular cohomology over
+$\C$, and a Hodge class in degree two means a rational class of type
+$(1,1)$. By the Lefschetz theorem on divisor classes its dimension
+count is the Picard number. Geometric Néron--Severi ranks do not change
+under extension of algebraically closed fields in characteristic zero.
+
+\subsection{The ordered cover as a quotient}
+For this computation take the marks $0,1,\ldots,n-1$. Let $D$ be the
+smooth signed cover of the line of binary linear forms, given by
+$Z_i^k=ut_i+v$ in projective coordinates. It has group
+$G=\mu_k^n/\mu_k^{\rm diag}$. The same argument as for the line in
+Proposition~\ref{p:explicit} proves its smoothness and connectedness.
+Multiplication gives a morphism
+\[
+   D\times D\longrightarrow X,\qquad
+         ([Z_i],[W_i])\longmapsto [Z_iW_i] .
+\]
+Each input has at most one zero coordinate. The map is finite, since
+the unordered pair of roots is determined downstairs and only finitely
+many lifts of each root are possible. The map is invariant under
+$(g,g^{-1})$ and interchange of factors. A general fibre consists
+exactly of one orbit of these operations. The induced finite birational
+map of the quotient to the normal surface $X$ is an isomorphism.
+
+Rational cohomology of a finite quotient is the invariant cohomology,
+including for fixed points. One can take the invariant direct summand
+of the pushforward of the constant sheaf, since the map is finite and
+averaging is exact. Pullback respects Hodge structures. The factor
+classes in $H^2$ give a single invariant ample direction. In
+$H^1(D)\otimes H^1(D)$, the anti-diagonal requires the two characters
+to be equal, and interchange acts by the negative of ordinary swap.
+Consequently, over a splitting field,
+\begin{equation}\label{eq:kummer}
+        H^2(X)=\Q(-1)\ \oplus\!
+           \bigoplus_{a\ne0}\bigwedge\nolimits^2 V_a ,
+\end{equation}
+with scalar extension understood also on the left. Here $a$ ranges
+over characters and $V_a$ is the corresponding eigenspace in $H^1(D)$.
+The remaining action of $G$ on $X$, induced by action on the first
+factor, has character $a$ on the indicated exterior square. Thus the
+rational grouping of the summands is by character orbits. In
+particular, Hodge classes in different orbits give independent
+contributions.
+
+\subsection{Characters and differential forms}
+Index a character by a nonzero word $a=(a_i)$ with
+$0\le a_i<k$ and $\sum a_i=0\bmod k$. Use the inverse character on
+cohomology, so a generator multiplying the quotient coordinate $y$
+by $\zeta_k$ acts on $V_a$ by $\zeta_k^{-1}$. The cyclic quotient is
+the smooth model of
+\[
+                 D_a:\quad y^k=\prod_i(t-i)^{a_i}.
+\]
+Write $s$ for the support size. A choice of powers of $-1$ in this
+model can be absorbed over the algebraic closure. For the arithmetic
+tests we use the displayed model itself. Each nonzero weight is a
+unit modulo $k$. The $s$ branch points are totally ramified and
+infinity is unramified.
+
+Let $[v]_k$ denote the least nonnegative residue. With
+$y_j=y^j/\prod_i(t-i)^{\lfloor ja_i/k\rfloor}$ we have
+\[
+ y_j^k=\prod_i(t-i)^{[ja_i]_k},\qquad
+ h(a,j)=\frac1k\sum_i[ja_i]_k-1\qquad(1\le j<k).
+\]
+The differentials $t^r\dd t/y_j$ for $0\le r<h(a,j)$ form a basis
+of the holomorphic part of $V_{ja}$. Indeed the differential has
+order $k-1-[ja_i]_k\ge0$ at a ramified mark before the polynomial
+factor. A pole of a rational multiplier there costs at least $k$,
+and a pole at any ordinary finite point is also excluded. The
+condition at infinity is exactly the given degree bound. Conjugation
+gives the other Hodge dimension, so
+\begin{equation}\label{eq:hodgedim}
+          \dim V_{ja}=s-2,\qquad
+          h^{2,0}(\textstyle\bigwedge^2 V_{ja})=\binom{h(a,j)}2.
+\end{equation}
+There is no contribution in \eqref{eq:kummer} for $s<4$.
+
+Put $K=\Q(\zeta_k)$. Since $k$ is prime, the first nonzero entry
+can be normalized to one, giving one representative per Galois
+orbit. In rational terms the nontrivial orbit space in $H^1(D)$
+is $H^1(D_a)$, with its $K$-action. The summand in $H^2(X)$ for
+that orbit is the underlying rational Hodge structure of
+$\bigwedge^2_K H^1(D_a)$, as is seen by splitting $K$ into its
+embeddings. Hodge classes form a $K$-subspace, so the rank per
+character, denoted below by $r_a$, is multiplied by $k-1$ in the
+rational total. For example when $s=4$ the determinant line contributes
+one per character exactly when $h(a,j)=1$ for every $j$. Otherwise
+a nonzero rational class would generate the whole $K$-line, including
+an embedding of type $(2,0)$ or $(0,2)$, which is impossible.
+
+\subsection{The quadratic row}
+For $k=2$ there are $\binom84=70$ four-element supports, each giving
+one divisor dimension. A six-element support gives a genus-two curve
+$D_a$. Its contribution is the Picard number of its Jacobian, since
+$H^2$ of the Jacobian is the exterior square of $H^1$. There is
+always at least one class from the polarization.
+
+Exactly eight six-element supports are stable under a reflection of
+the line. This can be tested by sorting $t_1<\cdots<t_6$ and asking
+whether the three sums $t_j+t_{7-j}$ are equal. After translation put
+the three pairs at $\pm r_i$. The involutions $(t,y)\mapsto(-t,\pm y)$
+give maps to the elliptic curves
+\[
+     y^2=\prod_{i=1}^3(x-r_i^2),\qquad
+     v^2=x\prod_{i=1}^3(x-r_i^2),\qquad x=t^2,\quad v=ty .
+\]
+Their pullbacks span complementary eigenspaces on differentials.
+The Jacobian splits up to isogeny, giving at least two classes for
+each such support.
+
+The full support similarly splits the genus-three Jacobian up to
+isogeny into an elliptic factor and the Jacobian of
+\begin{equation}\label{eq:genustwo}
+              B:\quad v^2=x(x-1)(x-9)(x-25)(x-49),
+\end{equation}
+using centred marks and the two lifts of reflection. Section~\ref{sec:red}
+shows the twenty nonsymmetric genus-two factors and the Jacobian of
+$B$ have geometric Picard number one. In particular the latter is
+simple. An elliptic subvariety of an abelian surface would give a
+product decomposition up to isogeny, and two independent classes.
+There are therefore no homomorphisms between the two factors of the
+genus-three decomposition, so its total contribution is two.
+
+\subsection{Five-point weights and three-point maps}
+For $k=3,5$ a five-point support gives a $K$-space of dimension three
+in degree one. The following table lists the special pullbacks we
+need. We display words including any zero and take the target word in
+the order described below.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$k$ & Word $a$ & Target word $b$ & Base map\\
+\midrule
+$3$ & $011211,\ 112110$ & $111$ & Square about the centre\\
+$5$ & $12421$ & $122$ & Square about the centre\\
+$5$ & $13231$ & $131$ & Square about the centre\\
+$5$ & $11332$ & $131$ & Cubic after inversion\\
+$5$ & $14433$ & $343$ & Reversed cubic after inversion\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is the construction. For a palindromic support translated to
+$-2,-1,0,1,2$ with weights $(u,v,w,v,u)$, use $x=t^2$ with target
+points $(4,1,0)$ and weights $(u,v,[w/2]_k)$, where division is in
+$\Z/k$. The exponent at zero doubles and the other two split in pairs.
+For $11332$ use the same centred coordinate and put
+\[
+                  z=2/t,\qquad x=z^3-3z .
+\]
+The targets $(-2,2,\infty)$ have weights $(1,3,1)$. The identities
+\[
+   x-2=(z+1)^2(z-2),\qquad x+2=(z-1)^2(z+2)
+\]
+and the pole of order three give the five indicated weights modulo five.
+Reversing $t$ and multiplying the target word by three gives the last
+row. The word of a cover determines its geometric Kummer class here,
+since divisors with all valuations divisible by $k$ on the projective
+line are $k$th powers up to constants.
+
+Each map pulls a $K$-line in degree one into $H^1(D_a)$, injectively
+by trace. The orthogonal complement for the polarization is a
+two-dimensional $K$-space, stable under the $K$-action because its
+adjoint is complex conjugation. For all the indicated rows and every
+$j$,
+\[
+                         h(a,j)-h(b,j)=1 .
+\]
+Its determinant over $K$ is thus of type $(1,1)$ at every embedding.
+This proves $r_a\ge1$ in these six cases.
+
+\subsection{Six-point cubic words}
+For the following four normalized words the reflected entries sum
+to three in every pair,
+\[
+                 111222,\quad112122,\quad121212,\quad122112 .
+\]
+Replace powers of weight two by poles of weight one. The genus-four
+curve then has an equation
+\[
+       y^3=\frac{\prod_{a_i=1}(t-i)}{\prod_{a_i=2}(t-i)}
+\]
+with involution $\tau(t,y)=(5-t,1/y)$. It conjugates the cubic deck
+generator to its inverse. At each of $5/2$ and infinity there is exactly
+one fixed point, since the right side is respectively $-1$ and $1$.
+The quotient $B_a$ has genus two by Riemann--Hurwitz. Its pullback
+in degree one is the fixed subspace of $\tau$. Projection of that
+subspace to either character is an isomorphism after splitting $K$,
+since $\tau$ interchanges them. Equivalently,
+\[
+             H^1(B_a,\Q)\otimes_{\Q} K
+                         \ \simeq\ H^1(D_a,\Q)
+\]
+as $K$-Hodge structures, via the $K$-linear span of pullback. Hence
+$r_a$ is the geometric Picard number of $\operatorname{Jac}(B_a)$.
+This identification also holds for Frobenius on a character at primes
+$p\equiv1\bmod 3$ of good reduction, using the same involution and
+idempotents. In particular there is at least one class per character.

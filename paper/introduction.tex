@@ -1,0 +1,147 @@
+\section{Three borderline problems}\label{sec:intro}
+
+A quadratic can take eight consecutive square values without being a square.
+For instance, writing the arguments as the odd integers from $-7$ to $7$,
+one can impose the four conditions
+\[
+ c+a=u^2,\qquad c+9a=v^2,\qquad
+ c+25a=w^2,\qquad c+49a=z^2 .
+\]
+Eliminating $a,c$ leaves an intersection of two quadrics. This curve alone
+already gives infinitely many examples over $\Q$. It occurs with sixteen
+different choices of the relative signs on the two halves. How much of
+the geometry of the full eight-input problem can it explain?
+
+The same question for cubes leads to a plane cubic. For fifth powers the
+middle term of a block of five changes the answer. It is a branch value
+fixed by the reflection. The following table describes the outcome for
+geometric curves, with loci taken in the space of the roots.
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+$k$ & Marks in a centred coordinate & Repeated root & Reflection\\
+\midrule
+$2$ & $\pm1,\pm3,\pm5,\pm7$ & $128$ lines & $16$ quartics\\
+$3$ & $\pm1,\pm3,\pm5$ & high genus & $27$ cubics\\
+$5$ & $0,\pm1,\pm2$ & high genus & high genus\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the full answer at eight squares differs from the answer
+for a monic quadratic tested at seven consecutive arguments. Both are
+intersections of five quadrics in $\PP^7$. In the monic problem the eighth
+mark is infinity, a fixed point of the reflection about the middle
+finite mark. In the first row above neither fixed point is marked.
+
+\subsection{The questions and their scope}
+We consider nonzero polynomials $F$ of degree at most two, projectively
+scaled by $k$th powers when the ground field is specified. A run means
+that $F(i)=Y_i^k$ for consecutive integers $i$ starting at zero.
+Translation absorbs any specified starting point. Geometrically, the
+coordinates $Y_i$ are projective, and a choice of a root is retained
+for every nonzero value. We call a run trivial for $k=2$ when $F$ is a
+square of a linear or constant polynomial, and for $k=3,5$ when $F$ is
+constant. Symmetric runs can be nontrivial.
+
+García-Fritz [GF, Problems 1 and 2, Theorems 4--6] treats these
+variable-difference surfaces. For the exclusion of low-genus curves
+apart from the sign lines, the respective sufficient lengths there are
+$11,8,7$. The symmetric eight-square family and the conjecture of
+Browkin and Brzeziński about rational points are discussed in [GF,
+p.~2]. See [GX] for the symmetric problem. The explicit height
+problem for five integer squares of second difference two [Wu]
+fixes both the leading coefficient and an integral model.
+Theorem 1 locates \emph{all} the low-genus curves at $8,6,5$.
+Consequently it also classifies the corresponding nonconstant projective
+families over a function field with base of genus zero or one. A
+constant projective tuple means the run varies only by a common factor.
+
+The count is about positive-dimensional families. Existence of even one
+asymmetric nontrivial rational square run of length eight is a separate
+question. Theorem 4 reduces it to a terminating search under the stated
+input. It supplies neither the output of that search nor a conjectural
+numeric maximum. The distinction applies equally to the length of a
+progression in the $y$-coordinates on a Mordell curve.
+
+\subsection{Why the three exponents occur}
+The coefficient plane of binary quadratics is the symmetric square of a
+line. Order the two roots of the family on a curve, passing to a double
+cover if necessary. A root meeting a mark usually pays a ramification
+cost of $k-1$ for $k$ units of contact. A collision of the roots can lower
+this cost. Counting the diagonal divisor pays for the collisions. The
+coefficient left over in Riemann--Hurwitz is
+\[
+                 \delta=n(k-1)-4k .
+\]
+For $\delta>0$ the argument gives a linear genus bound with a specified
+slope. At $\delta=0$, equivalently $(n-4)(k-1)=4$, the three rows of the
+table exhaust the possibilities. Every inequality then has to be an
+equality on a low-genus curve. The leftover problem is one of hyperbolic
+geometry. Do the two ordered maps to the marked sphere have to differ by
+a symmetry of that sphere?
+
+The closest precedent is Ryan [R, \S\S2.1--2.7]. We use his strategy of
+passing from equality to the commensurator and of testing a polygon by a
+certified differential equation. We give the contact identities for
+general $k$, treat three different configurations, and certify the
+three real reflection polygons, including the corner of order ten.
+The nonarithmeticity and length certificates use only small-norm
+exclusions in explicit integer matrices. An independent application
+of the commensurator calculation, via a holomorphic symmetric tensor
+and orbit closure, controls entire maps of bounded derivative.
+
+\subsection{Structure of the argument}
+\begin{center}
+\begin{tikzpicture}[
+every node/.style={font=\small\sffamily,text=ink,align=center},
+box/.style={draw=tide,fill=wash,rounded corners=2pt,line width=.5pt,
+  inner sep=5pt,minimum width=40mm,minimum height=12mm},
+arrow/.style={-{Stealth[length=2mm]},draw=tide,line width=.65pt}]
+\node[box] (a) at (0,2.05) {Ordered roots\\and contacts};
+\node[box] (b) at (5,2.05) {Reflection polygons\\and integer witnesses};
+\node[box] (c) at (10,2.05) {Low genus and\\bounded derivative};
+\node[box] (d) at (0,0) {Chern and\\Hilbert data};
+\node[box] (e) at (5,0) {Witt jets\\and a pencil};
+\node[box] (f) at (10,0) {Height descent\\and finite tests};
+\node[box] (g) at (0,-2.05) {Kummer curves\\and Hodge types};
+\node[box] (h) at (5,-2.05) {Frobenius and\\Picard ranks};
+\node[box] (i) at (10,-2.05) {Translated ratios\\and rank drops};
+\draw[arrow] (a)--(b); \draw[arrow] (b)--(c);
+\draw[arrow] (d)--(e); \draw[arrow] (e)--(f);
+\draw[arrow] (c)--(f); \draw[arrow] (g)--(h);
+\draw[arrow] (c.east)--++(.45,0)|-(i.east);
+\end{tikzpicture}
+\end{center}
+
+The Picard calculation uses no Diophantine conjecture. Intersection
+matrices first describe the subgroups spanned by the symmetric curves.
+A complement calculation proves primitivity. The full rank involves
+many other classes. We exhibit their Hodge-theoretic contributions and
+bound the remaining ones by exact reductions at good primes.
+
+The arithmetic inputs are kept separate. The method of [S] combines
+weighted jets from [V, C] with a moving pencil and a multiplicity
+estimate. We adapt it to these complete intersections and give explicit
+degree budgets. The descent from [V, Theorem A] then controls the
+height even on high-genus curves inside the exceptional set returned by
+that theorem. The qualitative result over finitely generated fields uses
+[V, Theorem C] directly. A separate finite interpolation argument extends the
+two-factor method of [R, Theorem 4.3] to split relations with
+arbitrary multiplicity. It yields Theorem 5 in varying fields. Finally
+the symmetric families, which have to
+be removed in the height argument, provide the elliptic curves for
+Theorem 6. We use [HP] for the curve case, [A] for products, and [Z]
+for effectivity. For each optimum we obtain an interval of ranks.
+The corresponding points at each of these ranks are dense in that
+optimum. Prescribing two ranks in a product of the two models
+requires an additional test on each projection.
+
+\lead{Conventions}
+Curves are reduced and irreducible unless indicated. A geometric
+assertion may be checked over $\C$, by descent to a finitely generated
+subfield and extension of algebraically closed fields. The Néron--Severi
+rank is geometric. Degrees of curves use the given projective
+embedding, and genera use smooth projective normalizations. Products
+of differentials in a symmetric tensor are commutative. All logarithms
+in heights are natural. The seven assertions on the first page serve
+both as the abstract and as the numbered main theorem statements.

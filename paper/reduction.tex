@@ -1,0 +1,311 @@
+\section{Finite reductions and exact ranks}\label{sec:red}
+
+The upper-bound argument only uses necessary conditions on divisor
+classes under specialization. We explain why computations at small
+primes suffice and how each calculation can be reproduced. In
+particular no equality in a Tate-type upper bound is assumed.
+
+\subsection{From a Hodge line to a finite-order eigenvalue}
+Use a prime $p$ not dividing $k$ at which the branch points remain
+distinct, with $p\equiv1\bmod k$. The cyclic models have good reduction
+after normalization, as is clear in local Kummer parameters. All
+characters are then defined at the residue field. We may evaluate the
+orbit structures on these curve models, which need only be identified
+with the original quotients over the algebraic closure. If an
+identification needs a finite extension, taking a power of Frobenius
+suffices.
+
+For precision, a $(1,1)$ class on the exterior square over $K$
+also gives a divisor class in $H^2(\operatorname{Jac}D_a)$.
+The summands on equal characters in the ordinary exterior square over
+$\Q$ give this inclusion after splitting and descent. These projectors
+are built out of the deck action on the two tensor factors and the
+alternating projector. They commute with Frobenius at our chosen
+primes. By the divisor theorem, comparison, and smooth proper base
+change, the $r_a$ independent classes on a character specialize to
+independent vectors whose Tate twists are fixed by some positive power
+of Frobenius. Indeed divisor classes over $\qq$ are defined over
+finite extensions, and independence can be checked before reduction
+in cohomology. Equivalently we can apply the same reasoning to
+$D_a\times D_a$ and project to the alternating summand. We use
+geometric Frobenius on cohomology, with eigenvalue $p$ on $\Q_\ell(-1)$.
+
+Let $F$ act on one character in $H^1$ of dimension $v=s-2$.
+Write
+\[
+ P(T)=\det(1-TF)=1+h_1T+\cdots+h_vT^v .
+\]
+Only $v\le4$ occurs in our finite tests. The full eight-point support
+was split before reduction. The coefficients are algebraic integers
+in $K$, either by the Euler product below or by character projection.
+An eigenvalue of $(\bigwedge^2 F)/p$ has degree over $\Q$ at most
+$(k-1)\binom v2\le12$ in the tests. For a root of unity of order $m$,
+$\varphi(m)\le12$ implies $m\le288$ by $\varphi(m)^2\ge m/2$,
+which follows prime power by prime power. The least common multiple
+of all such orders is
+\[
+            N=720720 .
+\]
+There is also a direct divisibility test without enumerating totients
+up to 288. For any $l^{e+1}\mid m$ with $l$ prime, one has
+$l^e(l-1)\mid\varphi(m)$. Hence $l\le13$ and $e\le3$. The admissible
+prime powers in these small ranges all divide $N$. This is the test
+formalized in \code{Orders.lean}.
+
+Thus $r_a$ is at most the nullity of
+\begin{equation}\label{eq:null}
+                  \bigwedge\nolimits^2(F^N)-p^N I .
+\end{equation}
+
+Work modulo the auxiliary prime $\ell=1000000021$, split in all the
+coefficient fields. Choose a primitive $k$th root in $\F_\ell$.
+If the reversed polynomial $T^vP(1/T)$ is separable modulo $\ell$,
+it is separable in characteristic zero. There $F$ is conjugate to its
+companion matrix. Reduce this integral matrix at the chosen place.
+Nullity can only increase under reduction, by minors. Thus the nullity
+of \eqref{eq:null} calculated with the reduced companion is an upper
+bound. A prime failing the separability test is skipped.
+
+\subsection{Two ways of computing the coefficients}
+Choose a character $\chi:\F_p^\times\to\mu_k$ of exact order $k$ and
+extend it by zero at zero. For the weight word $a$ put $f(t)=
+\prod(t-i)^{a_i}$. Products omit zero-weight indices. The local
+Euler factors of the rank-one Kummer summand give, through degree two,
+\begin{equation}\label{eq:euler}
+ h_0=1,\qquad
+ h_j=h_{j-1}+\sum_{\substack{U\ \mathrm{monic}\\ \deg U=j}}
+                        \chi\left(\prod U(i)^{a_i}\right)
+                         \quad(j=1,2).
+\end{equation}
+To see this, expand the finite Euler factors over monic polynomials
+by unique factorization. For an irreducible polynomial the contribution
+is the character of the norm of $f$ at a root, by Frobenius on the
+$k$th roots. The resultant sign is trivial since $\sum a_i$ is a
+multiple of $k$. The term $h_{j-1}$ accounts for infinity, unramified
+with leading coefficient one. The cohomological Euler product on the
+proper line is the determinant on $H^1$, since the nontrivial character
+has no $H^0$ or $H^2$. Replacing $\chi$ by its inverse only exchanges
+conjugate eigenspaces. In a hyperelliptic model of odd degree infinity
+is ramified, so the recursion omits $h_{j-1}$. There the resultant
+sign for a degree-one polynomial need not be trivial. We evaluate
+$\prod (x-i)$ directly at linear roots and use $\prod U(i)$ for
+degree two.
+
+Let $\bar h_i$ be the coefficients for the inverse character. Duality
+pairs the eigenvalues with $p$ divided by those of the inverse
+character. It follows by complementary elementary symmetric functions
+that
+\begin{equation}\label{eq:dualpoly}
+                  h_{v-i}=h_v\,\bar h_i/p^i .
+\end{equation}
+For $v=3,4$, use a nonzero $\bar h_i$ with $v-2\le i\le2$ to recover
+$h_v$ and then the other coefficients. If no such index exists
+modulo $\ell$, skip this test. In the genus-two rational case the
+polynomial is reciprocal with $h_4=p^2$.
+
+An independent computation in \code{recount.py} uses the prime field
+and its quadratic extension. For a nonsquare $\delta\in\F_p$,
+\[
+ \operatorname{Norm}_{\F_{p^2}/\F_p}(x+y\sqrt\delta-i)
+                 =(x-i)^2-\delta y^2 .
+\]
+Let $S_j$ be the sum of the norm character of $f$ on the finite
+points of $\F_{p^j}$, adding one for a split unramified infinity.
+The trace formula gives $h_1=S_1$ and $2h_2=S_1^2+S_2$.
+The second program checks this against \eqref{eq:euler}. It calculates
+the power sums of the pair products by
+$(s_j^2-s_{2j})/2$ from the original eigenvalue power sums $s_j$,
+then builds the exterior polynomial by Newton identities. Repeated
+gcd extraction with $T^N-p^N$ counts its roots of this power, with
+multiplicities. For separable input this agrees with the matrix
+nullity, even if several products coincide.
+
+\subsection{A scalar check in split fields}
+For a third check we discard the large auxiliary prime and work at a
+different small auxiliary prime for each required witness. For the
+odd characters, retain two histograms $A_i,B_i$ from the monic sums
+in \eqref{eq:euler}. They count polynomials of degrees one and two
+whose nonzero character value is $\zeta_k^i$. If $z$ represents
+$\zeta_k$ in a chosen auxiliary field, the first two coefficients are
+\[
+         a=1+\sum_i A_i z^i,\qquad b=a+\sum_i B_i z^i.
+\]
+Write $u,v'$ for the corresponding values at $z^{-1}$.
+The file \code{SpectrumData.lean} contains proposed roots of the
+reversed polynomial, tested without a factorization algorithm.
+For three distinct roots $x,y,z'$ put $d=-xyz'$. The two initial
+Vieta tests fix their sum and pair sum as $-a,b$. The remaining tests
+are
+\[
+                    du=bp,\qquad dv'=ap^2 .
+\]
+At least one of $u,v'$ must be nonzero. With four roots let $d$
+be their product and $s_3$ their third elementary symmetric function.
+The first two Vieta tests are unchanged. Now require
+\[
+                 du=-s_3p,\qquad dv'=bp^2,\qquad v'\ne0.
+\]
+These conditions determine the missing coefficients uniquely by
+\eqref{eq:dualpoly}. For the double covers we instead start with
+integral $a,b$ and use $d=p^2$, $s_3=-ap$ directly.
+
+For each witness check the primes and the root of unity, perform
+these tests on distinct nonzero roots, raise the roots to $N$ and
+count unordered pairs whose products equal $p^N$. The extra separability
+test below is simply distinctness of the raised roots. The 146
+witnesses use 19 auxiliary primes, all at most 1069. They cover the
+required supports of size above four. Each witness supplies an upper
+bound on its own, independently of the choice of the large auxiliary
+prime. The lower bounds on the positive rows still use the geometric
+constructions of Section~\ref{sec:pic}.
+
+\subsection{A two-prime obstruction in dimension two}
+We record the extra test needed when a polarization gives one class
+and the direct reduction bound is two. Let $J$ be a principally
+polarized abelian surface in characteristic zero with good reduction
+over $\F_p$ in the given model. Write the characteristic polynomial as
+\[
+              T^4+aT^3+bT^2+apT+p^2.
+\]
+Suppose that $F^N$ has four distinct eigenvalues, checked by separability
+modulo $\ell$ of its characteristic polynomial. Any ratio of two
+distinct eigenvalues of $F$ has degree at most $4\cdot3=12$ over
+$\Q$, by permuting ordered pairs. Consequently \emph{every} positive
+power has four distinct eigenvalues. This separate check is necessary.
+The nullity of the exterior-square test alone could miss a coincidence
+between reciprocal partners.
+
+\begin{lem}\label{l:rosati}
+At such a prime the geometric endomorphism algebra of the reduction
+is $\Q[F]$. Its Rosati-fixed part is the quadratic étale algebra
+\[
+       \Q[U]/(U^2+aU+b-2p),\qquad U=F+p/F .
+\]
+If two such primes have different square classes of $a^2-4(b-2p)$,
+then the geometric Picard number of $J$ is one.
+\end{lem}
+\begin{proof}
+Use the action of the Frobenius endomorphism on the rational Tate
+module, with the indicated Weil polynomial. Every geometric
+endomorphism of the reduction commutes with some power, since it is
+defined over a finite extension. The centralizer of every power is
+the same four-dimensional algebra after scalar extension, by distinct
+eigenvalues. The Tate module representation of the endomorphism
+algebra is faithful after tensoring with $\Q_\ell$. Hence the
+geometric algebra has dimension at most four, and $\Q[F]$ already
+has dimension four. This needs no surjectivity theorem.
+
+Rosati takes Frobenius to Verschiebung $p/F$. Their sum satisfies
+the displayed equation. The four eigenvalues form two reciprocal
+pairs for the polarization. A self-reciprocal eigenvalue would have
+even multiplicity by the symplectic pairing and is excluded. The two
+sums are distinct, so this quadratic algebra is the entire fixed part.
+Specialization injects geometric endomorphisms and respects Rosati for
+the extended polarization. Rational Néron--Severi classes identify
+with symmetric endomorphisms. If two independent classes existed in
+characteristic zero, that fixed space would map onto each of the two
+quadratic algebras. It is itself an algebra, since the whole
+endomorphism algebra embeds into a commutative one. The two quadratic
+algebras would be isomorphic, contrary to the distinct discriminant
+square classes. The polarization supplies the remaining class.
+\end{proof}
+
+\subsection{The finite ledger}
+Here a pair $(p,c)$ records a good prime with distinct powered
+eigenvalues and positive squarefree representative $c$ of the
+discriminant class in Lemma~\ref{l:rosati}. In the first table a string
+of six digits lists the branch points of a quadratic cover, and $B$
+refers to \eqref{eq:genustwo}. Grouping is by a possible common pair
+of witnesses. The table contains all twenty nonsymmetric supports.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Branch sets & First witness & Second witness\\
+\midrule
+$012346,\ 023456,\ 123457,\ 134567$ & $(11,5)$ & $(17,2)$\\
+$012347,\ 034567$ & $(13,1)$ & $(41,3)$\\
+$012356,\ 012357,\ 013456,\ 024567,\ 123467,\ 124567$ & $(17,2)$ & $(19,1)$\\
+$012367,\ 014567$ & $(11,5)$ & $(23,13)$\\
+$012457,\ 023567$ & $(11,5)$ & $(23,1)$\\
+$012467,\ 013567$ & $(13,1)$ & $(23,5)$\\
+$013457,\ 023467$ & $(19,1)$ & $(31,13)$\\
+$B$ & $(13,1)$ & $(37,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, for $012346$ the two pairs of coefficients $(a,b)$
+are both $(4,6)$. The discriminants are $80$ and $128$, giving
+different classes. For the eight symmetric six-sets the upper bound
+from \eqref{eq:null} is two at one of $13,17,29$, as required by the
+split lower bound. For the genus-two quotients of the cubic words one
+can use the following witnesses.
+\begin{center}\small
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Word & First witness & Second witness & First $(a,b)$ & Second $(a,b)$\\
+\midrule
+$111222$ & $(7,1)$ & $(19,5)$ & $(2,6)$ & $(2,-6)$\\
+$112122$ & $(13,5)$ & $(19,1)$ & $(5,21)$ & $(-4,6)$\\
+$121212$ & $(7,1)$ & $(19,2)$ & $(2,6)$ & $(2,21)$\\
+$122112$ & $(7,1)$ & $(31,3)$ & $(2,6)$ & $(8,51)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For these rational genus-two Weil polynomials the coefficients lift uniquely
+from $\F_\ell$ by $|a|\le4\sqrt p$, $|b|\le6p$. All the indicated
+primes separate the branch points. In the quotient cases the involution
+has order prime to $p$ with the same two simple fixed points, so the
+quotient also has good reduction.
+
+For the other odd words the procedure is as follows. Enumerate all
+normalized words with support at least four and weight sum divisible
+by $k$. For each, take the minimum successful upper bound in
+\eqref{eq:null} over
+\[
+ \begin{array}{c|l}
+ k=3 & 7,13,19,31,37,43,61\\
+ k=5 & 11,31 .
+ \end{array}
+\]
+Every word has a successful test. At support four the minima agree
+with the Hodge criterion. At support five the only positive minima
+are one, on the six words of Section~\ref{sec:pic}. At support six
+only the four cubic quotients have positive minima, equal to two
+before Lemma~\ref{l:rosati}. Thus after that lemma the entire count
+is as follows. Only occurring support sizes are shown.
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+$k$ & Support & Orbits & $r_a=0$ & $r_a=1$ & $r_a=2$\\
+\midrule
+$2$ & $4$ & $70$ & $0$ & $70$ & $0$\\
+    & $6$ & $28$ & $0$ & $20$ & $8$\\
+    & $8$ & $1$  & $0$ & $0$ & $1$\\
+\midrule
+$3$ & $4$ & $45$ & $0$ & $45$ & $0$\\
+    & $5$ & $30$ & $28$ & $2$ & $0$\\
+    & $6$ & $11$ & $7$ & $4$ & $0$\\
+\midrule
+$5$ & $4$ & $65$ & $20$ & $45$ & $0$\\
+    & $5$ & $51$ & $47$ & $4$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The enumeration is implemented in \code{picard.py}. It checks the
+identity of the positive words as well as the counts. Summing
+\eqref{eq:hodgedim} gives independently $(b_2,p_g)=(254,31)$,
+$(403,53)$ and $(873,124)$, in agreement with the surface calculation.
+
+\begin{proof}[Conclusion of Theorem 2]
+Add the invariant direction from \eqref{eq:kummer} and multiply the
+orbit contributions by their sizes. This gives
+\begin{align*}
+ \rho(X_{8,2})&=1+70+20+2\cdot8+2=109,\\
+ \rho(X_{6,3})&=1+2(45+2+4)=103,\\
+ \rho(X_{5,5})&=1+4(45+4)=197 .
+\end{align*}
+Together with \eqref{eq:hamming} and Proposition~\ref{p:primitive}
+this proves both assertions. The discriminants in Theorem 2 refer
+only to the two indicated primitive sublattices. No discriminant of
+the full Picard lattice is inferred.
+\end{proof}

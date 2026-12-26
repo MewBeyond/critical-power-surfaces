@@ -1,0 +1,287 @@
+\section{The twelve pairs with a common ratio field}\label{sec:torsion}
+
+For the two different models we can evaluate a rank-zero intersection
+exactly, without any Diophantine preprint. Take a primitive cube root
+$\omega$ and put $L=\Q(\omega)$. Retain the all-ones origins. Write
+$\pi_i:E_i\to\PP^1$ for $v/u$ and $E_i[\infty]$ for the torsion
+subgroup over $\qq$. For the square model the affine coordinates
+are $(t,w,z)$ and for the cubic they are $(t,w)$ as in
+Section~\ref{sec:unlikely}.
+
+\begin{prop}\label{p:field}
+For $P\in E_2[\infty]$, $Q\in E_3[\infty]$ both ratios are finite.
+Then
+\begin{equation}\label{eq:pair}
+ L(\pi_2(P))=L(\pi_3(Q))
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+ P=(a,b,ab),& a,b\in\{1,-1\},\\
+ Q=(\zeta,\zeta^2),&\zeta^3=1 .
+ \end{cases}
+\end{equation}
+In particular the only common field is $L$ itself.
+\end{prop}
+
+The occurrence of a common field in this proposition is equality
+of the two subfields of $\qq$. It imposes no a priori bound on the
+orders of the points. The proof compares the abelian division fields
+on one side with the odd-prime representations on the other. The
+fact that the ratios need not determine a point on the entire
+elliptic curve requires some care at the start.
+
+\subsection{Which deck transformations preserve torsion?}
+On $E_2$ change signs in the four homogeneous coordinates modulo a
+common sign. The three nonidentity even changes have no fixed points,
+as no two coordinates can vanish together. An automorphism of an
+elliptic curve is a translation followed by a group automorphism.
+If its linear part is not the identity it has a fixed point, since
+a nonzero endomorphism is surjective. Thus the even changes are
+exactly the translations by $E_2[2]$. In particular this full group
+is rational. By the reduction counts in Section~\ref{sec:runs}
+these four points exhaust the rational torsion. Every odd change
+sends the origin to one of the other four sign points, hence to a
+point of infinite order. Such a change cannot take any torsion point
+to torsion. It follows that every coordinate is nonzero at a torsion
+point. In each ratio fibre meeting torsion, exactly two members are
+torsion, differing by simultaneous reversal of $w,z$.
+
+Quotient by that simultaneous change to obtain
+\begin{equation}\label{eq:quartic}
+ C:\quad y^2=(3t^2-2)(6t^2-5),\quad y=wz,\quad O_C=(1,1).
+\end{equation}
+Use its smooth projective model. The map $\nu:E_2\to C$ is a
+degree-two isogeny, and every lift of a torsion point is torsion.
+Thus $t$ is injective on $C[\infty]$.
+
+On $E_3$ all points with a zero homogeneous coordinate are flexes
+by the Hessian computation in Section~\ref{sec:runs}. The tangent
+at $O_3$ is $2u-3v+w=0$, and the substitution gives
+\[
+         2u^3-3v^3+(3v-2u)^3=-6(u-v)^2(u-4v).
+\]
+The residual point $P_0=[4:1:-5]$ has infinite order as proved there.
+For every flex $F$ the divisor $3F$ is a plane section, so
+$3(F-O_3)\sim P_0-O_3$. Thus no flex is torsion. In particular the
+ratio has no pole at torsion. The nonidentity deck transformations
+$w\mapsto\omega^{\pm1}w$ have a fixed flex. If $\alpha$ is the group
+automorphism part of such a transformation, its translation part is
+$(1-\alpha)F$ in the group law. This is nontorsion since
+$1-\alpha$ is a nonzero isogeny. Consequently $t$ is injective
+on $E_3[\infty]$ as well.
+
+For $U=\nu(P)$, equivariance under Galois now gives
+\begin{equation}\label{eq:ratiofield}
+                 L(\pi_2(P))=L(U),\qquad L(\pi_3(Q))=L(Q).
+\end{equation}
+Indeed every automorphism fixing the ratio must preserve torsion
+and hence the unique torsion point above it on the indicated curve.
+
+\subsection{Odd torsion on the square side}
+\begin{lem}\label{l:odd}
+Both $E_2$ and $C$ have only $2$-primary torsion over $L^{\rm ab}$,
+the maximal abelian extension of $L$.
+\end{lem}
+\begin{proof}
+First we record two properties of the action on $E_2[\ell]$ for
+each odd prime $\ell$.
+
+\lead{Irreducibility over $\Q$}
+For $\ell=3$, the trace of Frobenius at eleven is $-4$, and
+$T^2+4T+11$ is irreducible modulo three. For $\ell\ge5$ a
+Galois-stable line would give a rational cyclic $\ell$-isogeny.
+Choose distinct order-two subgroups $B_1,B_2$ of $E_2[2]$. The
+composition
+\[
+ E_2/B_1 \xrightarrow{\ \widehat{\nu}_1\ } E_2
+           \xrightarrow{\ \nu_2\ } E_2/B_2
+\]
+of the dual of the first quotient with the second quotient is
+cyclic of degree four. Indeed the first arrow maps the two-torsion
+of its source onto $B_1$, so the kernel of the composite cannot
+contain that entire two-torsion. The first arrow is an isomorphism on
+$\ell$-torsion. On $E_2/B_1$ the cyclic kernel of order four and the
+transported line would therefore give a rational cyclic isogeny of
+degree $4\ell$. No such degree occurs in the Mazur--Kenku list
+[MK] for $\ell\ge5$.
+
+\lead{A transvection}
+The map in Section~\ref{sec:unlikely} to the double cover with
+branch values $1,9,25,49$ is the quotient by \emph{all} even sign
+changes. Indeed the product of the four roots is invariant and
+separates the two orbits over a general even form. The degree-four
+quotient by $E_2[2]$ is isomorphic to $E_2$ geometrically, by
+multiplication by two. Thus $j(E_2)=148176/25$, with valuation $-2$
+at five. Over an extension of $\Q_5$ of degree at most two there is
+a split Tate uniformization. Its parameter has valuation $2$ or $4$
+in normalized integral units. For $\ell\ne5$ this valuation is prime
+to our odd $\ell$. The local inertia image contains a transvection
+[ST]. Explicitly, the $\ell$th roots of unity are unramified and an
+$\ell$th root of the Tate parameter gives a totally ramified extension
+after adjoining them. In the two Tate coordinates an inertia element
+fixes the first generator and adds it to the second.
+
+For $\ell=5$ take the good prime nineteen. The projective count
+is sixteen, so the trace is four. Modulo five the polynomial
+$T^2-4T+19$ has the repeated root two. The fourth power of Frobenius
+has both eigenvalues one, but is not the identity on $E_2[5]$, since
+\[
+      \#E_2(\F_{19^4})=(19^2+1)^2-(4^2-2\cdot19)^2
+                         =130560
+\]
+is not divisible by twenty-five. This again supplies a transvection.
+
+The image of $\Gal(\qq/L)$ is normal of index at most two in the
+rational image. It contains the transvection, of odd order, and
+every conjugate. By irreducibility there is a conjugate with
+a different fixed line. They cannot commute, since a commuting
+matrix would preserve the unique invariant line of the first
+transvection. Thus the image over $L$ is nonabelian. But
+$E_2[\ell](L^{\rm ab})$ is a rationally Galois-stable subspace,
+because $L/\Q$ is Galois and conjugation preserves $L^{\rm ab}$.
+It cannot be the entire space, hence is zero. This excludes every
+odd prime. The dual degree-two isogeny transfers the assertion to $C$.
+\end{proof}
+
+\subsection{The cubic over a division field of the quotient}
+All endomorphisms of $E_3$ are defined over $L$. Indeed the group
+part of the order-three deck transformation gives a primitive cube
+root of unity as an endomorphism. This generates the full ring of
+integers $\Z[\omega]$. For each $n$ the $n$-torsion is free of rank
+one over $\Z[\omega]/n$, by the complex lattice description and the
+principal ideal property of the Eisenstein integers. Galois over
+$L$ acts through units of this commutative ring. In particular
+$L(Q)/L$ is abelian.
+
+If the fields in \eqref{eq:ratiofield} coincide,
+Lemma~\ref{l:odd} shows $[2^a]U=0$ for some $a\ge1$. Put
+\[
+                      M=L(C[2^a]).
+\]
+This is a Galois extension of $\Q$ of degree a power of two.
+The curve $C$ has a rational point of order two, the image of
+a point of $E_2[2]$ outside $\ker\nu$. Thus the action on $C[2]$
+fixes a nonzero vector and has order at most two. Each successive
+kernel for reduction from level $2^{i+1}$ to level $2^i$, $i\ge1$,
+is a subgroup of the additive two-by-two matrices modulo two.
+The field $M$ is unramified away from $2,3,5$. The quartic has
+distinct branch roots in every other residue characteristic,
+and prime-to-residue-characteristic torsion of a curve with good
+reduction is unramified, by the finite étale torsion group scheme.
+
+\begin{lem}\label{l:cubicfield}
+For every such $M$, the only torsion points of $E_3(M)$ are
+$[1:\zeta:\zeta^2]$ with $\zeta^3=1$.
+\end{lem}
+\begin{proof}
+At seven the trace on $E_3$ is $-1$. The polynomial $T^2+T+7$
+is irreducible modulo both two and five. In the first case its
+roots have order three. In the second their orders divide $24$
+and do not divide eight, as reduction of $T^8-1$ shows. Thus no
+eigenvalue can have order a power of two. At any prime over seven
+the residue degree is a power of two. Good reduction excludes
+both two- and five-torsion.
+
+For a prime $\ell>5$ the space $E_3[\ell](M)$ is stable under the
+CM unit $\omega$ and under complex conjugation. If nonzero it is
+the whole space. In the inert case the unit acts irreducibly,
+and in the split case the two eigenlines are interchanged by
+conjugation. The Weil pairing would give $\mu_\ell\subset M$,
+contradicting the ramification at $\ell$ of the cyclotomic field.
+
+At five the trace on $E_3$ is zero and Frobenius squared equals
+multiplication by $-5$. For residue degree $f$ a power of two,
+$(-5)^f\not\equiv1\bmod9$ since $-5$ has order three modulo nine.
+Prime-to-five torsion still injects into the reduction over a
+ramified extension. This bounds the remaining exponent by three.
+
+Translation by a point of order three preserves the degree-three
+hyperplane bundle and hence is induced by a projective matrix
+over $M$, using the complete linear system. The Hessian vanishes
+on the three coordinate lines, so that matrix is monomial.
+Its permutation has order dividing three. A nontrivial cycle would
+give, after taking its inverse if necessary,
+$(u,v,w)\mapsto(a v,b w,c u)$. Comparing coefficients in
+$2u^3-3v^3+w^3$ up to one scalar gives $(a/b)^3=9/2$.
+This is impossible in an extension of degree a power of two.
+Thus the matrix is diagonal, and after scaling its entries are
+cube roots of unity. A nonidentity translation has no fixed point.
+Repeated diagonal entries would give a fixed line meeting the
+cubic, so the entries are distinct. Conversely the two resulting
+nontrivial diagonal transformations have no fixed point on the
+cubic and hence are translations. Apply them to the origin.
+\end{proof}
+
+\subsection{The last degree-two pencil}
+By Lemma~\ref{l:cubicfield}, $Q$ is already defined over $L$,
+so $U\in C(L)$. The good primes seven and thirteen split in $L$.
+The two counts for $C$ are twelve and sixteen. They follow either
+by direct enumeration or by the isogeny from $E_2$. Therefore the
+torsion order over $L$ divides four. There is just one nonidentity
+rational two-torsion point over $L$. Indeed the three nonzero
+two-torsion classes correspond to the three partitions of the
+branch points $\pm\rho,\pm\tau$ into two pairs. The class of a pair
+is the difference of its ramification points. Complementary pairs
+give the same class, since twice each point is a fibre and the
+four ramification points sum to two fibres up to linear equivalence.
+The three positive numbers $2/3,5/6,5/9$ are nonsquares in $L$,
+so the two square roots can change signs independently. Just the
+partition into opposite pairs is fixed. The map
+$(t,y)\mapsto(-t,-y)$ has no fixed point, including at infinity,
+so is translation by the nonzero point $A=(-1,-1)$ of order two.
+
+To exclude a half of $A$ use
+\[
+                     Z=\frac{y+t}{t^2-1}.
+\]
+The poles are simple and exactly $O_C,A$. Thus this is the complete
+pencil of that degree-two divisor. If $2R=A$ in the group law, the
+divisor $2(R)$ belongs to the pencil and $R$ ramifies. Substitution
+in \eqref{eq:quartic} gives
+\[
+          (Z^2-18)t^2-2Zt+10-Z^2=0,\qquad
+          \operatorname{disc}_t=4(Z^2-12)(Z^2-15).
+\]
+The four branch values are $\pm\sqrt{12},\pm\sqrt{15}$, since the
+quartic discriminant has four simple zeros and even degree.
+Neither twelve nor fifteen is a square in $L$, so no branch value
+is rational over $L$. This leaves $U=O_C,A$.
+
+\begin{proof}[Proof of Proposition~\ref{p:field} and the common-field part of Theorem 7]
+The four lifts of these two points are exactly $E_2[2]$, listed in
+\eqref{eq:pair}. Conversely all twelve pairs there have the same
+ratio field $L$. The injectivity and fibre counts at the beginning
+of this section show that among torsion points these coordinate
+conditions are equivalent to $t_2=\pm1$ and $t_3^3=1$.
+A difference in $L$ gives equal fields. The six differences
+$a-\zeta$ are distinct, since distinct cube roots have mutual
+distance $\sqrt3$ while the two signs have distance two. Only
+$\zeta=1$ gives a rational difference. Each of the resulting
+two values has two pairs, from $b=\pm1$.
+\end{proof}
+
+\begin{cor}\label{c:mobius}
+For any fractional-linear transformation $f\in\mathrm{PGL}_2(L)$
+the simultaneous torsion solutions to $t_3=f(t_2)$ are obtained by
+testing $f(1)$ and $f(-1)$ for membership in $\mu_3$ and taking the
+two indicated lifts for each success. In Corollary~\ref{c:coupled}
+with all shifts in $L$, the simultaneous torsion count on the
+finite-ratio open, over all components together, is either zero or
+$2^{m_2}$. It is computed by the simultaneous tests
+\[
+      x+\lambda_{2,i}\in\{1,-1\},\qquad
+      x+\lambda_{3,j}\in\mu_3 .
+\]
+\end{cor}
+\begin{proof}
+The transformation and its inverse preserve the ratio fields.
+For shifts, each pair of different types has a difference in $L$.
+One such pair already determines $x$ uniquely if possible. The
+remaining tests are necessary and sufficient, and the independent
+lift counts give the result.
+\end{proof}
+
+For example, shifts $0,-2$ on $E_2$ and $0,\omega-1,\omega^2-1$
+on $E_3$ give $x=1$ and exactly four tuples. With rational shifts
+there can be at most one cubic coordinate in a simultaneous torsion
+tuple with distinct shifts within each type. These explicit
+calculations use neither [A] nor [Z].

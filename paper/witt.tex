@@ -1,0 +1,191 @@
+\section{Witt coordinates and verticality}\label{sec:witt}
+
+We give the geometric argument for Theorem 3, including the
+positive-characteristic lemmas used in it. This part is independent
+of the Diophantine assertions of the manuscripts. The Witt filtration
+and the use of translation follow [V, \S\S12 and 14]. The high-index
+argument is the one-vector case of [C, Lemma 3.4]. The idea of counting
+a whole finite set of curves by normal lengths on a common slice is
+from [S]. We use a plane pencil, the Chern roots of the surface, and
+a filtration on increments that keeps track of their individual pole
+costs.
+
+\subsection{Three gradings}
+Work over an algebraically closed field $\kappa$ of characteristic
+$p>0$. Write $W=W_{m+1}$ for the $p$-typical Witt vectors of length
+$m+1$ and $[a]=(a,0,\ldots,0)$. A slot is one of the affine coordinates
+indexed by $0\le j\le m$. We use three costs, extended additively to
+monomials.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Cost & Use & Slot $j$\\
+\midrule
+Weight & Scalar polynomials and ordinary Witt index & $p^j$\\
+Energy & Polynomial dependence on positive arguments & $jp^j$\\
+Pole cost & Increments in the counting argument & $(m+1-j)p^j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular energy ignores slot zero. Write $I_i$ for vectors
+vanishing below slot $i$, $V^i[a]$ for a vector with just entry $a$
+in slot $i$, and take $I_i=0$ for $i>m$. The Witt laws give
+\[
+ x=\sum_i V^i[x_i],\qquad
+ V^i[a]V^j[b]=V^{i+j}[a^{p^j}b^{p^i}],\qquad I_i I_j\subset I_{i+j}.
+\]
+These polynomial identities in characteristic $p$ may be tested in
+the perfect closure of a rational function field using
+$p^i[a]=V^i[a^{p^i}]$. Addition in level $j$ is triangular with
+diagonal coefficients one, and homogeneous of joint weight $p^j$,
+by the ghost polynomials $\sum_{i=0}^j p^i x_i^{p^{j-i}}$ over
+$\Z$. It follows that the terms in this addition have energy
+\emph{at most} $jp^j$ and pole cost \emph{at least} $(m+1-j)p^j$.
+Indeed the only slots used have index $i\le j$. A product of two
+pure slots at $i,j$ as displayed above has energy
+$p^j i p^i+p^i j p^j=(i+j)p^{i+j}$. Distributing pure slots and
+then adding proves that Witt polynomial substitution preserves an
+energy bound, including substitution of fixed coefficients.
+
+For a scalar regular function $F$ at a vector $x$, translate it to a
+series in Witt increments $\Delta$, writing
+\[
+      D^\alpha F(x)=[\Delta^\alpha]F(x+\Delta).
+\]
+The ordinary Witt index is the least weight of a nonzero term,
+and the cost index is the analogous minimum for pole cost. The index
+of zero is infinite in both conventions. The indices add under
+products, by the domain property for initial forms. A polynomial of
+weighted degree $d$ has $D^\alpha F$ of weighted degree at most
+$d-\sum p^j\alpha_j$. On a chart étale over the vector space we use
+the unique formal lift of the translation. The same local definitions
+then apply.
+
+\begin{lem}\label{l:costloss}
+Each index of $D^\alpha F$ is at least the corresponding index of
+$F$ minus the respective cost of $\Delta^\alpha$.
+\end{lem}
+\begin{proof}
+Expand $F(x+(\Delta+\Delta'))$ and extract the coefficient of
+$(\Delta')^\alpha$. Associativity identifies this with the expansion
+of $D^\alpha F$ at $x$. Substitution of $\Delta+\Delta'$ preserves
+weight and cannot lower pole cost, by triangularity as above. Extracting
+the coefficient removes exactly the cost of $(\Delta')^\alpha$ from
+each contributing monomial. Formal étale lifts respect associativity
+by uniqueness.
+\end{proof}
+
+\subsection{Polynomials on jets of a smooth lift}
+Suppose a smooth variety $X$ over $\kappa$ comes with a smooth lift
+$\mathcal X$ over $W(\kappa)$. On $\kappa$-algebras $A$, a lifted jet
+is a point of $\mathcal X(W(A))$. In a lifted étale chart, slot zero
+specifies the base point of $X$ and the positive slots are free affine
+coordinates. Indeed $I_1$ is nilpotent and the étale lifting property
+applies. These charts glue, since invertibility of a Witt vector is
+detected on its base. Let $J_t$ denote the functions polynomial in
+the positive slots of energy at most $t$, viewed as a module over the
+base.
+
+\begin{lem}\label{l:symbol}
+The sheaf $J_t$ is locally free and functorial under pullback by
+morphisms of smooth lifts. Its filtered pieces in decreasing priority
+of slot index have associated graded terms
+\begin{equation}\label{eq:symbol}
+   \bigotimes_{j=1}^m\Sym^{b_j}\big((\mathrm{Fr}^j)^*\Omega_X^1\big),
+       \qquad \sum_{j=1}^m jp^j b_j\le t ,
+\end{equation}
+where $\mathrm{Fr}$ is absolute Frobenius.
+\end{lem}
+\begin{proof}
+Let $x_a$ be the étale parameters. At level $j>0$ a regular function
+on the lift has slot
+\[
+       y_j=\sum_a\left(\frac{\partial y_0}{\partial x_{a,0}}
+                  \right)^{p^j}x_{a,j}
+                   + Q_j\big(x_{a,i}:0<i<j\big),
+\]
+with base-dependent coefficients and energy at most $jp^j$.
+For a polynomial this follows from substitution and the fact that
+the kernel of truncating away slot $j$ at length $j+1$ is square-zero
+with scalar action through the $p^j$th power of slot zero. In a
+standard étale presentation include the desired function among
+auxiliary variables with invertible auxiliary Jacobian. Solve their
+slot equations by induction. The matrix is that Jacobian raised
+entrywise to $p^j$, and inversion over the base changes no energies.
+Implicit differentiation gives the displayed linear term. This
+also treats functions on a localization.
+
+Order the multidegrees $(b_m,\ldots,b_1)$ lexicographically, where
+$b_j$ counts all factors at level $j$. Replacing a factor by its
+lower-slot part strictly decreases the multidegree and preserves the
+energy bound. The initial spans are therefore subbundles, with the
+linear terms giving precisely \eqref{eq:symbol}. The same calculation
+for a morphism gives a filtered pullback.
+\end{proof}
+
+\subsection{Why high ordinary index cannot dominate the base}
+We only need the following version of the projection lemma in [C].
+We include the elimination argument to specify precisely which
+notion of index is used.
+\begin{lem}\label{l:vertical}
+Fix $m$, $A>0$ and $\delta>0$. For all sufficiently large $p$, a
+nonzero scalar polynomial $F$ on $W_{m+1}$ of weighted degree at most
+$A p^m$ has only finitely many base values among the points of
+ordinary Witt index at least $\delta p^m$.
+\end{lem}
+\begin{proof}
+Induct on $m$. At $m=0$ these bases are roots of a nonzero
+univariate polynomial. For $m>0$ put $P=p^m$ and $Y=x_m$.
+Let $\partial$ be the first invariant derivative in slot $m-1$.
+It is a derivation preserving the polynomial ring in the earlier
+variables and sends $Y$ into that ring. In addition
+\begin{equation}\label{eq:iterwitt}
+                          \partial^p=\partial/\partial Y
+\end{equation}
+where the right-hand side denotes ordinary partial differentiation.
+Indeed the last two slots with earlier ones zero have the two-slot
+additive Witt law. In coordinates $x,Y$ its first invariant field is
+$\partial_x-x^{p-1}\partial_Y$. The $p$th iterate is a derivation
+in characteristic $p$, taking $x$ to zero and $Y$ to
+$-(p-1)!=1$. Both sides of \eqref{eq:iterwitt} are invariant,
+so equality at the origin suffices.
+
+Let $d=\deg_Y F\le A$ and take $p>d$. The rows $F,\partial F,\ldots,
+\partial^d F$ form a basis of polynomials in $Y$ of degree at most
+$d$ over the fraction field of the earlier slots. Otherwise the
+first dependence makes the span of the preceding rows stable under
+$\partial$, by the product rule. By \eqref{eq:iterwitt} it then
+contains all ordinary derivatives in $Y$ through order $d$, independent
+by their distinct degrees. This is impossible.
+
+The determinant $G$ of these rows in the power basis is a nonzero
+polynomial in the earlier slots with weighted degree at most
+$(d+1)AP$. Multiplying column $i$ by $Y^i$ and adding it to the
+constant column, for each $i>0$ without changing column $i$, puts the
+full rows in the first column. Lemma~\ref{l:costloss} now shows that
+the ordinary index of $G$ on the projected set is at least
+$(\delta-d/p)P\ge\delta P/2$ for large $p$. Truncation commutes with
+addition, so ignoring the last slot preserves this index.
+
+To recover the smaller scale $P/p$, put $H=G^{\lceil4/\delta\rceil}$.
+It has index at least $2P$ and degree at most a fixed multiple of $P$.
+Use the unique expansion over the perfect coefficient field
+\[
+ H(U)=\sum_{0\le i_j<p} U^i H_i(U)^p,\qquad U=(x_0,\ldots,x_{m-1}).
+\]
+Translate and reduce modulo $(\Delta_j^p:0\le j<m)$. The powers
+$H_i(U+\Delta)^p$ reduce to $H_i(U)^p$. The monomials
+$(U+\Delta)^i$ form a basis of this truncated algebra over
+$\kappa[U]$. To see this, the ordinary coordinate differences of the
+translated slots from their base values are triangular polynomials
+in $\Delta$ with diagonal one and zero constant term. This change
+and its inverse preserve the truncation ideal. Shifting ordinary
+powers by constants then gives an invertible triangular matrix on
+the basis. Hence each $H_i^p$ is a polynomial combination of invariant
+derivatives of $H$ of weight at most
+$\sum_{j=0}^{m-1}(p-1)p^j=P-1$. Each such combination has index
+at least $P$ on the projected set. Choose a nonzero $H_i$.
+Its degree is at most a fixed multiple of $P/p$ and its index is at
+least $P/p$, since Frobenius multiplies both by $p$. Apply induction
+at length $m$, with constants independent of $p$.
+\end{proof}

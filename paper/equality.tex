@@ -1,0 +1,140 @@
+\section{The equality in the genus bound}\label{sec:equality}
+
+This section works for arbitrary distinct marks, with $n\ge 5$ and
+$k\ge 2$. Put $\delta=n(k-1)-4k$. Let $C$ denote the smooth projective
+model of a curve on $X(T,k)$, of genus $g$, with hyperplane degree $d$.
+Suppose its generic form has two distinct roots. On the normalization
+$C'$ of $C$ in the field of one root, order the roots as $\alpha,\beta$,
+viewed as maps to $\PP^1$. Write
+\[
+ l=[C':C]\in\{1,2\},\qquad
+ h=\deg\alpha\ge h'=\deg\beta,\qquad h+h'=lkd.
+\]
+Indeed the map from the ordered square to the coefficient plane pulls a
+line back to class $(1,1)$. Both roots cannot be constant by finiteness.
+For $l=2$ we have $h=h'=kd$ and $\beta=\alpha\circ\tau$ for the covering
+involution $\tau$.
+
+\subsection{Contact accounting}
+At a point $p$ of $C'$ let $t_p$ be the multiplicity of the pullback by
+$\alpha$ of the reduced marked divisor, $v_p$ the indicator of $t_p>0$,
+$j_p$ the contact with the diagonal in the square, and $b_p$ the
+ramification index of $C'\to C$ minus one. If $R$ is the total
+ramification of $\alpha$ away from the marks, then
+\begin{equation}\label{eq:contacts}
+\begin{aligned}
+ \sum t_p&=nh,&\qquad \sum j_p&=h+h',\\
+ l(2g-2)+\sum b_p&=2g(C')-2
+    &&=nh-\sum v_p+R-2h .
+\end{aligned}
+\end{equation}
+The first line includes every collision, with the diagonal class
+$(1,1)$. The second line applies Riemann--Hurwitz to the two maps.
+All sums can be restricted to the finite union of their supports.
+
+\begin{lem}\label{l:cost}
+At every point,
+\[
+       kv_p\le t_p+(k-1)j_p .
+\]
+For $l=2$ the quantity
+$e_p=t_p+kj_p-k(v_p+b_p)$ is nonnegative. If $e_p=0$, then
+$j_p=b_p$, and a visit to a mark has $t_p=k$ and $j_p=0$.
+\end{lem}
+\begin{proof}
+Omit the subscript. If $t>0$ and $j=0$, take a projective coordinate
+sending the visited mark to zero and another mark away from both
+specializations to infinity. The ratio of the corresponding evaluations
+has valuation $t$. As a ratio of two signed powers it is a $k$th power
+on $C$, up to a constant. Hence $k\mid t$. This use of a ratio only
+requires the denominator to be nonzero at the point. If the second
+root is identically the visited mark we have $j>0$ instead. The
+inequality for a visit with $j>0$ follows already from $t\ge1$.
+
+In the double cover $b\le j$ since a fixed point of $\tau$ is a
+collision. If $t=0$ this proves both assertions about $e$. An
+unramified marked collision gives $e\ge t>0$. At a ramified marked
+collision the orders of the two roots at the mark are equal by the
+involution. The ratio just used has order $2t$ upstairs. Its order
+downstairs is divisible by $k$, so $2k\mid 2t$. In particular
+$j\ge t\ge k$ and $e>0$. At a separated visit the first divisibility
+gives $e=t-k$, as required.
+\end{proof}
+
+\begin{prop}\label{p:slope}
+If $\delta\ge0$ and the generic roots are distinct, then
+\[
+ 2g-2\ \ge\
+ \begin{cases}
+ (\delta+2)d/2 & (l=1),\\
+ \delta d/2 & (l=2).
+ \end{cases}
+\]
+If $g\le1$, necessarily $\delta=0$, $l=2$ and $g=1$. Then $\alpha$ is
+unramified off the marks with local degree exactly $k$ at every point
+above a mark. All collisions are simple fixed points of $\tau$ and lie
+over unmarked values.
+\end{prop}
+\begin{proof}
+In the split case, summing the first inequality of the lemma gives
+\[
+ k(2g-2)\ \ge\ (n(k-1)-2k)h-(k-1)(h+h')
+              \ \ge\ (\delta+2)h.
+\]
+Use $h\ge kd/2$. In the double cover, substituting the second assertion
+of the lemma into \eqref{eq:contacts} gives the identity
+\begin{equation}\label{eq:rigidity}
+            2k(2g-2)=\delta h+kR+\sum_p e_p .
+\end{equation}
+All three terms on the right are nonnegative and $h=kd>0$.
+Equality at genus at most one forces each term to vanish, and the local
+statements follow.
+\end{proof}
+
+In particular if $k\in\{2,3,5\}$ and $\delta>0$, the bound
+$2g-2\ge\delta d/2$ holds off the sign lines, with no exception for
+odd $k$. Indeed the repeated-root case then has
+$(2g-2)/d=(n(k-1)-2k)/2$ by Proposition~\ref{p:explicit} and
+$d=2k^{n-2}$. The extra $k$ in the slope is useful when a run is
+extended.
+
+\subsection{From equality to a discrete group}
+Now use the three centred sets of marks in Section~\ref{sec:intro}.
+Let $\mathcal O_k$ be the sphere with a cone of order $k$ at each
+mark and no other cone. Its orbifold Euler number is
+$2-n(1-1/k)=-2$. Write $\mathcal O_k=\HH/\Gamma_k$ for its
+hyperbolic uniformization. The Möbius involution $\iota(z)=-z$ gives
+an overgroup $\Delta_k$ with
+$\Delta_k/\Gamma_k=\langle\iota\rangle$. Write $\Comm^+$ for the
+commensurator in the orientation-preserving isometry group. Recall
+that commensurability means finite-index intersection in both groups.
+
+\begin{prop}\label{p:comm}
+For each of the three configurations,
+\[
+                 \Comm^+(\Gamma_k)=\Delta_k .
+\]
+\end{prop}
+The proof occupies Sections~\ref{sec:mirrors} and~\ref{sec:uniform}.
+
+\begin{proof}[Deduction of the algebraic part of Theorem 1]
+In the equality case of Proposition~\ref{p:slope}, the map $\alpha$
+is an orbifold covering of the marked sphere by a compact smooth
+surface. Thus $C'=\HH/\Pi$ for a torsion-free finite-index subgroup
+$\Pi\le\Gamma_k$. A holomorphic lift of $\tau$ to $\HH$ normalizes
+$\Pi$ and commensurates $\Gamma_k$. By Proposition~\ref{p:comm} it
+belongs to $\Delta_k$. It descends to the identity or to $\iota$,
+since $\Gamma_k$ is normal in $\Delta_k$. The identity would make
+the roots generically equal. Hence $\beta=-\alpha$ and the curve lies
+over $\Lambda$. For $k=5$ the surjectivity of $\alpha$ forces a
+collision at zero, a marked value, which is impossible. For the two
+other exponents the components over $\Lambda$ are exactly those of
+Proposition~\ref{p:explicit}, all of genus one. The same proposition
+handles the double-root locus. This proves the claimed exhaustive list.
+\end{proof}
+
+\lead{A useful distinction}
+Only the equality case uses the positions of the marks. In particular
+the supercritical slope is uniform in their configuration. At the
+boundary even the distinction between a fixed mark and an ordinary
+fixed point of an involution can change the list of curves.

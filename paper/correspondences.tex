@@ -1,0 +1,554 @@
+\section{A degree obstruction and a sharp bound for correspondences}\label{sec:corresp}
+
+We now allow the ratios to satisfy a polynomial relation which need
+not give either ratio as a rational function of the other. Put
+$x=\pi_2(P)$ and $y=\pi_3(Q)$ as in the preceding section. We retain
+the field $L=\Q(\omega)$ and both all-ones origins.
+
+\begin{prop}\label{p:degree3}
+For every torsion pair,
+\[
+    3\mid [L(x,y):L(x)] \quad\Longleftrightarrow\quad y^3\ne1 .
+\]
+In fact the odd parts of $[L(x,y):L(x)]$ and $[L(y):L]$ agree.
+For every nonzero $Q\in E_3[2]$ the degree on the left is exactly
+three, for every torsion $P$.
+\end{prop}
+
+\begin{cor}\label{c:small}
+Let $H(X,Y)\in L[X,Y]$ have positive bidegrees $(d,e)$, with
+$e\le2$. Assume that there is no horizontal or vertical component
+over $\qq$. There are at most $6d$ torsion pairs satisfying
+$H(x,y)=0$. When $d\le2$ the complete test is to evaluate $H$ at
+the twenty-four entries
+\begin{equation}\label{eq:24}
+       x^2\in\{1,\tfrac59,\tfrac13,\tfrac53\},\qquad y^3=1.
+\end{equation}
+Each zero gives precisely two pairs. In bidegree $(2,2)$ the
+bound of twelve pairs is attained even by a smooth geometrically
+irreducible correspondence over $\Q$.
+\end{cor}
+
+For comparison, García-Fritz and Pasten [GP2, Theorem 1.3] give
+a uniform bound for intersections of torsion images under maps
+of bounded degrees with different branch loci. Our two ratios have
+four and three branch values. Here the degree assertion concerns
+the full fields of single points, and the finite test also handles
+correspondences.
+
+\subsection{Odd division levels of the square quotient}
+Write $G_L=\Gal(\qq/L)$. Let $N$ be odd, $a\ge0$ and $C$ the
+quartic in \eqref{eq:quartic}. We claim that the image of $G_L$ on
+$C[2^a]\times C[N]$ contains the subgroup
+\begin{equation}\label{eq:product}
+  \{1\}\times\prod_{\ell^b\parallel N}
+                   \mathrm{SL}_2(\Z/\ell^b\Z)
+\end{equation}
+in a choice of bases. By the isogeny the odd representations may
+be computed on $E_2$. The image on $C[2^a]$ is a two-group, as
+in the proof of Lemma~\ref{l:cubicfield}.
+
+\lead{A single prime away from five}
+Take $\ell^b\parallel N$ with $\ell\ne5$. In the split Tate
+extension at five used in Lemma~\ref{l:odd}, the $\ell^b$th roots
+of unity are unramified. The parameter has valuation prime to
+$\ell$, so adjoining its $\ell^b$th root over the unramified
+extension has ramification index $\ell^b$. The inertia image
+therefore contains the full upper unitriangular group at that
+level. In the simultaneous finite image of this inertia, project
+an $\ell$-Sylow subgroup onto the $\ell$-part. Its projection
+is still the full group. At another odd prime $p\ne5,\ell$ the
+inertia action is a $p$-group by the same Tate coordinates.
+At five the upper triangular Tate action has diagonal entries the
+cyclotomic character and one, so its order divides a product of a
+power of five and four. The selected Sylow subgroup is therefore
+trivial in every other component, including the two-part and the
+action on $L$.
+
+Conjugate inside the full rational image. Normality of $G_L$
+preserves membership there, and conjugation preserves support on
+this single component. By irreducibility modulo $\ell$ there is a
+conjugate whose fixed line reduces to a different line. Generators
+of the two fixed direct summands form a basis over
+$R=\Z/\ell^b\Z$. In that basis we have the two opposite
+unitriangular groups, since the parameters of generators are
+units. These generate $\mathrm{SL}_2(R)$. Indeed in a unimodular
+first column at least one entry is a unit, and elementary row
+additions allow pivoting and elimination. For a unit $u$, writing
+$U,V$ for the upper and lower elementary matrices,
+\[
+     U(u)V(-u^{-1})U(u)=
+         \begin{pmatrix}0&u\\-u^{-1}&0\end{pmatrix}.
+\]
+Multiplying by the corresponding matrix for $-1$ produces the
+remaining diagonal factor.
+
+\lead{Separating five}
+Suppose $5^b\parallel N$ with $b\ge1$. Restrict to the kernel
+of the action on $C[2^a]$ and on $L$ in the rational image.
+This kernel is normal of two-power index. Its projection at five
+contains modulo five the transvection of Lemma~\ref{l:odd},
+since the image in the mod-five group still has two-power index
+and is normal. Its conjugates generate $\mathrm{SL}_2(\F_5)$ by
+the same basis argument. Take the derived subgroup. Its projection
+modulo five still contains $\mathrm{SL}_2(\F_5)$, because commutators
+of $\operatorname{diag}(2,2^{-1})$ with upper or lower elementary
+matrices yield all such elementary matrices. At the other odd
+primes the determinants of commutators are one. Cancel these
+components using the factors already obtained. We have thus
+isolated a subgroup of $\mathrm{SL}_2(\Z/5^b\Z)$ surjecting onto
+$\mathrm{SL}_2(\F_5)$.
+
+For the lifting step take $b\ge2$ and lift $I+E_{12}$ to
+$A=I+E_{12}+5D$. Then
+\[
+                         A^5\equiv I+5E_{12}\pmod{25}.
+\]
+The terms linear in $5D$ have sum zero modulo $25$ because
+$\sum_{i=0}^4 i^j=0$ in $\F_5$ for $j=0,1,2$, with $i^0=1$.
+Further fifth powers give $I+5^rE_{12}$ modulo $5^{r+1}$,
+for $1\le r<b$. The successive congruence kernels embed by their
+first coefficient in the trace-zero matrices over $\F_5$.
+The conjugates of $E_{12}$ span these matrices. They include
+$-E_{21}$ and conjugation by $V(1)$ gives a nonzero diagonal
+part as well. All the successive kernels are filled, proving
+\eqref{eq:product}.
+
+\subsection{What a single point sees}
+Set $U=\nu(P)$ as before and write $U=U_2+U_o$ for its two-primary
+and odd parts. They are both integer multiples of $U$. We claim
+\begin{equation}\label{eq:ab}
+       L(U)\cap L^{\rm ab}=L(U_2)\cap L^{\rm ab}.
+\end{equation}
+In particular the left side has two-power degree over $L$.
+
+For a local ring $R=\Z/\ell^b\Z$, let $S=\mathrm{SL}_2(R)$.
+The derived subgroup $S'$ acts transitively on primitive vectors.
+Indeed $S$ is transitive by extending a primitive vector to a
+determinant-one basis. The stabilizer of the first basis vector
+maps onto $S/S'$, since it contains the upper elementary group,
+the lower one is conjugate to it and together they generate $S$.
+Thus $S=S'\operatorname{Stab}(e_1)$. This argument includes
+$\ell=3$, where perfectness modulo $\ell$ would fail.
+
+Take any $\sigma\in G_L$ fixing $U_2$. Use $2^a,N$ equal to
+the orders of $U_2,U_o$ respectively. Each local projection of
+$U_o$ is primitive. The preceding transitivity and
+\eqref{eq:product} give $\tau\in[G_L,G_L]$ fixing $U_2$ and
+taking $U_o$ to $\sigma U_o$. Indeed every product of commutators
+in the displayed subgroup lifts to one in $G_L$. Thus
+$\tau^{-1}\sigma$ fixes $U$, while $\tau$ acts trivially on
+$L^{\rm ab}$. This proves \eqref{eq:ab}. The single-point
+hypothesis is essential to the stabilizer argument.
+
+\subsection{The prime three on the cubic side}
+We strengthen Lemma~\ref{l:cubicfield}. If
+$3\nmid[L(Q):L]$ for a torsion $Q$, then $Q=(\zeta,\zeta^2)$.
+Since $L(Q)/L$ is abelian, adjoining its complex conjugate gives
+a Galois extension $D/\Q$ of degree prime to three. At seven the
+nonzero two-torsion has Frobenius orbits of length three. At five
+the relation $\operatorname{Frob}_5^2=[-5]$ excludes order nine,
+since the residue degree is prime to three. The monomial matrix
+argument in Lemma~\ref{l:cubicfield} excludes the other points
+of order three. In each step one only needs that $3\nmid[D:\Q]$.
+
+Suppose a prime $\ell\ge5$ divides the order. Stability under
+the CM unit and conjugation again gives $E_3[\ell]\subset E_3(D)$.
+By the Weil pairing $\ell-1$ divides $[D:\Q]$, so $\ell\equiv2$
+modulo three. At this good prime the cube map on $\F_\ell$ is
+bijective. Counting from the plane equation gives $\ell+1$ points,
+so on the reduction we have $\operatorname{Frob}_\ell^2=[-\ell]$.
+In particular there is no nonzero geometric point of order $\ell$
+in the reduction.
+
+For clarity, take a local parameter $T$ at the identity over
+$\Z_\ell$. The power series for multiplication by $\ell$ has
+linear term $\ell T$. Modulo $\ell$ its first nonzero term has
+degree $\ell^2$, since it is the composite of the square of
+Frobenius and inversion. If a nonzero point of order $\ell$ has
+parameter of positive valuation $v$ normalized by $v(\ell)=1$,
+the terms of degrees one and $\ell^2$ must tie for the lowest
+valuation. The intermediate terms have valuation greater than
+$1+v$, and the higher terms greater than $\ell^2v$. Hence
+$v=1/(\ell^2-1)$. This forces a ramification index divisible by
+three in $D/\Q$, which is impossible. This proves the strengthening.
+
+\begin{proof}[Proof of Proposition~\ref{p:degree3}]
+Write $J=L(y)$ and $K=L(x)$. By \eqref{eq:ratiofield} and CM,
+$J=L(Q)$ is abelian over $L$, and $K=L(U)$. Consequently
+\[
+     [KJ:K]=[J:K\cap J],\qquad
+                   K\cap J=L(U_2)\cap J
+\]
+by \eqref{eq:ab}. The intersection has two-power degree over $L$,
+giving both assertions on the degrees. For nonzero two-torsion
+the CM action over $L$ factors through $\F_4^\times$ and Frobenius
+at seven acts with order three, since seven splits in $L$.
+Thus $[J:L]=3$ and the intersection is trivial over $L$.
+\end{proof}
+
+\subsection{All quadratic ratio fields on the square side}
+We record the exact list of points $U\in C[\infty]$ with
+$[L(U):L]\le2$. Any quadratic extension is abelian, so
+Lemma~\ref{l:odd} restricts us to two-power torsion.
+At a prime above seven the residue field embeds in $\F_{49}$,
+since seven splits in $L$. We have
+\[
+ \#C(\F_{49})=48,\qquad
+ \operatorname{Frob}_7^2=-4\operatorname{Frob}_7-7\equiv1\pmod4.
+\]
+All sixteen points of $C[4]$ are thus present in the reduction,
+and they exhaust its two-primary subgroup. Injectivity of reduction
+on that subgroup bounds the order upstairs by four.
+
+To find $C[2]$ use the pencil of $2(O_C)$ with coordinate
+\[
+       R=(y+9t-8)/(t-1)^2
+\]
+where $y$ now denotes the ordinate of \eqref{eq:quartic}.
+It has a double pole at $O_C$ and no other pole, since the numerator
+has a double zero at $(1,-1)$. After substitution the residual
+quadratic in $t$ has discriminant
+$4(2R+9)(R^2+36R+144)$. The three finite branch values give
+$A=(-1,-1)$ and
+\[
+         B=(\sqrt5/3,-\sqrt5/3),\quad B'=(-\sqrt5/3,\sqrt5/3).
+\]
+The fourth is the pole $O_C$. For halves of $A$ use the pencil
+in Section~\ref{sec:torsion}. Its four branch values give the
+following two pairs of points
+\[
+             t^2=1/3,\quad y=3t,\qquad
+             t^2=5/3,\quad y=-3t.
+\]
+The points in each pair are defined over $L(\sqrt3)$ or
+$L(\sqrt{15})$ respectively. There are no halves of $B$ or $B'$
+of degree at most two. They would have to be defined over
+$L(\sqrt5)$, and conjugating and adding would give a half of
+$B+B'=A$ there. The three quadratic extensions just displayed
+are distinct, as the three positive radicands are nonsquares
+in $L$ and pairwise independent modulo squares.
+
+\begin{proof}[Proof of Corollary~\ref{c:small}]
+No specialization $H(x,Y)$ vanishes identically. The degree of
+$y$ over $L(x)$ is at most two, so $y^3=1$ by
+Proposition~\ref{p:degree3}. For each of the three values,
+$H(X,y)$ has at most $d$ roots. Every admissible root has two
+torsion lifts on the square side and the cubic lift is unique.
+When $d\le2$ the calculation above gives exactly the candidate
+list \eqref{eq:24}, including sufficiency of each coordinate test.
+In general the finite list of candidate lifts can also be tested
+for torsion by reduction at two good primes of different residue
+characteristics, bounding the prime-to-characteristic parts of
+the order and testing multiplication by the resulting bound.
+
+For sharpness take
+\[
+                         9X^2Y=2Y^2+5Y+2 .
+\]
+At $Y=1$ this requires $X^2=1$, and at the two other cube roots
+it requires $X^2=1/3$. This gives twelve pairs. As a double cover
+of the $Y$-line the defining square has simple zeros and poles at
+$-2,-1/2,0,\infty$. Thus the closure in $\PP^1\times\PP^1$
+is smooth and geometrically irreducible. Its genus is one.
+\end{proof}
+
+In particular, for a rational function $f$ over $L$ of any positive
+degree the condition $y=f(x)$ on torsion forces $f(x)^3=1$.
+In the other direction, if $x=f(y)$ and $f$ is a composition of
+maps of degrees one and two, then $[L(y):L(x)]$ is a power of two.
+Proposition~\ref{p:degree3} forces $y^3=1$, and then $x=\pm1$
+by Proposition~\ref{p:field}.
+
+\subsection{Sharp small bidegrees over two base fields}
+
+The distinction between coefficients in $\Q$ and in $L$ can
+be read off from the same finite test. The points counted are
+always geometric torsion pairs. We keep the exclusion of horizontal
+and vertical components. In the table $d$ is the degree in $X$,
+$e$ the degree in $Y$.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(d,e)$ & Maximum over $\Q$ & Maximum over $L$ & An example over $\Q$\\
+\midrule
+$(1,1)$ & $2$  & $4$  & $Y=X$\\
+$(1,2)$ & $6$  & $6$  & $3X=2Y^2+2Y-1$\\
+$(2,1)$ & $4$  & $12$ & $Y=X^2$\\
+$(2,2)$ & $12$ & $12$ & $9X^2Y=2Y^2+5Y+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $e=1$ over $\Q$, every candidate $x$ in \eqref{eq:24}
+is real. The relation determines $y$ uniquely as a real number,
+whence $y=1$. There are at most $d$ choices of $x$, with two
+lifts each. In bidegree $(1,1)$ over $L$ the map is invertible,
+so only $x=\pm1$ can occur, and the affine map sending $1,-1$
+to $1,\omega$ realizes both. The example of bidegree $(1,2)$
+takes the value $X=1$ at $Y=1$ and $X=-1$ at the other two
+cube roots, realizing the upper bound.
+
+Finally take the unique fractional-linear map $m$ over $L$
+sending $1,1/3,5/3$ in order to $1,\omega,\omega^2$.
+The graph $Y=m(X^2)$ realizes the twelve pairs in bidegree
+$(2,1)$ over $L$. All the examples of bidegrees with a one
+are graphs of maps of projective lines in one direction or the
+other, hence smooth and geometrically irreducible. Thus these
+maxima do not depend on whether one requires those two properties.
+
+\subsection{All first degrees and an obstruction modulo eight}
+
+The maximum for $(2,2)$ extends to all first degrees. There is a
+distinction between the two fields which does not occur at $d=2$.
+We keep the same ratios, origins and exclusion of horizontal and vertical
+components as in Corollary~\ref{c:small}.
+
+\begin{prop}\label{p:allcorr}
+For every integer $d\ge1$ the maximum number of geometric torsion
+pairs on a correspondence of bidegree $(d,2)$ is
+\[
+\begin{array}{c|cc}
+ & d\not\equiv7\pmod8 & d\equiv7\pmod8\\
+\hline
+ L&6d&6d\\
+ \Q&6d&6d-4 .
+\end{array}
+\]
+In each case one can require the correspondence to be smooth and
+geometrically irreducible. Such an example has genus $d-1$.
+\end{prop}
+
+We first describe just enough of the division fields of $C$ to
+detect the loss of four pairs. The ratio on $C$ is injective on
+torsion, equivariantly over $\Q$. Thus a set of torsion ratios
+and its corresponding set of points on $C$ have identical Galois
+actions. Use the notation
+\[
+ S=C[2]\ \cup\ [2]^{-1}(A),\qquad
+ T=[2]^{-1}(\{B,B'\}).
+\]
+The eight points in $S$ have real ratios, given in \eqref{eq:24}.
+Over either field their orbits have sizes $1,1,2,2,2$. The last
+two orbits are the two pairs of halves of $A$. Denote these two
+orbits by $D_1,D_2$.
+
+\begin{lem}\label{l:eight}
+The eight points of $T$ are one orbit over $\Q$. Over $L$ they
+split into two orbits $T_+,T_-$ of length four, interchanged by
+complex conjugation. Every torsion point outside $S$ has orbit
+size divisible by eight over $\Q$ and by four over $L$.
+\end{lem}
+\begin{proof}
+If the point has an odd prime divisor $\ell$ in its order, take a
+multiple of order $\ell$. By \eqref{eq:product} the orbit of that
+multiple over $L$ has size $\ell^2-1$, a multiple of eight.
+The orbit size of the multiple divides that of the point.
+Passing from $L$ to $\Q$ preserves or doubles the orbit size,
+as $L/\Q$ is quadratic. For two-primary
+points, the degrees over $\Q$ are powers of two since the rational
+two-torsion point $A$ forces the mod-two image to have order at
+most two. It suffices to prove divisibility by eight over $\Q$,
+which implies divisibility by four over $L$. We need only consider
+orders four and eight, since higher orders give multiples of order
+eight.
+
+The discriminant of the residual quadratic for $R$ gives a
+Weierstrass model of $C$ over $\Q$,
+\begin{equation}\label{eq:weier}
+ v^2=u(u^2+54u+9),\qquad u=2R+9 .
+\end{equation}
+Indeed if the quadratic is $a_2t^2+a_1t+a_0$, take
+$v=2a_2t+a_1$. This recovers the function field and sends $O_C$
+to infinity. The abscissae of $A,B,B'$ are $0$ and
+$b,b'=-27\pm12\sqrt5$ in some order. In these coordinates the
+tangent law gives
+\begin{equation}\label{eq:dupC}
+                 u(2P)=\left(\frac{u(P)^2-9}{2v(P)}\right)^2 .
+\end{equation}
+
+For halves of $(b,0)$ the duplication polynomial is
+$(u^2-2bu+9)^2$. Its two abscissae are conjugate over
+$L(\sqrt5)$, since the norm of $b^2-9$ to $L$ is
+$-5\cdot72^2$, a nonsquare. The point field also contains $(b,0)$.
+As $b=-3(\sqrt5-2)^2$ for the plus choice, the unsquared expression
+in \eqref{eq:dupC} takes the two values
+$\pm\sqrt{-3}(\sqrt5-2)$, one for each sign of $v$ at either
+abscissa. Thus over $L(\sqrt5)$ there are two orbits of size two
+among these four halves. Transport the two signs to the conjugate
+branch by $\sqrt5\mapsto-\sqrt5$ fixing $L$. This gives exactly
+two orbits over $L$. Complex conjugation reverses the sign on each
+branch and hence joins the two orbits over $\Q$.
+
+All halves of points of $T$ have degree divisible by eight over
+$\Q$ because their doubles do. We consider the other halves.
+
+The remaining points of order four have abscissa $a=3$ or $-3$,
+by \eqref{eq:dupC}. From \eqref{eq:weier} their point fields over
+$\Q$ are $K=\Q(\sqrt{15})$ and $K=\Q(\sqrt3)$ respectively.
+For the abscissa $u$ of a half, put $w=u+9/u$. Dividing the
+duplication polynomial by $u^2$ yields
+\[
+ w^2-4aw-36-216a=0,\qquad
+ w=\begin{cases}
+     6\pm12\sqrt5 & a=3,\\
+    -6\pm24\sqrt{-1} & a=-3 .
+    \end{cases}
+\]
+Each gives a quadratic extension of its indicated real quadratic
+field $K$. Moreover
+\[
+                N_{K(w)/K}(w^2-36)=5\cdot288^2
+\]
+in both cases. Since $\sqrt5\notin K$ in either case, the quadratic
+$u^2-wu+9$ remains irreducible over $K(w)$. The degree of the half
+over $\Q$ is therefore divisible by $2\cdot2\cdot2$. This handles
+every point of order eight, proving the lemma.
+\end{proof}
+
+\begin{proof}[The upper bounds in Proposition~\ref{p:allcorr}]
+By Proposition~\ref{p:degree3} only the three rows
+$y=1,\omega,\omega^2$ contribute. Let $Z_1,Z_+,Z_-$ denote the
+sets of points of $C[\infty]$ whose ratios occur in these rows,
+respectively. Each set has size at most $d$, and each point in
+each row contributes two pairs. A point common to the three rows
+would force a vertical component, since a polynomial of degree at
+most two cannot vanish at three distinct arguments unless it is zero.
+
+Only the rational bound for $d\equiv7\pmod8$ needs further proof.
+Here $Z_1$ is rational as a set and $Z_-$ is the complex conjugate
+of $Z_+$. Write $n_1=\#Z_1$, $n=\#Z_+$ and
+$s_1=\#(Z_1\cap S)$, $s=\#(Z_+\cap S)$. Conjugation fixes $S$
+pointwise, so $s_1+s\le8$. Lemma~\ref{l:eight} gives
+\[
+                   n_1\equiv s_1\pmod8,\qquad n\equiv s\pmod4 .
+\]
+If $n<d$, then $n_1+2n\le3d-2$. If $n=d$, then $s\ge3$,
+so $s_1\le5$ and $n_1\le d-2$. In both cases the bound follows.
+\end{proof}
+
+\subsection{Building the three rows}
+
+Call a set rational if it is stable under the absolute Galois group
+of $\Q$. We construct two disjoint rational sets of torsion points
+on $C$, each of size $8q$, outside $C[4]$, for every $q\ge0$.
+For $j\ge1$ let $D_{i,j}=[2^j]^{-1}(D_i)$ for $i=1,2$.
+These sets have sizes $2\cdot4^j$, and their points have exact
+order $2^{j+2}$. Put $W=C[3]\setminus\{O_C\}$. The following
+table gives two choices for each required size.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Size & First set & Second set\\
+\midrule
+$8\cdot4^a,\ a\ge0$ & $D_{1,a+1}$ & $D_{2,a+1}$\\
+$16$ & $W+\{O_C,A\}$ & $W+\{B,B'\}$\\
+$16\cdot4^a,\ a\ge1$ & $W+D_{1,a}$ & $W+D_{2,a}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries are pairwise disjoint, even across rows and indices,
+by the unique primary decomposition of a point, the exact orders
+above and $D_1\cap D_2=\varnothing$. It also shows that each sum
+has the product cardinality. Take the unions in the two columns
+for the binary digits of $q$, multiplying the digit weights by
+eight. Denote the two resulting sets by $U,V$. The empty union
+is allowed.
+
+Write $d=8q+r$ with $0\le r\le7$. For each row we specify
+$d$ distinct finite roots in the $X$-line. We identify points of
+$C[\infty]$ with their ratios when making these choices. Recall
+that $S$ contains two rational singletons and three rational pairs.
+It has disjoint rational subsets of size $r$ each for $0\le r\le4$.
+For $r=3$ use one singleton and one pair each. For $r=4$ use both
+singletons and one pair on one side, and two pairs on the other.
+
+\lead{Coefficients in $L$}
+Take disjoint sets of size $d$ by starting with $U,V$. For
+$r\le4$ complete them from $S$ as above. For $r>4$ add $T_+$ to
+one and $T_-$ to the other and complete from $S$ using $r-4$.
+Use the first set in row one, the second in both remaining rows.
+
+\lead{Coefficients in $\Q$}
+For $r\le4$ the preceding choices are already rational in the
+required sense. Otherwise use $U$ in row one and $V$ in both
+remaining rows. Include $T_+$ in row $+$ and $T_-$ in row $-$.
+Complete as follows.
+\begin{itemize}
+\item For $r=5$ use a singleton and two pairs from $S$ in row one,
+and the other singleton in both conjugate rows.
+\item For $r=6$ use all three pairs in row one and both singletons
+in each conjugate row.
+\item For $r=7$ use a singleton and two pairs in row one. In
+each conjugate row use the other singleton and the remaining pair.
+Complete row one with $2,3$, which are not torsion ratios, by the
+rational orbit list of Lemma~\ref{l:eight}.
+\end{itemize}
+The three sets have no common element, and row one is rational
+while the other two rows are exchanged under conjugation.
+
+\begin{proof}[Attaining the bounds in Proposition~\ref{p:allcorr}]
+Let $F_i$ be the monic polynomial with the specified roots in row
+$i$, and $\ell_i(Y)$ the quadratic Lagrange polynomial for that
+row, taking value one there and zero on the other two rows.
+Homogenize in each variable to obtain the linear system
+\[
+                        \sum_{i=1,+,-} c_i F_i(X)\ell_i(Y) .
+\]
+Over the algebraic closure its only base points are the prescribed
+points on the three rows. In fact, away from these rows no
+$\ell_i$ vanishes, and the $F_i$ have no common root, including
+infinity. At each base point the derivative in the $X$ direction
+is nonzero as soon as the corresponding $c_i$ is nonzero.
+By Bertini in characteristic zero a general member is smooth
+elsewhere. Such a member is geometrically irreducible. Distinct
+components would have to be disjoint, while two nonzero effective
+bidegrees have positive intersection unless both lie on the same
+coordinate ray. Their sum could not then be $(d,2)$. Adjunction
+gives genus $d-1$.
+
+For descent to $\Q$ take $c_1\in\Q$, $c_\pm=a\pm b\sqrt{-3}$
+with $a,b\in\Q$. These choices are Zariski dense in the geometric
+parameter space by an invertible linear change of coordinates.
+Over $L$ the three coefficients may be chosen independently.
+Thus smooth examples exist over the stated fields and can be
+found by testing coefficients. In the rational case $r=7$ we
+have $3d-2$ torsion entries across the three rows. In every
+other case there are $3d$. Doubling gives the asserted maxima.
+\end{proof}
+
+\subsection{The first exceptional degree}
+
+Here is a rational example with $38$ torsion pairs and genus six.
+Take $\theta=\sqrt{-3}$ with $\omega=(\theta-1)/2$ and put
+\begin{align*}
+ P(X)&=(X-1)(9X^2-5)(3X^2-1)(X-2)(X-3),\\
+ G(X)&=(X+1)(3X^2-5)
+       \big(36X^4-(45+15\theta)X^2+10+10\theta\big).
+\end{align*}
+Use the equation
+\[
+ (1+Y+Y^2)P(X)+(1+\omega^2Y+\omega Y^2)G(X)
+           +(1+\omega Y+\omega^2 Y^2)\overline G(X)=0 .
+\]
+At $1,\omega,\omega^2$ the rows are $3P,3G,3\overline G$.
+To verify the quartic factor, on \eqref{eq:weier} the formula for
+$v$ gives
+\[
+ t=\frac{u^2-9+2v}{u^2-18u+9}.
+\]
+On the halves of $(b,0)$ write $h=(u^2-9)/(2v)$, so $h^2=b$.
+Using $u^2-2bu+9=0$ yields
+\[
+              t^2=\frac{(h+1)^2(b^2-9)}{b(b-9)^2}.
+\]
+For $h=\theta(\sqrt5-2)$ multiply $X^2-t^2$ by its conjugate
+over $L$ and clear the denominator $36$. The displayed quartic
+results. The discriminant in $Y$ of the displayed equation has
+degree fourteen, leading coefficient $85293$, and gcd one with
+its derivative, as checked in \code{orbits.py}. Thus it also
+checks smoothness directly. The binary quadratic never vanishes
+identically along a fibre, since that would give a multiple
+discriminant zero. Its fourteen simple branch points give a
+connected smooth double cover.

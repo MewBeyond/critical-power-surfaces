@@ -1,0 +1,263 @@
+\section{Tests for arbitrary powers of a quadratic}\label{sec:extensions}
+
+The logarithmic estimate extends beyond the critical exponents. The
+degree of the polynomial is still at most two. In this section let
+$k\ge2$ be \emph{any} integer and let $p$ denote its largest prime
+divisor, unrelated to a reduction prime in the jet argument. We retain
+the previous definition of triviality at $k=2$, and for every $k>2$
+call only constant runs trivial. Put
+\[
+             h_p=1+\lfloor\log_p d\rfloor,\qquad Q=16h_p+9 .
+\]
+
+\begin{prop}\label{p:allpowers}
+Assume [V, Theorem A]. For any $Q$ distinct rational arguments,
+the projective list of nontrivial signed $k$th-power evaluations of
+quadratics over all number fields of degree at most $d$ is finite
+and computable. A set of $Q+1$ nonnegative integer arguments can
+be chosen effectively to eliminate all exceptions. For fixed $k$
+the least possible cardinality of such a set has order
+$\log(d+1)$. A uniform upper bound for consecutive lengths is
+computable. For each fixed number field the exact maximum is
+computable for every $k\ne4$.
+\end{prop}
+
+We prove the assertion in steps. The only new prime exponents are
+$p\ge7$. Here the relevant surface has many coordinates and the
+bound on the field degree can exceed $2^{3h_p+5}$. Two refinements
+permit the same coefficient 16.
+
+\subsection{Saving field generators}
+\begin{lem}\label{l:radicalgen}
+Let $p$ be prime. For a signed $p$th-power tuple of a quadratic,
+at most $h_p+3$ coordinates, including a nonzero denominator, suffice
+to retain the field of the projective point.
+\end{lem}
+\begin{proof}
+Retain three coordinates with a nonzero one scaled to one. The
+quadratic of values is then defined over the field of the retained
+ratios, so every other ratio has $p$th power in this field. Adjoin
+ratios still missing, one at a time. Each strict adjunction has
+degree at most $p$. If its degree $e$ is smaller, write $u$ for the
+ratio and $L$ for the current field. Then
+\[
+          N_{L(u)/L}(u)^p=(u^p)^e .
+\]
+Since $e$ and $p$ are coprime, Bézout's identity gives a $p$th root
+of $u^p$ in $L$. Thus $u$ divided by this root is a nontrivial
+$p$th root of unity and generates all of $\mu_p$. The same argument
+precludes any further strict adjunction of degree less than $p$.
+There are at most $h_p-1$ adjunctions of degree $p$ by the tower
+formula. This proves the bound without enlarging the point field.
+\end{proof}
+
+\subsection{Packing the free monomials}
+For $p\ge7$ write $h=h_p$, $h=2j+\epsilon$ with
+$\epsilon\in\{0,1\}$. Use the parameters
+\[
+ b=(p-1)/2,\qquad b'=\lceil(p-1)/8\rceil,\qquad
+ r=bj+b'\epsilon,\qquad q_0=2h+4+\lceil h/2\rceil .
+\]
+Allocate five free coordinates to each pair of units of $h$.
+All monomials of total degree at most $b$ are available since
+$b<p$. They number $\binom{b+5}5\ge(2b+1)^2=p^2$ for $b\ge3$.
+For instance on writing $b=3+i$, the difference multiplied by
+$120$ has nonnegative coefficients in $i$. Pad them with a base
+coordinate as in Proposition~\ref{p:interp}.
+
+For the optional single unit there are four free coordinates left
+besides the three base coordinates. Degree $b'$ forms in the
+seven variables give at least $p$ choices. At $p=7$ use the seven
+variables themselves. For $p\ge11$ put $a=b'\ge2$. There are already
+$1+6a+15\binom a2\ge8a+1\ge p$ choices by using at most two of the
+six nonpadding variables. As before the product choices are independent.
+
+Set $t=(p-1)h+r-1$ and $D_*=(p-1)q_0-3p+r+t+1$.
+Then $\delta_{q_0}>0$ and
+\[
+\begin{aligned}
+ \delta_{q_0}-2(t-2)&=2+\epsilon(p-1-2b')\ge0,\\
+ \delta_{16h+9}-4D_*&=p+7-8b'\epsilon>0 .
+\end{aligned}
+\]
+Indeed $8b'\le p+6$. Both split-relation lemmas apply. The
+base-curve and Koszul argument of Proposition~\ref{p:interp}
+therefore applies with these parameters. Retain the coordinates
+of Lemma~\ref{l:radicalgen} and pad to $q_0$. The same discriminant
+absorption as in Proposition~\ref{p:finite} gives the required
+finite list for prime $p$.
+
+\subsection{A signed linear problem}
+Before passing to composite powers we give a small auxiliary bound.
+Let $\epsilon_i\in\{\pm1\}$ be prescribed and let $L$ be a nonzero
+linear polynomial, possibly constant. Consider
+\[
+                    Z_i^2=\epsilon_i L(t_i).
+\]
+For $h=1+\lfloor\log_2 d\rfloor$, any $4h+3$ distinct rational marks
+give an effectively finite projective list in degree at most $d$,
+assuming [V, Theorem A].
+
+Indeed this is a smooth geometrically integral curve $D_q$ for
+$q=4h+3$, by the signed linear construction of
+Section~\ref{sec:models}. The signs are removed over the algebraic
+closure by constant rescalings. Adjunction gives $K_{D_q}=(q-4)H$.
+Retain a nonzero denominator and generators of the point field by
+the doubling argument and pad to $h+2$ inputs. On the smaller curve
+the homogeneous ring is free over any two coordinates with the
+squarefree monomial basis in the remaining $h$ coordinates.
+Consequently at least $2^h>d$ forms of degree $h$ are independent.
+There is a section of $hH$ whose zero divisor contains the conjugates
+of the projected point. Forms of degree $2h-1$ interpolate on these
+conjugates. In fact subtracting the divisor leaves
+$(h-1)H=K_{D_{h+2}}+H$, whose first cohomology vanishes by duality.
+Use the restriction sequence, and projective normality for the
+ambient forms. Lemma~\ref{l:disc} now gives
+\[
+            d_{F_P}\le(4h-2)h(P)+\log d ,
+            \qquad q-4=4h-1 .
+\]
+On $D_q$ apply \eqref{eq:EV} directly with $A=H$ and $\eta=1/2$.
+Its exceptional set is finite and computable. Absorption proves
+the assertion, including $h=1$ when the smaller curve is a conic.
+
+
+\subsection{Reduction of the exponent and the last test}
+If $p$ is odd, take the $(k/p)$th powers of all signed coordinates.
+Their $p$th powers give the same nonconstant quadratic. The new
+projective tuple has degree at most $d$. The finite list for $p$
+therefore gives one for $k$ by a finite inverse image under the
+coordinate power map. Restrict to points of degree at most $d$
+after taking the inverse image.
+
+It remains to consider $k=2^a$, $a\ge2$, the case $k=2$ being
+Theorem 5. Again take $(k/2)$th powers. A nontrivial square tuple
+is treated as above. Otherwise the quadratic of the original tuple
+is $L^2$ over its point field after normalizing a nonzero entry to
+one. The polynomial $L$ exists over this field by the last observation
+of Section~\ref{sec:models}. Then $Y_i^{k/2}=\epsilon_i L(t_i)$
+for suitable signs, so $Z_i=Y_i^{k/4}$ solves the signed linear
+problem. There are finitely many sign choices and $4h_2+3\le Q$.
+Project to that many coordinates, reconstruct $L$ from any two
+values, then extend the list and take the finite inverse image.
+This also works when one value vanishes.
+
+For the eliminating set use induction from $\lfloor d/p\rfloor$
+as in Proposition~\ref{p:tests}. The test count has room since
+$h_p$ increases by one. Every survivor has point field of degree
+greater than $d/p$. Choose a finite root of multiplicity $e$ of its
+normalized quadratic. For a linear polynomial $e=1$, and for a
+quadratic $e=1$ or $2$. At $k=2$ only $e=1$ occurs for a survivor.
+Thus
+\[
+                         k/\gcd(k,e)\ \ge\ p .
+\]
+For odd $p$ this follows by divisibility by $p$, and for a power of
+two larger than two by divisibility by two. Impose the same local
+prescriptions at distinct split primes as before. Since the valuation
+of the new value is $e$, the relative ramification index of a field
+with a $k$th root is divisible by $k/\gcd(k,e)$. Its degree is too
+large. This proves the elimination assertion. The lower bound follows
+from $T^2+c$ as before. The distinct-window argument gives the
+consecutive upper bound.
+
+\subsection{Exact maxima in a fixed field}
+For $k\ge6$ five consecutive inputs suffice for effective finiteness
+of all nonconstant tuples over a fixed field. Indeed
+$\delta_5=k-5>0$ in Proposition~\ref{p:slope}. For odd $k$ the
+double-root locus has the larger slope already computed. For
+$k=2l\ge6$ it remains to compute that locus. Projectively the
+equations there can be written
+\[
+                     Y_i^l=\epsilon_i(ut_i+v).
+\]
+There are $2^{n-1}$ choices of signs modulo simultaneous negation,
+each giving a smooth signed linear cover as before. Its degree in
+the projective embedding is $l^{n-2}$ and its canonical degree is
+$(n(l-1)-2l)l^{n-2}$. At $n=5$ the slope is $3l-5>0$.
+Apply Proposition~\ref{p:descent} to the entire surface, with the
+smaller of the available positive slopes. Constants form a finite
+set, since after scaling all nonzero coordinates have $k$th power
+one. Removing them gives the required starting list. Four terms
+$1,0,0,1$ always occur, as in Section~\ref{sec:runs}. Thus the
+fixed-field maximum is computable. For odd $k\ge7$ the proof of
+\eqref{eq:mordell} applies word for word to $y^2=x^k+b_0$ with
+nonzero $b_0$ and nonzero step, and the same lower example works.
+
+For $k=4$ the slope on the even double-root components at $n=6$
+is $6(2-1)-4=2$ and $\delta_6=2$. This gives a finite effective
+six-input list under the same hypothesis, so the exact maximum
+is also determined if this list is nonempty. Otherwise the remaining
+alternative is four or five. We make no claim of deciding that
+alternative here. For the three critical exponents use Theorem 5.
+This completes Proposition~\ref{p:allpowers}.
+
+
+\subsection{An exact maximum with the field allowed to vary}
+
+The preceding lower construction can be made to overlap the finite
+window. Here the word maximum refers to the union of \emph{all}
+fields of degree at most $d$. Larger fields containing the same
+projective tuple are not counted separately.
+
+\begin{cor}\label{c:allfields}
+Assume [V, Theorem A]. Fix any $k\ge2$ and retain $p,h_p,Q$ of
+Proposition~\ref{p:allpowers}. Write $\pi_0(x)$ for the number of
+rational primes at most $x$. If
+\begin{equation}\label{eq:overlap}
+                      k^{\pi_0(8h_p+5)}\le d ,
+\end{equation}
+the exact maximum length over fields of degree at most $d$ is
+computable, as is the finite list of projective tuples attaining
+it. The condition holds for all sufficiently large $d$ for each
+fixed $k$. For prime $k$ it holds whenever $d\ge k^{1059}$.
+The same assertions hold for the ordinate progressions in
+\eqref{eq:mordell} when $k$ is odd.
+\end{cor}
+\begin{proof}
+Set $L=8h_p+5$. The polynomial $T(T-1)$ at the $2L$ arguments
+in Section~\ref{sec:runs} supplies a nontrivial run of length
+$2L=Q+1$ by \eqref{eq:overlap}. It has nonzero leading coefficient
+and discriminant. Thus the finite list at $Q$ is nonempty, also
+after imposing these two conditions if needed.
+
+For each starting tuple scale a nonzero entry to one. Its
+quadratic is now fixed. At every further input take all roots
+of the next value and retain exactly the extensions for which
+the field generated over $\Q$ by the whole normalized tuple has
+degree at most $d$. This is a finite branching procedure using
+minimal polynomials and composita. It preserves every admissible
+tuple, regardless of which larger field originally contained it.
+Stop by \eqref{eq:window} applied to the finite list at $Q$. This
+gives both assertions about computation.
+
+For clarity, the needed density estimate for primes follows from
+the central binomial coefficient. Take an integer $x\ge2^{19}$
+and put $n_i=\lceil x/2^i\rceil$. Every prime in
+$(n_i,n_{i-1}]$ divides $\binom{2n_i}{n_i}\le 2^{2n_i}$.
+For $1\le i\le8$ there are at most $2n_i/(19-i)$ such primes.
+Consequently
+\begin{equation}\label{eq:dyadic}
+ \pi_0(x)\le n_8+\sum_{i=1}^8\frac{2n_i}{19-i}
+             \le \frac{11929991}{98017920}x+3 .
+\end{equation}
+More generally, replace $19$ by any fixed $a$ and eight by
+$\lfloor a/2\rfloor$ for $x\ge2^a$. The resulting coefficient
+is at most $2^{-\lfloor a/2\rfloor}+4/a$, with additive error
+at most three. This proves $\pi_0(x)=o(x)$ effectively. Since
+$d\ge p^{h_p-1}$, it gives \eqref{eq:overlap} for all sufficiently
+large $d$ at fixed $k$.
+
+If $k=p$, it suffices to have $\pi_0(8h_p+5)\le h_p-1$.
+For $h_p\ge65536$ this follows from \eqref{eq:dyadic}.
+For the remaining range use the following finite calculation,
+reproduced in \code{windows.py}. Sieve the integers up to
+$8\cdot65536+5$ by discarding zero and one, then striking multiples
+beginning at the square of each remaining prime up to the square
+root. Maintain the prefix count of unstruck integers. The failures
+of $\pi_0(8j+5)\le j-1$ for $1\le j\le65536$ are exactly the first
+$1059$ indices. In particular
+$\pi_0(8477)=\pi_0(8485)=1059$. This proves the stated sufficient
+threshold. It describes the overlap test. We make no
+optimality assertion about decidability.
+\end{proof}

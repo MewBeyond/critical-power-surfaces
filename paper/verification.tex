@@ -1,0 +1,173 @@
+\par\medskip
+\section{What is verified where}\label{sec:check}
+
+The paper, the exact and interval computations, and the Lean library
+serve different purposes. The seven numbered statements on the first
+page are repeated verbatim in the project overview and quoted with the
+matching number in \code{Critical.lean}. Each quotation is followed by
+a statement of the scope of the typed result. The following gives a
+proof map, including the interfaces between the three parts. The proofs
+in the text include arguments in geometry and analysis which have not
+been formalized.
+
+\subsection{Geometric assertions}
+\lead{Theorem 1}
+In \code{Surface} the Jacobian argument is expressed as a statement
+about a dependence vector, its first two moments, and the derivative
+multipliers. The signed equations and distinctness of the marks force
+this vector to be zero. The local data of Section~\ref{sec:equality}
+enter \code{Contacts} as integers with the indicated inequalities.
+The global sums and Riemann--Hurwitz identity are hypotheses. The
+file proves rigidity and the vanishing of each local error.
+\code{Genus} gives the two slope calculations, the fixed-mark
+obstruction and the divisor counts. The smooth-cover constructions,
+global tensor, completeness argument, orbit theorem and hyperbolicity
+criterion are in the paper.
+
+The accessory parameters in \code{centres.json} are rational trial
+centres. \code{polygons.py} uses directed ball arithmetic, including
+the infinite tail majorants, to enclose the quantities in the six
+tests. \code{Analytic} contains algebra for the change of variable,
+connection matrix, circle equation, induction estimates and fixed-point
+margin. The uniformization and existence proof uses the text and
+interval computations. \code{Dual} converts specified tick errors
+and integer matrix identities into real linear independence up to the
+given norms. The six \code{Side} and \code{Trace} modules verify
+the integer matrices. \code{Reflection} proves the pigeonhole
+obstruction to a chamber decomposition and numerical angle bounds.
+The kernel does not compute the analytic quantities.
+
+\lead{Theorem 2}
+\code{Picard} enumerates normalized character words, the Hodge
+dimensions and the determinants from the lattice eigenvalues.
+\code{Saturation} proves the integral commutator argument for a fibre
+power mapping to a cyclic quotient. \code{Orders} bounds possible
+torsion orders. \code{Spectrum} and \code{SpectrumData} check the
+small split spectra starting from two Euler histograms for odd
+characters or the two signed coefficients for double covers.
+\code{Ledger} checks support coverage and the incompatible
+discriminants, then sums the contributions. The quotient geometry,
+the integral topology, the Hodge and specialization steps and the
+interpretation of the Frobenius conditions are in the paper.
+The Euler inputs themselves come from the independent finite
+computations described in Section~\ref{sec:red}.
+
+\lead{Theorem 3}
+\code{Jets} verifies the Chern expression, parameter margins, cost
+inequalities and vanishing argument with the displayed numerical
+hypotheses. In \code{Degree}, a collection supplies the local length
+and intersection inequalities \eqref{eq:normal} and \eqref{eq:bez}
+and coverage by the selected groups. The typed result sums the
+inequalities over the normal slots and proves the strict degree bound.
+The Witt constructions, projection lemma, sheaf arguments and production
+of these local lengths are established in Sections~\ref{sec:witt}--\ref{sec:slice}.
+
+\subsection{Arithmetic assertions}
+\lead{Theorem 4}
+\code{Heights} treats the exceptional charts as a finite cover and
+the two canonical presentations as real inequalities with an exact
+linear identity. It proves the global bound, fixed-field substitution
+and discriminant absorption. The stabilizer and unique-lift reductions
+are also recorded. Neither the production of the charts by [V] nor
+the algebro-geometric normalization or number-field enumeration is a
+Lean algorithm here.
+
+\lead{Theorem 5}
+\code{Interpolation} proves the factor-survival argument in a
+commutative ring and a telescoping identity. Its inductive predicate
+\code{Cuts} records a finite tree of surviving quotients, the excess
+degree and a bound for their cumulative dimensions. The growth
+inequality is proved by induction on this tree. Section~\ref{sec:interp}
+constructs the tree from a graded algebra. \code{Mean} and
+\code{Moment} verify the integer arithmetic-geometric mean inequality,
+the transpose of the length diagram and the resulting strict estimate
+on the doubled degree sum. The entry \code{theorem5Curve} combines
+this estimate with the genus inequality and the projection margin
+to exclude a base curve. The passage to nonincreasing lengths
+from a filtration uses the text. The separation of points,
+cohomology, discriminant argument and prime choices in the text supply
+the inputs to the arithmetic steps. \code{Runs} treats translations,
+the cardinality bound for windows and the ordinate scaling identities.
+\code{General} proves the arbitrary-factor inequality and the new
+monomial and degree margins of Section~\ref{sec:extensions}. The check
+in \code{moment.py} uses both convolution and inclusion-exclusion
+for the finite blocks and verifies the arbitrary odd margins as
+polynomial identities with coefficient bounds. Two independent sieves
+in \code{windows.py} check the finite prime-counting range of
+Corollary~\ref{c:allfields}.
+
+\lead{Theorem 6}
+\code{Characters} proves the extremal valuation argument after a
+separating projection to the reals and the independence argument for
+eigenvectors. In \code{Optima}, inclusion is an abstract partial order
+and dimension is strictly increasing. The defect formulas imply the
+proper-optimum cover and the exact one-block test. The result allows
+an infinite partially ordered set. In \code{RankClosure}, the
+points carry a topology. Assuming a finite optimum list, maximal-rank
+specialization and the torsion slice conditions, the interval filter
+gives equality of closed sets, including the density assertion for
+each retained member. The \code{Mixed} module proves the two-rank
+test with both torsion-dimension bounds, and the trichotomy leading
+to descent. The curve constructions, Kummer description,
+identification of special closures, arithmetic specialization and
+applications of [HP], [A] and [Z] are in
+Sections~\ref{sec:unlikely}--\ref{sec:mixed}.
+
+\lead{Theorem 7}
+\code{Torsion} proves the degree exclusion, trace arithmetic,
+transvection obstruction and pencil identities. \code{RatioField}
+compares two fields under separate hypotheses on each curve and
+checks the finite list of sign and cube-root pairs. \code{Division}
+proves the commutator orbit implication under the generation and
+transitivity hypotheses, the associated fixed-element argument and
+the degree calculation. \code{Correspondence} deduces the $6d$ bound
+using polynomial roots and fibre counts, given the degree, equation
+and lift data, and counts the successful entries of the example.
+\code{Orbits} verifies polynomial identities for duplication, the
+loss of four pairs, the numerical optimum over the rationals and
+the two disjoint row sizes over the quadratic field. These use
+the orbit constraints, with the geometric construction of the
+subsets and the Bertini step left to the paper.
+The Galois representations, local fields, isogenies, chosen origins
+and geometric identification of the fibres are treated in
+Sections~\ref{sec:torsion}--\ref{sec:corresp}.
+
+The independent calculations in \code{torsion.py} use the defining
+equations for the counts and include the Hessian, tangent and Frobenius
+tests. The file \code{correspondences.py} counts directly over
+$\F_{49}$, eliminates both pencils, tests smoothness in four charts
+and recovers the twelve pairs at equality. It checks all first lifts
+of the upper generator modulo $25$ and some finite commutator orbits.
+The argument for unbounded levels is in the text.
+\code{orbits.py} eliminates the Weierstrass coordinates at exact
+orders four and eight. It factors the resulting polynomials over
+both fields and checks the genus-six example by its discriminant.
+In particular the rational degree-$48$ polynomial for order eight
+splits into factors of degrees $8,8,32$ over $\Q$ and
+$4,4,8,16,16$ over $L$. This illustrates the need to distinguish
+the two divisibility assertions in Lemma~\ref{l:eight}.
+
+\subsection{Reproducing the checks}
+The project pins Lean 4.24.0 and the corresponding mathlib revision.
+\code{audit/Kernel.lean} traverses all declarations originating in the
+local library, including generated declarations. The permitted logical
+dependencies are propositional extensionality, classical choice and
+quotient soundness. The comparator statements in the next section
+belong to a separate development using Lean 4.34.1. The bounded-degree
+effective inequality, the qualitative finiteness theorem, the relative
+inequality and the unlikely-intersection inputs are used only with
+their own stated hypotheses and conclusions.
+
+The command \code{python audit/run.py} reruns the mathematical audits.
+It includes symbolic Jacobian and Hilbert computations, Smith factors,
+outward interval enclosures, integer identities, two finite-field
+counts with different polynomial tests, the split witnesses, the
+normal-slot sum, and the progression and shift checks.
+The projection tests compare all pairs of subsets of the nonzero
+binary triples over both $\Q$ and $\F_2$ with actual independent
+selections. The two ramification towers in the coupled example give
+independent genus checks. These finite tests illustrate the general
+arguments. The two
+translations to Lean data are compared to the checked-in source.
+Instructions for checking the kernel and rebuilding the typeset
+document appear in the repository overview.

@@ -1,0 +1,317 @@
+\section{Elliptic ratios and unlikely intersections}\label{sec:unlikely}
+
+We now use the two families removed in Theorem 4. The geometric
+question is what happens if several points on the same symmetric
+model have prescribed differences of their ratios $v/u$. The
+distinguished origin on each curve is part of the question, since
+the rank is a statement about points in a group.
+
+\subsection{Shifted covers, including intersecting branch sets}
+Fix $E=E_k$ from \eqref{eq:elliptics}, $k=2$ or $3$, and write
+$t=v/u$. Its degree as a map to $\PP^1$ is $d_E=4$ or $3$
+respectively. On $u\ne0$ the equations are
+\[
+ \begin{array}{ll}
+ E_2:& w^2=3t^2-2,\qquad z^2=6t^2-5,\\
+ E_3:& w^3=3t^3-2 .
+ \end{array}
+\]
+Take distinct $\lambda_1,\ldots,\lambda_m\in\qq$ with $m\ge2$.
+By a simultaneous tuple we mean $(P_i)\in E(\qq)^m$ with all ratios
+finite and
+\[
+                    t(P_i)=x+\lambda_i\quad(1\le i\le m)
+\]
+for one $x\in\qq$. Consider the reduced affine fibre product over
+the $x$-line and take its closure in $E^m$. Each component dominates
+the line, since the individual affine maps are finite flat and the
+generic algebra is separable. On the affine open $x$ is determined
+by $P_1$. Thus each component of the fibre product maps birationally
+onto its image. We use its smooth projective model to compute degrees.
+
+\begin{prop}\label{p:shift}
+In the cubic case there is one component of degree $N=3^m$ over the
+line. In the square case form a graph using
+$\rho=\sqrt{2/3}$, $\tau=\sqrt{5/6}$, and the two edges
+\[
+     \{-\lambda_i-\rho,-\lambda_i+\rho\},\qquad
+     \{-\lambda_i-\tau,-\lambda_i+\tau\}
+\]
+for each $i$. Identify equal vertices. With $b$ vertices and $c$
+connected components of this graph, there are $4^m/N$ curve components,
+each of degree $N=2^{b-c}$ over the line. In both cases let $b$ count
+the distinct finite branch values in the union. The genus of each
+normalization is given by
+\begin{equation}\label{eq:shiftgenus}
+                2g-2=N\big(-2+b(1-1/k)\big).
+\end{equation}
+\end{prop}
+\begin{proof}
+Over $\qq(x)$ the classes of the radicands modulo $k$th powers are
+represented by their divisors modulo $k$, since $\Pic^0(\PP^1)=0$
+and constants have roots. There is no contribution at infinity.
+For squares the class matrix is the unoriented incidence matrix
+over $\F_2$. Its rank is $b-c$, by taking a spanning tree in each
+connected component and using the even-sum relation there.
+
+For cubes the three finite branch values form a translate of a
+fixed triple. In a proposed nonzero relation choose a real linear
+functional on $\C$ separating the finitely many translation centres
+and separating the three original vertices. The largest functional
+value among the translates with nonzero coefficients occurs exactly
+once, at the sum of the two separate maxima. Its valuation cannot
+cancel modulo three. Thus all $m$ classes are independent.
+
+Kummer theory now gives the asserted degrees. The generic algebra
+is a product of isomorphic fields, with the full group of independent
+root choices acting transitively on the factors. At a branch point
+every ramifying radical is a unit times a first power of the same
+uniformizer. Units have $k$th roots in the complete local ring with
+algebraically closed residue field, so the inertia order is exactly
+$k$ even when several radicals ramify. Riemann--Hurwitz gives
+\eqref{eq:shiftgenus}.
+\end{proof}
+
+\begin{example}\label{ex:overlap}
+In the square case take the four centres $-\lambda_i$ to be
+$\rho,\rho+2\tau,\tau,\tau+2\rho$. The four edges joining
+$0,2\rho,2\tau,2\rho+2\tau$ form a cycle. The other four edges
+form a star about $\rho+\tau$. There are nine vertices and two
+connected components, so the cover splits into two components
+of degree $128$, each of genus $161$. Replacing the generic degree by
+$4^m$ on every component would give an incorrect genus.
+For cubes, with $a^3=2/3$ and $\zeta$ a primitive cube root of unity,
+the shifts $0,(\zeta-1)a$ have exactly one common branch value.
+The single component has degree nine and genus seven.
+\end{example}
+
+\subsection{No constant relations}
+Write $K_E=\End^0(E)=\End_{\qq}(E)\otimes_{\Z}\Q$. For points $P_i$
+let $r(P)$ be their rank over $K_E$ in
+$E(\qq)\otimes_{\Z}\Q$, equivalently their rank modulo torsion.
+Here $K_{E_2}=\Q$ and $K_{E_3}=\Q(\sqrt{-3})$.
+For the first identification take the even form $At^2+C$ with
+parameter $-C/A$. Multiplying all four signed roots after homogeneous
+normalization gives a map to the double cover branched over
+$1,9,25,49$. Explicitly, on $A\ne0$ the product $uv wz/A^2$
+squares to the product of the four evaluations divided by $A^4$.
+This gives an isogeny up to a translation of origins. The cross
+ratio is $5/4$, so the quotient has
+\[
+                 j=\frac{256(1-5/4+(5/4)^2)^3}
+                            {(5/4)^2(1-5/4)^2}
+                   =\frac{148176}{25}.
+\]
+A CM $j$-invariant is an algebraic integer. This excludes CM also
+on $E_2$. The diagonal plane cubic has an order-three automorphism
+with a fixed point, so has $j=0$ and the stated CM algebra.
+
+\begin{lem}\label{l:norelations}
+On each component no nonzero endomorphism row on $E^m$ is constant.
+In particular the smallest torsion coset containing the component
+is all of $E^m$.
+\end{lem}
+\begin{proof}
+The invariant forms on $E$ are spanned respectively by
+$\dd t/(wz)$ and $\dd t/w^2$. Their regularity follows in local
+root parameters, including at infinity where the denominators have
+order two as poles. Pull them back to the normalization of a single
+component. All pullbacks are nonzero since each projection is
+nonconstant in characteristic zero. They are eigenvectors of the
+abelian deck group with distinct characters. For squares these
+characters are the classes of the products of the two radicands
+for each shift. The four-point supports of the products are distinct,
+since a finite nonempty set cannot be invariant under a nonzero
+translation. This argument works even when the whole graph has
+cycles. For cubes use independence in Proposition~\ref{p:shift}.
+
+Eigenvectors with distinct characters are linearly independent. A
+constant relation would give a linear dependence on differentiating,
+since a nonzero elliptic endomorphism has nonzero differential.
+Finally every proper abelian subvariety of $E^m$ is killed by a
+nonzero endomorphism row, by complete reducibility. The same row
+is constant on each of its translates.
+\end{proof}
+
+\subsection{Products and fixed points in the rank test}
+Allow $s$ independent parameters, one for each of $s$ blocks of sizes
+$m_1,\ldots,m_s\ge2$ with $\sum m_j=m$. The shifts are distinct
+within a block. Choose any one component per block and take the product
+$Y\subset E^m$ of the projective images. All components have dimension
+$s$. We can also append a fixed tuple $Q=(Q_1,\ldots,Q_a)$ of
+algebraic points independent over $K_E$ modulo torsion, allowing
+$a=0$. Denote by
+\[
+          r_Q(P)=r(P_1,\ldots,P_m,Q_1,\ldots,Q_a)-a
+\]
+the rank modulo the $K_E$-span of these fixed points.
+The smallest torsion coset containing $Y\times\{Q\}$ is all of
+$E^{m+a}$. Indeed restrict a putative relation to each varying block
+and apply Lemma~\ref{l:norelations}. The remaining relation on $Q$
+is impossible by independence.
+
+The smallest torsion coset containing a point $P'$ of $E^u$ has
+dimension $r(P')$. To see this, take the space of endomorphism rows
+annihilating $P'$ modulo torsion. Its dimension over $K_E$ is
+$u-r(P')$. A basis, after clearing denominators, cuts out a kernel
+of dimension $r(P')$ up to finite components. The fibre through $P'$
+is a union of torsion translates of its identity component, since
+torsion lifts through a surjective homomorphism to the image.
+Conversely every torsion coset of smaller dimension would impose more
+independent rows.
+
+\begin{prop}\label{p:rankdrop}
+Under [A, Theorem 1.1], on each product $Y$ the points with
+$r_Q(P)<m-s$ lie in a finite union of proper closed subvarieties.
+The points of rank exactly $m-s$ modulo $Q$ are Zariski dense.
+When $s=1$ these conclusions already follow from [HP, Theorem 1.1].
+\end{prop}
+\begin{proof}
+A point of rank $a+r_Q(P)$ lies on a torsion coset $T$ of that
+dimension in $E^{m+a}$. The expected dimension of its intersection
+with $Y\times\{Q\}$ is
+\[
+                       s+a+r_Q(P)-(m+a)=s+r_Q(P)-m .
+\]
+When this is negative, every component through the point is atypical.
+Such a component is proper since the whole product has full special
+closure. The input [A] gives only finitely many maximal atypical
+subvarieties. For $s=1$ one can instead apply the curve theorem [HP]
+directly. A torsion coset of codimension at least two is contained in
+a possibly disconnected algebraic subgroup of the same codimension.
+The curve is contained in no proper algebraic subgroup and is defined
+over a number field.
+
+In each block take the inverse image of all torsion points under the
+first projection to $E$. Each such set is infinite and remains so
+on the finite-ratio open. Their product is Zariski dense. At each of
+its points $r_Q(P)\le m-s$ since one coordinate per block is torsion.
+Deleting the finite union of proper exceptional sets leaves a dense
+set, and every remaining point has rank exactly $m-s$.
+\end{proof}
+
+\subsection{Embedding the problem in one mixed Shimura variety}
+For effectivity fix $u=m+a$ and a connected fine full-level modular
+curve $S=Y(N_0)$ with $N_0\ge3$, using one congruence component over
+$\qq$. Write $\mathcal E\to S$ for the universal elliptic curve and
+$\mathcal U=\mathcal E^u_S$ for its $u$-fold fibre power. This is
+a connected Kuga variety. Fix an algebraic level structure on $E$
+and identify $E^u$ with its fibre over $s_E$. Fix once and for all
+the finite Shimura data of [Z, \S6.3, Proposition 6.8] for this
+ambient variety. We use the assertions for these fixed data.
+No recognition from input equations of an arbitrary Shimura variety
+is involved.
+
+For a fixed locally closed immersion, embed the affine base in a
+projective space and use generators of the vector bundle of relative
+sections of $\OO_{\mathcal E}(3O)$ on the affine base. The corresponding
+relative embedding restricts to the complete degree-three system on
+each fibre. Indeed the pushforward is locally free of rank three and
+commutes with base change by vanishing of the fibre $H^1$. The
+generating surjection realizes the relative projective bundle as a
+closed subbundle of a trivial one. Take the product of the embeddings
+over $S$, then Segre with the base. The hyperplane class on $E^u$
+is the sum of $u$ degree-three classes from its factors.
+
+Write $b_E=0$ for $E_3$ and $b_E=1$ for $E_2$. These are the
+dimensions of the special closures of the corresponding modular
+points. We recall the relation to torsion cosets.
+\begin{lem}\label{l:specdim}
+If $Z_0$ is an irreducible closed subvariety of the fibre $E^u$ and
+its smallest torsion coset there has dimension $l$, its special
+closure in $\mathcal U$ has dimension $b_E+l$.
+\end{lem}
+\begin{proof}
+In the CM fibre this is the description of special subvarieties in
+a special fibre [P, Remark 4.17]. Equivalently the fibre Hodge
+subspaces are the CM-linear subspaces, and rational translations
+of the uniformizing vector space give exactly torsion translations.
+
+In the non-CM case the base point is Hodge generic on the modular
+curve. We use the abelian-family case of the fibre description in
+[Pi, proof of Theorem 5.7]. For clarity, the pure projection of
+any special subvariety meeting this fibre must be the whole modular
+curve. The representation in the unipotent radical is a sum of
+$u$ identical standard two-dimensional representations. The
+subrepresentations for a subgroup projecting onto the full modular
+datum are given by rational linear subspaces of the multiplicity
+space. After a rational translation a Levi subgroup is in the
+pure group, by conjugacy of Levi subgroups. In the fibre this gives
+torsion translates of the corresponding abelian subvariety, possibly
+several components after descending the level. The fibre dimension
+is the dimension of the multiplicity subspace and the total dimension
+is one larger. Conversely $\End^0(E)=\Q$, so every abelian subvariety
+of $E^u$ is described up to isogeny by such a rational subspace.
+A torsion translate extends after finite level refinement to a
+torsion section translating this family. Its image downstairs is
+special of dimension $1+l$ when the coset has dimension $l$.
+These two bounds prove the equality.
+\end{proof}
+
+\subsection{An effective cover and its degree budget}
+For an irreducible subvariety $Z_0$ of the mixed ambient variety,
+its defect is the dimension of its special closure minus $\dim Z_0$.
+An optimum in a closed irreducible input is an irreducible closed
+subvariety whose defect is strictly smaller than that of every
+strictly larger irreducible closed subvariety of the input. By
+Lemma~\ref{l:specdim} the defects to compare are
+\begin{equation}\label{eq:defects}
+ \begin{aligned}
+  \delta(Y\times\{Q\})&=b_E+m+a-s,\\
+  \delta(\{(P,Q)\})&=b_E+a+r_Q(P).
+ \end{aligned}
+\end{equation}
+Thus $r_Q(P)<m-s$ precisely when the point has smaller defect than
+the input. Every such point is contained in a proper optimum.
+Indeed among irreducible closed subsets through the point which have
+defect at most its own, take one of maximal dimension. Any strict
+enlargement has greater defect. Conversely every proper optimum has
+smaller defect than the input. In dimension one this gives equality
+between the desired points and the proper optima. For products it
+gives a cover, whose positive-dimensional members can also contain
+points of higher rank.
+
+Let $F_{\mathcal U}$ be the recursive degree bound of [Z, Theorem 1.1]
+for the fixed immersion. On one component of the $j$th block let
+$N_j$ be the degree in Proposition~\ref{p:shift}. Each of its projections
+to $E$ has degree $N_j/d_E$, by composing with the ratio map. The
+degree of that component is therefore $3m_j N_j/d_E$, even when its
+image is singular, by the birational normalization. A product
+component with the fixed point appended has degree
+\[
+               D_Y=s!\prod_{j=1}^s\frac{3m_j N_j}{d_E}.
+\]
+This is the multinomial expansion of the hyperplane class, since
+only one factor from each curve contributes. There are
+$\prod_j d_E^{m_j}/N_j$ product components. Apply the bound on each
+one separately. The sum of the degrees of the proper optima used in
+the cover, including any repeated contributions, is at most
+\begin{equation}\label{eq:degreezp}
+      \left(\prod_{j=1}^s\frac{d_E^{m_j}}{N_j}\right)
+                         F_{\mathcal U}(D_Y).
+\end{equation}
+A bound independent of the shifts results by maximizing this expression
+over the finitely many possible integer $N_j\mid d_E^{m_j}$ with
+$d_E\mid N_j$. No monotonicity assumption on the bound is needed.
+
+\begin{proof}[One block and the preliminary cover in Theorem 6]
+Given the algebraic shifts, compute the component equations by clearing
+denominators on the open where the ratios are finite, saturating and
+taking geometric components. The fixed level identification gives
+algebraic equations for each input in the chosen immersion.
+[Z, Theorem 1.2] lists all optima, their defects and their special
+closures. Take the proper ones, project away the fixed coordinates
+and restrict back to the original affine open. Equation
+\eqref{eq:defects} proves the cover assertion. For one block, remove
+duplicates between the finite lists and use \eqref{eq:degreezp} as
+a count bound. Proposition~\ref{p:rankdrop} gives the sharp rank
+threshold. The next two sections refine the cover into exact
+closure calculations, including the variant with fixed independent
+$Q$.
+\end{proof}
+
+The effectiveness statement has the fixed-ambient meaning of [Z].
+In particular for each fixed number of factors one fixes the period
+and level data once. We do not infer a procedure for extracting such
+data from arbitrary equations, or a numerical height bound on the
+points just from the degree bound.

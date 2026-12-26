@@ -1,0 +1,312 @@
+\section{Uniformization with error bounds}\label{sec:uniform}
+
+This section verifies the input \eqref{eq:tests} to the preceding group
+argument. The task has two distinct parts. First we construct an exact
+uniformizing map whose side lengths can be enclosed by real balls.
+Then we verify the inequalities with margins large enough to use
+\eqref{eq:dual}. The existence argument concerns the infinite series.
+A root computed for a truncated differential equation would not suffice.
+
+\subsection{The differential equation}
+Let $T$ be the centred marks, $b=\max T$, $h$ their spacing, and set
+\[
+ s=\frac{1-k^{-2}}{4},\qquad
+ Q(z)=\sum_{j\in T}\left(\frac{s}{(z-j)^2}+\frac{a_j}{z-j}\right),
+ \qquad y''+Qy=0.
+\]
+Take real $a_{-j}=-a_j$ and $a_0=0$ if applicable. Impose
+\begin{equation}\label{eq:residue}
+          a_b=\frac{-ns/2-\sum_{0<j<b}j a_j}{b}.
+\end{equation}
+Here and below such sums are over marks. Then $Q(z)=O(z^{-4})$ at
+infinity, by evenness and cancellation of the quadratic term in $1/z$.
+For a Möbius change $z=z(t)$ we use the transformed solutions
+$y(z(t))/\sqrt{z'(t)}$ and potential $Q(z(t))z'(t)^2$. Thus infinity
+is ordinary. The indicial roots at each mark are $(1\pm 1/k)/2$.
+Independent solutions give a meromorphic locally univalent quotient on
+the upper half-plane. In local projective charts at the corners it is a
+$k$th root of a parameter times a holomorphic unit.
+
+For the successive interior sides put $z=p+ht$, $0<t<1$, starting
+at $p=-1$ if $k=2,3$ and at $p=0$ if $k=5$. For the terminal interval
+from $b$ to infinity use
+\[
+ z=b+\frac{Lt}{1-t},\qquad
+ (h,L)= (2,21/4),\ (2,9/2),\ (1,2)
+\]
+in the usual order. A mark $j$ maps to $v=(j-b)/(j-b+L)$ with simple
+coefficient
+\[
+             c_v=\frac{L a_j}{(1-v)^2}+\frac{2s}{1-v}.
+\]
+If $j-b+L=0$, it goes to infinity and contributes no finite principal
+part. The transformed potential decays at infinity even in this case,
+so it is exactly the sum of the finite principal parts. In the affine
+charts $v=(j-p)/h$ and $c_v=h a_j$. To work from the right, replace
+$(v,c_v)$ by $(1-v,-c_v)$.
+
+\subsection{Local bases and connection maps}
+In the incoming coordinate $t$ write $k_0=k$ at a mark and $k_0=1$
+at an ordinary endpoint. For each sign form the solution
+\[
+ (2t)^\lambda\sum_{i\ge0}w_i(2t)^i,\qquad
+ \lambda=(1\pm1/k_0)/2,\qquad w_0=1.
+\]
+Write $\widetilde Q$ for the transformed potential and let $q_j$ be
+the coefficients of $t^2\widetilde Q(t)$ in powers of $2t$. Substitution
+gives
+\begin{equation}\label{eq:frob}
+\begin{aligned}
+ q_1&=c_0/2,\qquad
+ q_j=\sum_{v\ne0}\left(s(j-1)(2v)^{-j}
+                -\tfrac12 c_v(2v)^{1-j}\right)\quad(j\ge2),\\
+ w_i&=-\frac{\sum_{j=1}^i q_j w_{i-j}}{i(i+2\lambda-1)} .
+\end{aligned}
+\end{equation}
+Use $c_0=0$ at an ordinary endpoint and take $w_1=0$ in its
+$\lambda=0$ solution. The actual calculation updates two convolution
+sums per pole. With $r_v=1/(2v)$, start $U_v=V_v=0$ and update
+\[
+ V_v\gets r_v^2 U_v+r_v V_v,\qquad U_v\gets w_{i-1}+r_v U_v .
+\]
+The contribution to the numerator is $sV_v-c_vr_v U_v^{\rm old}/2$
+with the updated $V_v$. This is precisely the sum in
+\eqref{eq:frob} for $j\ge2$ by geometric summation.
+
+There is an independent computation at the rational trial centres.
+Set $u=2t$, write the original coordinate as $z=A(u)/B(u)$ and
+reduce $u^2 Q(z)(\dd z/\dd u)^2=N(u)/D(u)$ over $\Q$, with
+$D(0)=1$. This step clears all poles simultaneously, including the
+apparent pole when one starts at infinity. In \code{indicial.py}
+the recurrence comes directly from
+\[
+ \sum_{j=0}^i \big(D_j(i-j+\lambda)(i-j+\lambda-1)+N_j\big)w_{i-j}=0
+\]
+with $D_j,N_j$ the polynomial coefficients. It checks the indicial
+equation separately and uses the same ordinary normalization.
+Over the 24 oriented charts the two recurrences give overlapping
+enclosures for all 96 midpoint entries, with differences less than
+$10^{-107}$ in absolute value. This checks the implementations at
+the centres. We use the first recurrence on the full boxes.
+
+Call the two solutions $U,V$ in increasing order of exponent, and
+$\widehat U,\widehat V$ at the right endpoint. Evaluation at $1/2$
+uses the sums of $w_i$ and $(2i+2\lambda)w_i$, negating the derivative
+on the right. The left Wronskian is $2/k$. Define the connection by
+\[
+ \begin{pmatrix}\widehat U&\widehat V\\
+ \widehat U'&\widehat V'\end{pmatrix}
+ =
+ \begin{pmatrix}U&V\\ U'&V'\end{pmatrix}
+ \begin{pmatrix}a&c\\b_0&d\end{pmatrix},
+ \qquad w=V/U,\qquad
+ \widehat w=\frac{c+dw}{a+b_0w}.
+\]
+Here $b_0$ is a matrix entry. The determinant $ad-b_0c$ equals $-1$
+on an interior edge and $-k$ on the terminal edge by the Wronskians.
+
+On an interior edge $a,c>0>b_0,d$ are verified. The Möbius map sends
+the disc centred at zero of squared radius $\mathcal L$ to the one of
+squared radius $\mathcal R$, where
+\begin{equation}\label{eq:radii}
+             \mathcal L=\frac{ac}{b_0d},\qquad
+             \mathcal R=\frac{cd}{ab_0}.
+\end{equation}
+Indeed substituting $|w|^2=\mathcal L$ gives
+$|c+dw|^2=\mathcal R|a+b_0w|^2$, and
+$0<-c/d<\sqrt{\mathcal L}<-a/b_0$.
+Number the interior connections starting at one. The equations for
+the free vector $x=(a_j)_{0<j<b}$ are
+\begin{equation}\label{eq:match}
+       f_i(x)=\mathcal R_i-\mathcal L_{i+1}=0.
+\end{equation}
+There are respectively three, two and one equations.
+
+\subsection{Uniform tails on real and complex boxes}
+All bounds here refer to \code{polygons.py}. Exact rational numbers
+specify the boxes. The evaluation uses outward real and complex balls
+[Arb]. We use the following parameters, with $N$ the last retained term.
+\begin{center}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Intervals & $r$ & $\rho$ & $N$ & Absolute tail bound\\
+\midrule
+Interior & $1/2$ & $5/8$ & $950$ & $10^{-176}$\\
+Terminal & $5/6$ & $9/10$ & $2750$ & $10^{-110}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The code checks $|1/(2v)|\le r$, $|c_v|<3$ for nonzero poles, and
+$|q_1|<32r$. Since there are at most eight poles and $s<1/4$,
+\eqref{eq:frob} implies $|q_j|\le32j r^j$. Verify directly
+$|w_i|\le1000\rho^i$ through $i=100$. For $i\ge101$ the induction
+continues since
+\[
+ 32\sum_{j\ge1}j(r/\rho)^j=\frac{32r\rho}{(\rho-r)^2}<100\cdot101
+                   \le i(i+2\lambda-1).
+\]
+For both the value and the derivative at the midpoint a valid tail
+radius is
+\[
+   1000\rho^{N+1}
+       \left(\frac{2N+4}{1-\rho}+\frac{2\rho}{(1-\rho)^2}\right).
+\]
+This follows by summing the geometric majorant with weights $2i+2$.
+Before forming any connection we add this radius to the real
+intervals, and to \emph{both} coordinate intervals in a complex box.
+Uniform convergence also supplies the holomorphic dependence on the
+complex parameters used next.
+
+\subsection{An exact zero in a small box}
+Let $x_0$ be the decimal rational vector in \code{centres.json},
+in increasing order of the positive marks other than $b$. To identify
+the three boxes we give the leading digits, omitting trailing decimals.
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+$k$ & $a_1$ & $a_3$ & $a_5$\\
+\midrule
+$2$ & $-0.00187414940420$ & $-0.00787097022157$ & $-0.02497485555254$\\
+$3$ & $-0.00465559937107$ & $-0.02464732017964$ &\\
+$5$ & $-0.04587215026667$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The certificate checks the full rational centres. Write
+$D=10^{-10}$, $\eta=10^{-55}$, $\varepsilon=10^{-115}$, and let
+$q\le3$ be the number of variables. Use the maximum norm and its
+induced matrix norm. From the interval computations we have
+\[
+ \|f\|<1000\quad\text{on }\|x-x_0\|\le D\text{ in }\C^q,
+             \qquad \|f(x_0)\|<10^{-140}.
+\]
+All divisions are evaluated on boxes avoiding zero in their
+denominators. In particular the first bound is on a holomorphic
+function throughout the closed polydisc. Form the real matrix
+$J$ with columns $(f(x_0+\eta e_j)-f(x_0))/\eta$. A dyadic matrix
+$B_0$, proposed by midpoint inversion, is checked against the full
+interval matrix to satisfy
+\[
+              \|B_0\|<1000,\qquad \|I-B_0J\|<10^{-30}.
+\]
+The latter proves invertibility. The Cauchy estimate on a complex
+line in any unit direction, summing the Taylor terms from order two,
+bounds the nonlinear error for a displacement $w$ of norm at most
+$D/2$ by $2000(\|w\|/D)^2$. Applying it to the forward differences
+gives $\|J-f'(x_0)\|\le 2000q\eta/D^2$. Therefore for real
+$\|w\|\le\varepsilon$,
+\begin{align*}
+ \|w-B_0 f(x_0+w)\|
+ &\le \big(10^{-30}+1000\cdot2000 q\eta/D^2\big)\varepsilon\\
+ &\quad +1000\big(10^{-140}+2000(\varepsilon/D)^2\big)
+ <\varepsilon/2.
+\end{align*}
+Brouwer's fixed point theorem now yields a real zero of
+\eqref{eq:match} within $\varepsilon$ of $x_0$. Every subsequent
+interval check is on the whole real box of that radius. No uniqueness
+of a solution of the accessory parameter equations is needed.
+
+\subsection{Continuing the boundary}
+For the real boxes the sum of the absolute nonconstant terms of each
+normalized series at its midpoint, including the tail radius, is less
+than one. The normalized factors are positive on their respective
+half-intervals. Thus $w$ increases on the first half and $\widehat w$
+decreases to zero on the second, by the Wronskians. To join these
+descriptions the code checks
+\[
+ a,c>0,\quad d<0,\quad
+ a+b_0w(1/2)>0,\quad c+dw(1/2)>0,\quad
+ -d+b_0\widehat w(1/2)>0.
+\]
+Since the inverse map has denominator $-d+b_0\widehat w$, positive
+also at $\widehat w=0$, the whole edge is traversed exactly once from
+$0$ to $-c/d$ in its starting chart. These conditions work as well
+on the terminal interval, with no sign restriction on $b_0$ there.
+
+At a common endpoint, continuation through the upper half-plane gives
+$\widehat w=e^{-\pi i/k}w_{\rm next}$. In fact the right coordinate
+$1-t$ acquires argument $-\pi$, and the normalized Frobenius solutions
+are unique with their leading powers. At the last positive mark there
+is the extra factor $\sigma=(L/h)^{1/k}$ from the terminal substitution.
+Thus \eqref{eq:match} puts all interior charts in a common hyperbolic
+disc, with geodesic sides and consecutive interior angles $\pi/k$.
+At the last mark the outgoing ray also stays in this disc, by the
+checked inequality
+\[
+                   \sigma(-c/d)<\sqrt{\mathcal R_{\rm last}}
+\]
+using the terminal entries on the left and the last interior connection
+on the right.
+
+Use the first left chart divided by $\sqrt{\mathcal L_1}$ as the unit
+disc. Starting at zero in an endpoint chart, undo each preceding
+connection by the rule
+\[
+           w\ \longmapsto\ \frac{c-a u_0}{b_0u_0-d},
+               \qquad u_0=e^{-\pi i/k}w ,
+\]
+then divide the result by $\sqrt{\mathcal L_1}$. For infinity start
+instead with the terminal value $\sigma(-c/d)$ before undoing the
+interior connections. The symmetry $z\mapsto-\overline z$ acts in
+the first chart, before division, by
+\[
+ w\longmapsto
+ \begin{cases}
+ (c+d\overline w)/(a+b_0\overline w), & k=2,3,\\
+ e^{\pi i/k}\overline w,& k=5 .
+ \end{cases}
+\]
+For the first case, evenness of $Q$ identifies the normalized basis
+at $-1$ with the reflected basis at $1$. The connection on the first
+edge is consequently an involution with $\mathcal L_1=\mathcal R_1$.
+For the second case use the indicial powers at zero. These equalities
+are analytic identities. Reality, evenness and continuation extend the
+symmetry to the whole upper half-plane. In particular the ordinary
+endpoint at infinity is fixed, since there is just one limit there.
+In the first two cases the image of zero is the midpoint of the first
+geodesic side, at normalized coordinate $\tanh(\mathrm{length}/4)$.
+
+\subsection{Why these are the uniformizing polygons}
+For points $u,v$ in the unit disc the distance used is
+\[
+             2\operatorname{arctanh}
+             \left|\frac{u-v}{1-\overline u v}\right|.
+\]
+In Klein coordinates $\kappa(u)=2u/(1+|u|^2)$ all sides are chords.
+For the full list of vertices obtained by reflection, and separately
+for the half polygon with its closing side, the program verifies
+$|u_i|<1$ and
+\[
+ \det\big(\kappa(u_{i+1})-\kappa(u_i),\,
+          \kappa(u_j)-\kappa(u_i)\big)>10^{-6}
+     \qquad (j\ne i,i+1)
+\]
+with cyclic indices. The full polygon omits ordinary points on sides.
+This proves that the boundary is a positively oriented simple polygon.
+The terminal arc and its reflection join smoothly at infinity.
+
+There is a final interior check. Precompose the developing quotient
+with a conformal map of the unit disc onto the upper half-plane.
+Call the result $F$. Its boundary description gives local continuity
+and excludes poles near the boundary. Interior poles are simple
+and the ordinary derivative has no zeros, by the Wronskian. If there
+are $P$ poles, the winding number of the tangent to $F(re^{i\theta})$
+for $r$ sufficiently close to one is $1-2P$, by the argument principle
+applied to $F'$. On compact subarcs of smooth sides the tangents
+converge. At a vertex rotated to $1$ the derivative is
+$(1-\zeta)^{1/k-1}$ times a unit in $(1-\zeta)^{1/k}$. As $r$
+increases to one and the arc then shrinks, the change in argument
+of $1-re^{i\theta}$ tends to $-\pi$. This gives exactly the exterior
+turn $\pi(1-1/k)$. Thus the limiting winding number is that of the
+simple polygon, namely one. It follows that $P=0$. The argument
+principle for $F-c$ gives one preimage of every interior value and
+none of any exterior value. Openness excludes an interior preimage of
+a boundary value.
+
+Reflection and doubling now recover the given marked sphere, with
+cone angles $2\pi/k$. In particular these lengths refer to its
+uniformization. For each side and each power in \eqref{eq:tests},
+\code{duals.py} tests $|10^{84}x_i-r_i|<1$ on the resulting intervals,
+checks $2<u<64$, and multiplies the integer matrices
+\eqref{eq:dual}. This completes the verification of
+Proposition~\ref{p:comm} and the low-genus classification.
